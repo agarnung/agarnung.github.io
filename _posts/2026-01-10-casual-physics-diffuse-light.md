@@ -20,7 +20,7 @@ El otro día me paré a pensar en la ducha algo diario y trivial: al ver la luz 
 <td><img src="https://micro.magnet.fsu.edu/primer/java/reflection/specular/specularjavafigure1.jpg" alt="Reflexión especular" width="600" height="400"></td>
 </tr>
 <tr>
-<td><img src="https://wehavekids.com/.image/w_3840,q_auto:good,c_limit/MTc0NTk0MjI0ODUwNjc1NjU3/how-to-make-a-rainbow-science-project.jpg?arena_f_auto" alt="Proyecto de arcoíris" width="600" height="400"></td>
+<td><img src="https://discover.hubpages.com/.image/MTc0NTk0MjI0ODUxMTk5OTQ1/how-to-make-a-rainbow-science-project.jpg?profile=w828&amp;x=50&amp;y=50" alt="Proyecto de arcoíris" width="600" height="400"></td>
 <td><img src="https://eureka.patsnap.com/blog/wp-content/uploads/2025/01/9-9.png" alt="Difracción de luz" width="600" height="400"></td>
 </tr>
 </table>

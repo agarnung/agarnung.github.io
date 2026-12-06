@@ -1,10 +1,18 @@
-- title: "Unraveling Noise in 3D Point Clouds: A Comprehensive Survey"
-  date: 06 mar. 2026
-  url: https://www.techrxiv.org/doi/full/10.36227/techrxiv.177281447.78646347/v1
-  publisher: TechRxiv (IEEE)
-  image: ''
+- title: "From the Superderivative to a Relative-Gradient Edge Operator"
+  date: 28 oct. 2026
+  url: https://arxiv.org/abs/2610.38530
+  publisher: arXiv (eess.IV)
+  image: 'https://arxiv.org/html/2610.38530v1/figures/radial_comparison.png'
   description: |
-    Noise contamination in three-dimensional data remains a persistent challenge in reconstruction pipelines, with critical implications for emerging technologies such as autonomous navigation, cultural heritage preservation, and industrial inspection. This work presents an innovative three-axis taxonomy that unifies the classification and mitigation of noise in 3D point clouds. Our framework systematically categorizes noise sources into: (1) statistical models, (2) scene interferences, and (3) reconstruction imperfections. Through critical analysis, we reveal fundamental limitations, practical challenges, and adaptive strategies employed in specific scenarios. Among the unresolved challenges are real-time processing of dynamic scenes, separation of overlapping noise types, and biases in learning models toward specific sensor geometries. This research consolidates fragmented knowledge into actionable guidelines, equipping professionals to design robust 3D systems and guiding researchers toward impactful innovations in noise-adaptive sensing.
+    First-derivative edge detectors such as Sobel, Prewitt, Roberts and Scharr measure absolute grey-level differences. We revisit the log-gradient magnitude, a relative-gradient edge operator, and motivate it by analogy with the superderivative, a multiplicative derivative in which the independent variable is perturbed multiplicatively rather than additively. In one and two dimensions the logarithm of the superderivative is a radial logarithmic derivative; its local, origin-free, isotropic analogue is the magnitude of the logarithmic gradient. The resulting operator measures relative rather than absolute change, giving an edge-strength map that is invariant under global intensity rescaling. We present the theory, show how the operator can be implemented in two steps—a classical gradient kernel plus a pointwise division—and compare it with standard first-derivative filters on synthetic images with ground-truth edges and on the official BSDS500 benchmark. We also study a parametric family that interpolates between the absolute gradient and the log-gradient; empirically, the best members are small intermediate exponents, which edge the classical kernels by a small but statistically detectable margin in the per-image metric and, with the same Gaussian smoothing as the single-σ Canny, match it in ODS and lead it in OIS and AP, while the tuned Canny remains ahead in ODS. The single-threshold margin over the kernels does not replicate on the held-out test split, and the fully relative endpoint is never the best member, its ranking depending on the edge-map normalisation. The contribution is the construction and the invariance it buys, not a new state of the art.
+
+- title: "Fractional-Order Adaptive Motion Magnification: Phase-Reliability Weighting for Noise-Constrained Video Amplification"
+  date: 03 sep. 2026
+  url: https://arxiv.org/abs/2609.04502
+  publisher: arXiv (eess.IV)
+  image: 'https://arxiv.org/html/2609.04502v1/assets/fig1_operador.png'
+  description: |
+    Eulerian video amplification boosts sub-pixel motion by band-pass filtering per-pixel intensity traces and applying a uniform gain. That gain ignores local structure, so sensor noise is amplified together with the signal, especially in textureless regions where the monogenic phase is unreliable. We propose FrAM (Fractional-order Adaptive Motion Magnification), a pipeline developed first offline and then as a causal stream. It replaces the constant temporal gain with a Grünwald–Letnikov derivative of fractional order, giving continuous control over high-frequency emphasis, and replaces the uniform spatial gain with a per-pixel weight derived from the local amplitude of the monogenic signal. On a controlled synthetic sequence split into textured and flat halves, FrAM matches the amplification of the Eulerian baseline while keeping flat-region temporal noise at the input level. The reduction holds across an eightfold range of input noise levels. Real videos show improved spatial selectivity and lower background noise in every case. The causal reformulation cuts the per-frame cost by two orders of magnitude, reaching 69 fps at 640×480.
 
 - title: "Physics Meets Pixels: PDE Models in Image Processing"
   date: 11 dic. 2024
