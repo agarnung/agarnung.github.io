@@ -1188,7 +1188,7 @@ La demo mide cada filtro con `performance.now()` y muestra el tiempo en la tabla
 - **Filtro de media no local**: O(W²P²) por píxel, muy lento.
 - **Filtro de mediana no local**: O(W²P² log W²) por píxel, extremadamente lento.
 
-![Curvas de coste computacional de los cuatro filtros](../assets/blog_images/2026-12-06-simple-noise-filters/results/computational_cost.svg)
+![Curvas de coste computacional de los cuatro filtros](https://raw.githubusercontent.com/agarnung/computervisionmiscellaneous/main/2026-12-06-simple-noise-filters/results/computational_cost.svg)
 
 Las curvas son logarítmicas: una diferencia visual de una unidad equivale a 10× de coste. Con P=3, al crecer N la media no local cuesta unas 9 veces más que la media y la mediana no local unas 9·log₂(N²) veces más. No es una medición de tiempo: es el orden de operaciones por píxel.
 
@@ -1199,15 +1199,15 @@ Donde:
 - `W`: tamaño de la ventana de búsqueda.
 - `P`: tamaño del parche.
 
-El <a href="../assets/blog_images/2026-12-06-simple-noise-filters/simple_noise_filters.py"><u>script de Python</u></a> genera una imagen sintética, aplica ruido gaussiano e impulsional, ejecuta los cuatro filtros y guarda las figuras y la tabla de MSE y PSNR en `results/`.
+El <a href="https://github.com/agarnung/computervisionmiscellaneous/blob/main/2026-12-06-simple-noise-filters/simple_noise_filters.py"><u>script de Python</u></a> genera una imagen sintética, aplica ruido gaussiano e impulsional, ejecuta los cuatro filtros y guarda las figuras y la tabla de MSE y PSNR en `results/`. El código y los resultados también están en <a href="https://github.com/agarnung/computervisionmiscellaneous/tree/main/2026-12-06-simple-noise-filters"><u>computerVisionMiscellaneous</u></a>.
 
 ## Resultados de referencia
 
 Las siguientes figuras las genera el script de Python con una imagen sintética. Sirven para comprobar que el script y la demo del navegador miden lo mismo: PSNR y MSE sobre la imagen original.
 
-![Resultados con ruido gaussiano](../assets/blog_images/2026-12-06-simple-noise-filters/results/gaussian_results.png)
+![Resultados con ruido gaussiano](https://raw.githubusercontent.com/agarnung/computervisionmiscellaneous/main/2026-12-06-simple-noise-filters/results/gaussian_results.png)
 
-![Resultados con ruido impulsional](../assets/blog_images/2026-12-06-simple-noise-filters/results/impulse_results.png)
+![Resultados con ruido impulsional](https://raw.githubusercontent.com/agarnung/computervisionmiscellaneous/main/2026-12-06-simple-noise-filters/results/impulse_results.png)
 
 ## Filtros futuros y más avanzados
 
