@@ -899,7 +899,7 @@ El filtro de media es el más simple: reemplaza cada píxel por el promedio de l
 
 $$I_{\text{mean}}(x,y)=\frac{1}{|\Omega_k(x,y)|}\sum_{(u,v)\in\Omega_k(x,y)} I(u,v),$$
 
-donde $\Omega_k(x,y)$ es la ventana de tamaño $k\times k$ centrada en $(x,y)$ y $|\Omega_k(x,y)|$ su número de píxeles válidos.
+donde $\Omega_k(x,y)$ es la ventana de tamaño $k\times k$ centrada en $(x,y)$ y $\lvert\Omega_k(x,y)\rvert$ su número de píxeles válidos.
 
 ```javascript
 function meanFilter(src, dst, kernelSize) {
