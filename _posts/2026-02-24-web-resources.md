@@ -382,6 +382,56 @@ _Statistics How To has more than 1,000 articles and hundreds of videos for eleme
 
 <br>
 
+- [https://www.nuriadevilanova.com/MarRojo.html](https://www.nuriadevilanova.com/MarRojo.html)
+
+<div align="center">
+
+El blog de los marineros: mucho lore y, básicamente, un diario personal de varias personas aventureras muy interesante. Aquí se narran las travesías del _Holandés Errante_ y su capitán Humberto (junto a su perra Toa) por medio mundo, con relatos tan increíbles como cruzar el Mar Rojo esquivando piratas y tempestades.
+
+</div>
+
+<br>
+
+- [https://ciechanow.ski/sound/](https://ciechanow.ski/sound/)
+
+<div align="center">
+
+Bartosz Ciechanowski explica el sonido con animaciones que se pueden tocar: cómo nace, cómo viaja y cómo lo oímos. Divulgación visual similar a lo que hago yo.
+
+</div>
+
+<br>
+
+- [https://github.com/gdamdam](https://github.com/gdamdam)
+
+<div align="center">
+
+Hace de todo: radio, música, electrónica, huerto, redes P2P y visión por computador, con una loop station en el navegador, un instrumento drone microtonal y hasta un BBS LoRa montado sobre una Raspberry Pi. Muy similar a lo que hago yo.
+
+</div>
+
+<br>
+
+- [https://github.com/Oushesh](https://github.com/Oushesh)
+
+<div align="center">
+
+Roboticista y físico aficionado a la música electrónica; sus repos van de agentes LLM a planificadores financieros, pasando por visión por computador y robótica. Similar a lo que hago yo.
+
+</div>
+
+<br>
+
+- [https://github.com/luisdavid64](https://github.com/luisdavid64)
+
+<div align="center">
+
+Desarrollador de visión por computador al que le tira la sonificación: esqueletonización 3D, sonificación de imágenes y síntesis granular neuronal. Similar a lo que hago yo.
+
+</div>
+
+<br>
+
 ## Webs para consultar libros
 
 - [https://oceanofpdf.com/](https://oceanofpdf.com/)

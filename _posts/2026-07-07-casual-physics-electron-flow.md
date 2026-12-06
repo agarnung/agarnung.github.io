@@ -3,7 +3,7 @@ title: Casual Physics - Electron flow
 tags: [physics]
 style: fill
 color: danger
-description: Un comentario sobre la electricidad y el electromagnetismo 
+description: Un comentario sobre la electricidad, el electromagnetismo y la cosecha de energía del campo.
 image: https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/London_MMB_%C2%BB1E6_Lightning.jpg/330px-London_MMB_%C2%BB1E6_Lightning.jpg
 ---
 
@@ -20,7 +20,7 @@ Pero es que esto llevó a repasar ideas muy extendidas sobre el **flujo electrom
 Un tercer enfoque, que es el más adecuado, habla en términos de campos: aunque los electrones sí se desplazan lentamente por el conductor, la energía que alimenta la carga se describe mucho mejor como un flujo del **campo electromagnético** alrededor de los conductores; lo que transporta la **potencia** en el sentido moderno es ese campo, mientras que los electrones siguen siendo imprescindibles para establecer las corrientes y las condiciones de contorno que hacen posibles esos campos.
 
 > [!NOTE]
-> En electromagnetismo, el **vector de Poynting** ($$\mathbf{S}=\mathbf{E}\times\mathbf{H}$$) representa el **flujo de energía electromagnética**, es decir, la potencia que atraviesa una unidad de superficie (W/m²). Su dirección indica **hacia dónde se transporta la energía**. En un cable eléctrico, este flujo no discurre por el interior del metal como si los electrones llevaran la energía "a cuestas", sino principalmente por el **campo electromagnético que rodea a los conductores**, mientras que los electrones establecen las corrientes y las condiciones necesarias para que esos campos existan.
+> En electromagnetismo, el **vector de Poynting** ($\mathbf{S}=\mathbf{E}\times\mathbf{H}$) representa el **flujo de energía electromagnética**, es decir, la potencia que atraviesa una unidad de superficie (W/m²). Su dirección indica **hacia dónde se transporta la energía**. En un cable eléctrico, este flujo no discurre por el interior del metal como si los electrones llevaran la energía "a cuestas", sino principalmente por el **campo electromagnético que rodea a los conductores**, mientras que los electrones establecen las corrientes y las condiciones necesarias para que esos campos existan.
 
 En el canal [Veritasium](https://www.youtube.com/watch?v=vjFefDCIje0) se muestra un experimento con un circuito (bucle cerrado) larguísimo en un desierto: al cerrar el interruptor, una lámpara cercana puede iluminarse sin esperar a que un hipotético "viaje de electrones" recorra todo el perímetro, porque al cerrar el circuito se genera una onda electromagnética que se propaga alrededor de los conductores aproximadamente a una fracción de la velocidad de la luz; el campo eléctrico y el magnético existen en el espacio entre los conductores y el flujo de energía viene dado por el vector de Poynting. La energía empieza a fluir desde la fuente en el instante en que se cierra el circuito. Si la lámpara está junto al tramo de retorno, las **condiciones de borde** bastan para que reciba potencia casi de inmediato (salvo detalles de línea y reflexiones), sin que haga falta modelar toda la longitud del cable como un retardo de transporte de carga llevada por electrones.
 
@@ -37,4 +37,17 @@ _Una mejor manera de explicarlo_:
 
 La energía electromagnética se propaga en el medio (y en el campo) con la velocidad característica del medio; en un cable doméstico los electrones suelen avanzar con velocidades de deriva del orden de milímetros por segundo, mientras que la perturbación electromagnética que transmite la energía se propaga a una fracción importante de la velocidad de la luz. La imagen de electrones en fila india recorriendo cientos de millones de metros en segundos no describe bien la entrega de energía a un receptor cercano.
 
-En resumen: lo que se modela de forma coherente con esta teoría es el **transporte de energía por el campo electromagnético**, no un fluido eléctrico desplazándose solo “por el interior” del cable.
+## Cosechar energía de una línea de alta tensión
+
+En un vídeo de [Action Lab Shorts](https://www.youtube.com/shorts/S9y6SB-hJNA) se ve una bombilla fluorescente encendida en la mano bajo una línea de alta tensión. El autor dice "230 V" y se corrige en los comentarios: son 230 kV. La bombilla necesita una tensión alta para arrancar, del orden de 600 V, pero una corriente muy pequeña, de microamperios. El cuerpo y la línea forman un condensador de pocos picofaradios. A 50 o 60 Hz, esa capacidad deja pasar microamperios, no una corriente peligrosa. El campo eléctrico bajo la línea llega a cientos o miles de voltios por metro, y dentro de una casa cae a alrededor de 1 V/m. Las paredes y el tejado bloquean buena parte del acoplamiento capacitivo.
+
+Para cosechar energía se puede usar una espira o una antena. Una espira grande, con muchas vueltas y cerca de la línea, recoge una tensión inducida por el campo magnético alterno. Con 1000 vueltas, 1 m² y un campo de 1 µT a 50 Hz, la tensión inducida ronda las décimas de voltio. Una antena sintonizada a una emisora de AM o a una banda de radiofrecuencia puede recoger algo parecido. Esa energía sirve para un LED o un sensor, no para alimentar una casa. La potencia disponible es pequeña, intermitente y depende mucho de la distancia. No sustituye a la red eléctrica.
+
+> [!WARNING]
+> Una instalación casera junto a una línea de alta tensión puede ser peligrosa y tener consecuencias legales. En España, el [artículo 255 del Código Penal](https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444&tn=1#a255) tipifica la defraudación de fluido eléctrico.
+
+### La anécdota del juicio
+
+En los comentarios del [vídeo completo de Action Lab](https://www.youtube.com/watch?v=JFAAEPnbL58) un hombre con líneas de alta tensión sobre su finca usaba el campo para alimentar pequeños aparatos. Otro comentario recuerda el caso de un hombre al que la compañía eléctrica intentó demandar por "robar electricidad" con un colector, y según ese comentario la demanda no prosperó. La discusión muestra que la frontera entre aprovechar un campo que ya está en el ambiente y apropiarse de energía de la instalación puede ser difusa.
+
+Lo que se modela de forma coherente con esta teoría es el **transporte de energía por el campo electromagnético**, no un fluido eléctrico desplazándose solo “por el interior” del cable.
