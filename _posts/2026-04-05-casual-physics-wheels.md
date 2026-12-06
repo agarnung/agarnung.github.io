@@ -23,17 +23,17 @@ $$
 P V = n R T,
 $$
 
-donde $$P$$ es la presión del gas, $$V$$ es el volumen que ocupa en su continente (e.g. el del neumático), $$n$$ son los moles de gas (aquí aire) en el neumático, $$R$$ es la constante universal de los gases y $$T$$ es la temperatura absoluta del gas (en Kelvin; desde el [cero absoluto](https://es.wikipedia.org/wiki/Cero_absoluto)).
+donde $P$ es la presión del gas, $V$ es el volumen que ocupa en su continente (e.g. el del neumático), $n$ son los moles de gas (aquí aire) en el neumático, $R$ es la constante universal de los gases y $T$ es la temperatura absoluta del gas (en Kelvin; desde el [cero absoluto](https://es.wikipedia.org/wiki/Cero_absoluto)).
 
 > [!WARNING]
 > Un **gas ideal** es un modelo teórico de partículas sin volumen ni atracción entre sí. Aunque en la realidad no existen, los gases nobles (como el helio) y el aire se comportan como tales en condiciones normales de presión y temperatura. El aire deja de serlo (incluso bajo asunciones débiles) solo bajo frío o presión extremos.
 > Por eso, aunque el aire no es un gas ideal perfecto, a las [presiones típicas de los neumáticos](https://www.oponeo.es/herramientas/presion-neumaticos?srsltid=AfmBOoqjxPaim2s-_QEo5JbNUNM285R05hqBRcsbxhHglhKduTuicwrs) (30–35 psi, es decir 2,0–2,4 bar) y temperaturas moderadas, su comportamiento se aproxima al modelo ideal.
 
-El proceso físico experimentado es el siguiente: al [rodar](https://www.prontubeam.com/articulos/2025-09-26-Explicacion-fundamentos-teoria-rodadura), la fricción entre el neumático y el pavimento, junto a la deformación cíclica (a períodos regulares) de la goma, genera calor ($$Q$$). Esto eleva la temperatura del aire dentro del neumático ($$T \uparrow$$). Si suponemos que el volumen ($$V$$) del neumático no varía significativamente (debido a su rigidez estructural y a que el continente es estanco), un aumento de $$T$$ implica un aumento proporcional de $$P$$, ya que $$n$$ y $$R$$ son constantes. Es decir, la presión aumenta de manera natural.
+El proceso físico experimentado es el siguiente: al [rodar](https://www.prontubeam.com/articulos/2025-09-26-Explicacion-fundamentos-teoria-rodadura), la fricción entre el neumático y el pavimento, junto a la deformación cíclica (a períodos regulares) de la goma, genera calor ($Q$). Esto eleva la temperatura del aire dentro del neumático ($T \uparrow$). Si suponemos que el volumen ($V$) del neumático no varía significativamente (debido a su rigidez estructural y a que el continente es estanco), un aumento de $T$ implica un aumento proporcional de $P$, ya que $n$ y $R$ son constantes. Es decir, la presión aumenta de manera natural.
 
-Por ejemplo, si la temperatura aumenta de 20 °C (293 K) a 50 °C (323 K), la presión se incrementa en un factor de $$323/293 \approx 1{,}1$$, es decir, un 10 % (suponiendo volumen constante).
+Por ejemplo, si la temperatura aumenta de 20 °C (293 K) a 50 °C (323 K), la presión se incrementa en un factor de $323/293 \approx 1{,}1$, es decir, un 10 % (suponiendo volumen constante).
 
-Pero dejándolo enfriar, $$P$$ volvería a valores inferiores (camino inverso) y al medir en frío se comprobaría que que vuelve a la normalidad.
+Pero dejándolo enfriar, $P$ volvería a valores inferiores (camino inverso) y al medir en frío se comprobaría que que vuelve a la normalidad.
 
 > [!NOTE]
 > Algunos neumáticos se pueden [hinchar con nitrógeno](https://www.continental-neumaticos.es/b2c/tire-knowledge/nitrogen-in-tires/), lo que aumenta la vida útil y minimiza la variación de presión en comparación con el aire, pues el nitrógeno tiene menor permeabilidad (las moléculas son más grandes y por tanto escapan más lentamente a través del caucho) y es menos susceptible a cambios de humedad y oxidación de la llanta, ya que es un gas seco (i.e. que no contiene moléculas de H2O).
@@ -41,13 +41,13 @@ Pero dejándolo enfriar, $$P$$ volvería a valores inferiores (camino inverso) y
 
 ### Restricciones materiales: elasticidad del caucho
 
-Hay un matiz en cuanto a la expansión térmica del [neumático](https://www.oponeo.es/blog/temperatura-de-los-neumaticos): los materiales del neumático (caucho, acero, fibras...) se [dilatan con el calor](https://www.grainingf1.com/como-funciona-el-caucho-en-los-neumaticos/), aumentando ligeramente $$V$$. Sin embargo, la estructura rígida del neumático limita esta expansión, haciendo que el efecto dominante siga siendo el aumento de $$P$$ por $$T \uparrow$$.
+Hay un matiz en cuanto a la expansión térmica del [neumático](https://www.oponeo.es/blog/temperatura-de-los-neumaticos): los materiales del neumático (caucho, acero, fibras...) se [dilatan con el calor](https://www.grainingf1.com/como-funciona-el-caucho-en-los-neumaticos/), aumentando ligeramente $V$. Sin embargo, la estructura rígida del neumático limita esta expansión, haciendo que el efecto dominante siga siendo el aumento de $P$ por $T \uparrow$.
 
 El caucho es un material viscoelástico:
 
 - Al calentarse, se vuelve más flexible o suave, pero su capacidad para mantener la forma bajo presión evita una expansión significativa.
 
-- La energía térmica también aumenta la agitación de las moléculas de aire, incrementando la frecuencia de colisiones con las paredes del neumático ($$P \uparrow$$).
+- La energía térmica también aumenta la agitación de las moléculas de aire, incrementando la frecuencia de colisiones con las paredes del neumático ($P \uparrow$).
 
 ## Proceso de enfriamiento
 
@@ -65,9 +65,9 @@ $$
 T(t) = T_\mathrm{ambiente} + (T_\mathrm{inicial} - T_\mathrm{ambiente})\, e^{-k t},
 $$
 
-donde $$T(t)$$ es la temperatura del aire en el tiempo $$t$$, $$k$$ es la constante de enfriamiento (depende del material y el entorno) y $$t$$ es el tiempo transcurrido.
+donde $T(t)$ es la temperatura del aire en el tiempo $t$, $k$ es la constante de enfriamiento (depende del material y el entorno) y $t$ es el tiempo transcurrido.
 
-La presión, bajo el supuesto de volumen aproximadamente constante, se ajusta según la [ley de Gay-Lussac](https://www.educaplus.org/gases/ley_gaylussac.html) ($$P \propto T$$ a $$V$$ cte.), por lo que:
+La presión, bajo el supuesto de volumen aproximadamente constante, se ajusta según la [ley de Gay-Lussac](https://www.educaplus.org/gases/ley_gaylussac.html) ($P \propto T$ a $V$ cte.), por lo que:
 
 $$
 P(t) = P_\mathrm{frío}\,\frac{T(t)}{T_\mathrm{frío}}.
@@ -97,8 +97,8 @@ Con todo esto, nuestro objetivo es estimar cuánto tardará el neumático en enf
 
 Modelamos el neumático como dos subsistemas acoplados:
 
-1. Aire interno (masa $$m_\mathrm{aire}$$, calor específico $$c_\mathrm{aire}$$).
-2. Estructura del neumático (masa $$m_\mathrm{neum}$$, calor específico $$c_\mathrm{neum}$$).
+1. Aire interno (masa $m_\mathrm{aire}$, calor específico $c_\mathrm{aire}$).
+2. Estructura del neumático (masa $m_\mathrm{neum}$, calor específico $c_\mathrm{neum}$).
 
 > [!NOTE]
 > [Calor específico](https://areacooling.com/es/glosario-de-terminos-hvac/calor-especifico): cantidad de calor para elevar 1 kg en un grado Kelvin. Si requiere mucha energía para calentar, el calor específico es alto.
@@ -107,7 +107,7 @@ El [calor fluye](https://daniilopez10.wordpress.com/segundo-corte/conduccion-con
 
 ### Conducción a través de la goma
 
-El flujo de calor $$\dot{Q}_\mathrm{cond}$$ a través de la pared del neumático (espesor $$L$$, área $$A$$, conductividad $$k$$) está dado por la [ley de Fourier](http://www.sc.ehu.es/sbweb/fisica_/transporte/cond_calor/conduccion/conduccion.html):
+El flujo de calor $\dot{Q}_\mathrm{cond}$ a través de la pared del neumático (espesor $L$, área $A$, conductividad $k$) está dado por la [ley de Fourier](http://www.sc.ehu.es/sbweb/fisica_/transporte/cond_calor/conduccion/conduccion.html):
 
 $$
 \dot{Q}_\mathrm{cond} = \frac{k A}{L}\,(T_\mathrm{aire} - T_\mathrm{neum}).
@@ -125,25 +125,25 @@ $$
 \frac{\mathrm{d}T_\mathrm{aire}}{\mathrm{d}t} = -\frac{k A}{m_\mathrm{aire}\, c_\mathrm{aire}\, L}\,(T_\mathrm{aire} - T_\mathrm{neum}) \quad \text{(ecuación 1).}
 $$
 
-El signo negativo indica que $$T_\mathrm{aire}$$ disminuye con el tiempo si $$T_\mathrm{aire} > T_\mathrm{neum}$$.
+El signo negativo indica que $T_\mathrm{aire}$ disminuye con el tiempo si $T_\mathrm{aire} > T_\mathrm{neum}$.
 
 ### Convección en la superficie exterior
 
-El calor disipado al ambiente $$\dot{Q}_\mathrm{conv}$$ sigue la ley de Newton:
+El calor disipado al ambiente $\dot{Q}_\mathrm{conv}$ sigue la ley de Newton:
 
 $$
 \dot{Q}_\mathrm{conv} = h\, A\,(T_\mathrm{neum} - T_\mathrm{ambiente}),
 $$
 
-donde $$h$$ es el coeficiente de convección (depende del viento, geometría, etc.).
+donde $h$ es el coeficiente de convección (depende del viento, geometría, etc.).
 
-Balance para la estructura del neumático: recibe calor del aire ($$\dot{Q}_\mathrm{cond}$$) y lo pierde por convección ($$\dot{Q}_\mathrm{conv}$$):
+Balance para la estructura del neumático: recibe calor del aire ($\dot{Q}_\mathrm{cond}$) y lo pierde por convección ($\dot{Q}_\mathrm{conv}$):
 
 $$
 \dot{Q}_\mathrm{cond} - \dot{Q}_\mathrm{conv} = m_\mathrm{neum}\, c_\mathrm{neum}\,\frac{\mathrm{d}T_\mathrm{neum}}{\mathrm{d}t}.
 $$
 
-Sustituyendo $$\dot{Q}_\mathrm{cond}$$ y $$\dot{Q}_\mathrm{conv}$$:
+Sustituyendo $\dot{Q}_\mathrm{cond}$ y $\dot{Q}_\mathrm{conv}$:
 
 $$
 \frac{\mathrm{d}T_\mathrm{neum}}{\mathrm{d}t} = \frac{k A}{m_\mathrm{neum}\, c_\mathrm{neum}\, L}\,(T_\mathrm{aire} - T_\mathrm{neum}) - \frac{h A}{m_\mathrm{neum}\, c_\mathrm{neum}}\,(T_\mathrm{neum} - T_\mathrm{ambiente}) \quad \text{(ecuación 2).}
@@ -151,7 +151,7 @@ $$
 
 ### Sistema completo
 
-Sin simplificaciones adicionales y considerando todas las interacciones térmicas y masas, se obtiene un sistema acoplado de ecuaciones diferenciales para $$T_\mathrm{aire}(t)$$ y $$T_\mathrm{neum}(t)$$.
+Sin simplificaciones adicionales y considerando todas las interacciones térmicas y masas, se obtiene un sistema acoplado de ecuaciones diferenciales para $T_\mathrm{aire}(t)$ y $T_\mathrm{neum}(t)$.
 
 Definiciones útiles:
 
@@ -299,7 +299,7 @@ En **Newton** la temperatura cae como una **única exponencial**; no aparece el 
 
 Por tanto, el **tiempo de espera** calculado solo con **Newton** puede **subestimar** lo que hace falta; el **modelo completo** incorpora la **geometría térmica** relevante del caso.
 
-Si nos quisiérmos poner quisquillosos, también podríamos añadir al modelo: efecto de **radiacón** (a altas temperaturas, el neumático irradia como cuerpo negro una cantidad no despreciable de calor hacia el suelo y el entorno, no solo por convección), de la **humedad** del aire real del neumático, **convección natural Vs. forzada** (aumentaría el valor de $$h$$, e.g. a 20-30 W/(m^2·K) si hay viento) o incluso considerar que el interior de la goma está más caliente que el exterior (incorporación de la **ecuación de calor en derivadas parciales** para añadir dependencia espacial o análisis del **número de Biot** para estudiar el comportamiento de la transferencia de calor).
+Si nos quisiérmos poner quisquillosos, también podríamos añadir al modelo: efecto de **radiacón** (a altas temperaturas, el neumático irradia como cuerpo negro una cantidad no despreciable de calor hacia el suelo y el entorno, no solo por convección), de la **humedad** del aire real del neumático, **convección natural Vs. forzada** (aumentaría el valor de $h$, e.g. a 20-30 W/(m^2·K) si hay viento) o incluso considerar que el interior de la goma está más caliente que el exterior (incorporación de la **ecuación de calor en derivadas parciales** para añadir dependencia espacial o análisis del **número de Biot** para estudiar el comportamiento de la transferencia de calor).
 
 ## Referencias
 

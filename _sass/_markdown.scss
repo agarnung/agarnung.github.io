@@ -1,4 +1,8 @@
 .markdown-body {
+  // Escala global del texto de los posts: 1 = tamaño actual (1.25rem = 20px).
+  // 0.9 = 18px, 0.85 = 17px, 0.8 = 16px.
+  --blog-body-scale: 0.9;
+
   h1,
   h2 {
     margin-top: 32px;
@@ -241,7 +245,7 @@
   
   p,
   li {
-    font-size: 1.25rem; 
+    font-size: calc(1.25rem * var(--blog-body-scale));
     line-height: 1.5;
     text-align: justify;
   }
@@ -260,6 +264,6 @@
     }
   }
   
-    font-size: 1.25rem; 
+    font-size: calc(1.25rem * var(--blog-body-scale));
     line-height: 1.5;
 }

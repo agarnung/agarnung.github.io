@@ -109,7 +109,7 @@ This representation leads to the image domain being partitioned as the joint uni
 
 Level sets are extremely important in image processing from a variational perspective. Variational methods aim to minimize or maximize certain functionals to solve specific problems. In the case of level sets, the evolution of the contour is driven by the **minimization** of an energy functional, often related to the **length of the boundary**. This method naturally adapts to the underlying image structure, offering advantages in terms of robustness and flexibility in dealing with complex shapes.
 
-Let $$ u = u(\mathbf{x}) $$ and $$ f = f(\mathbf{x}) $$ be two scalar functions defined in $$ \mathbb{R}^n $$, where $$ u $$ is our image. Assume that $$ u $$ is Lipschitz continuous (i.e., it "does not change too fast") and that for almost every $$ \lambda \in \mathbb{R} $$, the level set $$ L_\lambda = \{ \mathbf{x} \in \mathbb{R}^n : u(\mathbf{x}) = \lambda \} $$ is a smooth hypersurface of $$ n-1 $$ dimensions in $$ \mathbb{R}^n $$. Also assume that $$ f $$ is continuous and integrable. Thus, it can be shown that the **co-area formula** holds, which can be represented as:
+Let $ u = u(\mathbf{x}) $ and $ f = f(\mathbf{x}) $ be two scalar functions defined in $ \mathbb{R}^n $, where $ u $ is our image. Assume that $ u $ is Lipschitz continuous (i.e., it "does not change too fast") and that for almost every $ \lambda \in \mathbb{R} $, the level set $ L_\lambda = \{ \mathbf{x} \in \mathbb{R}^n : u(\mathbf{x}) = \lambda \} $ is a smooth hypersurface of $ n-1 $ dimensions in $ \mathbb{R}^n $. Also assume that $ f $ is continuous and integrable. Thus, it can be shown that the **co-area formula** holds, which can be represented as:
 
 $$
 \int_{\mathbb{R}^n} |\nabla u| f \, dx = \int_{-\infty}^{+\infty} \left( \int_{L_\lambda} f \, ds \right) d\lambda,
@@ -117,13 +117,13 @@ $$
 
 The co-area formula is a powerful tool for functional analysis. It tells us that there is a natural connection between the total variation (TV) of an image and the perimeters of its level sets.
 
-For the specific case when $$ f(\mathbf{x}) = 1 $$ and the region of integration is a subset $$ \Omega \subset \mathbb{R}^n $$, we have:
+For the specific case when $ f(\mathbf{x}) = 1 $ and the region of integration is a subset $ \Omega \subset \mathbb{R}^n $, we have:
 
 $$
 \int_{\Omega} |\nabla u| \cdot 1 \, dx = \int_{-\infty}^{+\infty} \left( \int_{L_\lambda} 1 \, ds \right) d\lambda = \int_{-\infty}^{+\infty} \text{Per}(L_\lambda, \Omega) \, d\lambda,
 $$
 
-where $$ \text{Per} $$ represents the perimeter. This result shows that the total variation of an image is simply the sum of the lengths of each of its level sets. Instead of integrating directly in $$ \mathbb{R}^n $$, we can first integrate over each level set $$ L_\lambda $$, which represents all points where the image value is $$ \lambda $$, and then integrate over the values of $$ \lambda $$.
+where $ \text{Per} $ represents the perimeter. This result shows that the total variation of an image is simply the sum of the lengths of each of its level sets. Instead of integrating directly in $ \mathbb{R}^n $, we can first integrate over each level set $ L_\lambda $, which represents all points where the image value is $ \lambda $, and then integrate over the values of $ \lambda $.
 
 In this way, the contribution of all the discontinuities (jumps) in the image are taken into account when calculating the value of the integral, ensuring the contribution of the edges in the image model given by the TV. This does not happen in other image models, where the **edges** (gradients) are highly **penalized** (as is the case, for example, with the squared Euclidean norm); using these models in image processing generally results in undefined edges. This is part of the reason why level sets are so important for the application, which will be discussed further later.
 
@@ -158,7 +158,7 @@ And here are the histogram and the level sets (it has **256**):
   </tr>
 </table>
 
-The **perimeter** value is 1.01907e+06 (pixels), and the **total variation** value is 1.01668e+06 (isotropic) and 1.20593e+06 (anisotropic). The theorem does not seem to hold precisely. If we look closely, the model assuming $$ u(x, y) \in C^2(\Omega) $$ does not fit very well with this image, which contains a considerable amount of edges, rapid intensity jumps, impulsive and white noise (among others), and, above all, low resolution, leading to strong discretization and quantization effects that undermine continuous modeling. However, if we instead use a smoother function (image) — a 2D Gaussian, which is certainly of bounded variation (BV) — like the one below, let's see what happens...:
+The **perimeter** value is 1.01907e+06 (pixels), and the **total variation** value is 1.01668e+06 (isotropic) and 1.20593e+06 (anisotropic). The theorem does not seem to hold precisely. If we look closely, the model assuming $ u(x, y) \in C^2(\Omega) $ does not fit very well with this image, which contains a considerable amount of edges, rapid intensity jumps, impulsive and white noise (among others), and, above all, low resolution, leading to strong discretization and quantization effects that undermine continuous modeling. However, if we instead use a smoother function (image) — a 2D Gaussian, which is certainly of bounded variation (BV) — like the one below, let's see what happens...:
 
 ![original](../assets/blog_images/2025-02-10-level-sets/BV_image/original.png)
 
@@ -191,13 +191,13 @@ The **perimeter** value is 570025 (pixels), and the **total variation** value is
 
 # What do we need level sets for?
 
-The level set formulation is based on the observation that **a closed curve $$ f(s) $$ can be seen/described as a zero level(s)/crossing(s) of a function $$ \varphi(x, y) $$ in a higher dimension** (often called *characteristic function* or *embedding function*) and it allows major simplification, easily changing topology and incorporating region-based statistics, which other parametric methods do not allow. That is, it uses an implicit representation of contours by evolving a level set function, often used in segmentation problems. **Level sets** allow for the dynamic modeling of contours that can split, merge, and move over time, making them a powerful tool for capturing complex shapes in images. In the context of image processing, level sets can be used to extract meaningful regions, detect edges, and segment images into distinct areas. Today, this is a widely used way to evolve curves and surfaces numerically [4].
+The level set formulation is based on the observation that **a closed curve $ f(s) $ can be seen/described as a zero level(s)/crossing(s) of a function $ \varphi(x, y) $ in a higher dimension** (often called *characteristic function* or *embedding function*) and it allows major simplification, easily changing topology and incorporating region-based statistics, which other parametric methods do not allow. That is, it uses an implicit representation of contours by evolving a level set function, often used in segmentation problems. **Level sets** allow for the dynamic modeling of contours that can split, merge, and move over time, making them a powerful tool for capturing complex shapes in images. In the context of image processing, level sets can be used to extract meaningful regions, detect edges, and segment images into distinct areas. Today, this is a widely used way to evolve curves and surfaces numerically [4].
 
-Level sets evolve to track and adjust to objects of interest by modifying the underlying function $$ \varphi(x, y) $$ instead of $$ f(s) $$. To reduce the amount of computation required, only a small strip (frontier) around the locations of the current zero-crossing needs to be updated at each step, which results in what are called fast marching methods [6].
+Level sets evolve to track and adjust to objects of interest by modifying the underlying function $ \varphi(x, y) $ instead of $ f(s) $. To reduce the amount of computation required, only a small strip (frontier) around the locations of the current zero-crossing needs to be updated at each step, which results in what are called fast marching methods [6].
 
-For example, a curve in $$ \mathbb{R}^2 $$ can be represented as the zero-level line of a function $$ \mathbb{R}^2 \to \mathbb{R} $$, e.g. the signed distance to the curve, negative inside and positive outside, as int he header image shown at the top of the post.
+For example, a curve in $ \mathbb{R}^2 $ can be represented as the zero-level line of a function $ \mathbb{R}^2 \to \mathbb{R} $, e.g. the signed distance to the curve, negative inside and positive outside, as int he header image shown at the top of the post.
 
-Mathematically, let us assume that the unknown set of edges $$ K $$ is the boundary of an open and bounded subset of $$ \Omega $$; thus $$ K $$ can be represented by $$ K = \{ \mathbf{x} \in \Omega : \varphi(\mathbf{x}) = 0 \} $$ for some (unknown) Lipschitz continuous function $$ \varphi : \Omega \to \mathbb{R} $$, called a level set function. More "continuous" conditions such as higher resolution and a method for calculating the sub-pixel contour length, among others, could help the formula hold more precisely, but we will move on to discuss another interesting issue...
+Mathematically, let us assume that the unknown set of edges $ K $ is the boundary of an open and bounded subset of $ \Omega $; thus $ K $ can be represented by $ K = \{ \mathbf{x} \in \Omega : \varphi(\mathbf{x}) = 0 \} $ for some (unknown) Lipschitz continuous function $ \varphi : \Omega \to \mathbb{R} $, called a level set function. More "continuous" conditions such as higher resolution and a method for calculating the sub-pixel contour length, among others, could help the formula hold more precisely, but we will move on to discuss another interesting issue...
 
 ## Segmentation
 
@@ -205,11 +205,11 @@ The main purpose of segmentation is to find the contours of objects in images pa
 
 Thus, the main purpose of segmentation through GAC and level sets is to model the contours of objects as curves that (typically) must move with a certain speed to match the highest gradients. The level set evolution for a GAC, the characteristic function **φ** is updated based on the curvature of the underlying surface modulated by an edge/speed function g(I), as well as the gradient of g(I), thereby attracting it to strong edges [6].
 
-The problem is that dealing with the evolution of the curve in the image explicitly (i.e., parametrizing the curve and discretizing its equations) can be costly; that's why one of the main advantages of GAC is that it can be formulated as a *level set* problem, which tackles that difficulty. A **level set** defined by $$ \phi $$ can be defined as follows:
+The problem is that dealing with the evolution of the curve in the image explicitly (i.e., parametrizing the curve and discretizing its equations) can be costly; that's why one of the main advantages of GAC is that it can be formulated as a *level set* problem, which tackles that difficulty. A **level set** defined by $ \phi $ can be defined as follows:
 
-- $$ \phi(x, y) = 0 $$ for all points $$ (x, y) $$ that are on the curve.
-- $$ \phi(x, y) > 0 $$ for points inside the region delimited by the curve.
-- $$ \phi(x, y) < 0 $$ for points outside the region delimited by the curve.
+- $ \phi(x, y) = 0 $ for all points $ (x, y) $ that are on the curve.
+- $ \phi(x, y) > 0 $ for points inside the region delimited by the curve.
+- $ \phi(x, y) < 0 $ for points outside the region delimited by the curve.
 
 Thanks to this implicit representation, important geometric attributes can be calculated, such as:
 
@@ -218,7 +218,7 @@ $$
 N = \frac{\nabla \phi}{|\nabla \phi|}
 $$
 
-2. The **mean curvature** $$ \kappa $$, which is given by the divergence of the unit normal:
+2. The **mean curvature** $ \kappa $, which is given by the divergence of the unit normal:
 $$
 \kappa = \nabla \cdot N = \text{div} \left( \frac{\nabla \phi}{|\nabla \phi|} \right)
 $$
@@ -230,9 +230,9 @@ $$
 $$
 
 where:
-- $$ g(I) $$ is a function based on the image gradient that acts as a stopping criterion, i.e., it halts the evolution when the curve encounters a strong edge.
+- $ g(I) $ is a function based on the image gradient that acts as a stopping criterion, i.e., it halts the evolution when the curve encounters a strong edge.
 - The first part of the equation contains the mean curvature term, which smooths the curve.
-- The second part contains a normal velocity term $$ V $$, which moves the curve according to the content of the image.
+- The second part contains a normal velocity term $ V $, which moves the curve according to the content of the image.
 
 # More?
 

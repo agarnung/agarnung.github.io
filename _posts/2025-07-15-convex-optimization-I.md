@@ -33,10 +33,10 @@ $$
 \text{s.a. } l_j \leq x_j \leq u_j \quad \forall j \in \{1,2\}
 $$
 
-- $$ x \in \mathbb{R}^2 $$: cantidad de energía que queremos generar de cada tecnología (solar $$x_0$$, eólica $$x_1$$), constantes durante el horizonte de optimización.
-- $$ A_i $$: vector con coeficientes de producción para cada fuente en el periodo $$i$$, basada en los datos medidos (o estimada de un forecast de la producción horaria).
-- $$ y_i $$: demanda real observada en el periodo $$i$$.
-- $$ l_j, u_j $$: límites físicos de producción para cada tecnología.
+- $ x \in \mathbb{R}^2 $: cantidad de energía que queremos generar de cada tecnología (solar $x_0$, eólica $x_1$), constantes durante el horizonte de optimización.
+- $ A_i $: vector con coeficientes de producción para cada fuente en el periodo $i$, basada en los datos medidos (o estimada de un forecast de la producción horaria).
+- $ y_i $: demanda real observada en el periodo $i$.
+- $ l_j, u_j $: límites físicos de producción para cada tecnología.
 
 Esto quiere decir: queremos encontrar un **valor fijo de producción para cada fuente** (por simplicidad operativa), que cubra bien una serie de demandas reales pasadas, ponderadas por las eficiencias horarias medidas (o estimadas).
 
@@ -60,8 +60,8 @@ Se considera que usar coeficientes es más intersante que los kWh crudos porque 
 
 Definimos los límites físicos de producción/generación de cada tecnología:
 
-- Solar: $$ x_0 \in [0, 150] \ kW$$
-- Eólica: $$ x_1 \in [0, 100] \ kW$$
+- Solar: $ x_0 \in [0, 150] \ kW$
+- Eólica: $ x_1 \in [0, 100] \ kW$
 
 La matriz A y el vector y quedan así:
 
@@ -74,11 +74,11 @@ A = [
 y = [95, 110, 120]
 ```
 
-Cada fila $$Ai$$​ se multiplica por el vector de decisiones $$x=[x0​,x1​]$$ para obtener la energía generada efectiva en ese periodo.
+Cada fila $Ai$​ se multiplica por el vector de decisiones $x=[x0​,x1​]$ para obtener la energía generada efectiva en ese periodo.
 
 ## Reformulación con variables auxiliares
 
-Para manejar el valor absoluto (función no diferenciable en $$x = 0$$), introducimos variables auxiliares $$ei$$​ que satisfacen:
+Para manejar el valor absoluto (función no diferenciable en $x = 0$), introducimos variables auxiliares $ei$​ que satisfacen:
 
 $$
 ei​≥Ai​x−yi​, \ ei​≥−(Ai​x−yi​)

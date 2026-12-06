@@ -78,7 +78,7 @@ The characters can be written in either white or black. To add some adaptability
 $$\bar{x} = \frac{\sum_{y=0}^{n-1} \sum_{x=0}^{m-1} x \cdot I(x, y)}{\sum_{y=0}^{n-1} \sum_{x=0}^{m-1} I(x, y)},$$
 $$\bar{y} = \frac{\sum_{y=0}^{n-1} \sum_{x=0}^{m-1} y \cdot I(x, y)}{\sum_{y=0}^{n-1} \sum_{x=0}^{m-1} I(x, y)}.$$
 
-where $$n$$ is the total of rows, $$m$$ is the total of columns, $$I(x, y) \in \{0, 1\}$$ is the (binary, in this case) pixel intensity and $$(x, y) \in [0, 512)^2$$ is the pixel position.
+where $n$ is the total of rows, $m$ is the total of columns, $I(x, y) \in \{0, 1\}$ is the (binary, in this case) pixel intensity and $(x, y) \in [0, 512)^2$ is the pixel position.
 
 ```cpp
 // Compute the centroid of the image
@@ -98,7 +98,7 @@ const double centroidX = sumX / sumIntensity;
 const double centroidY = sumY / sumIntensity;
 ```
 
-2. Now, we compute the shape dispersion matrix $$M$$ with the moments $$m_{11}$$ (second moment along the $$x$$-axis), $$m_{22}$$ (second moment along the $$y$$-axis), $$m_{12}$$ and $$m_{21}$$ (cross moments that represent correlations between $$x$$ and $$y$$):
+2. Now, we compute the shape dispersion matrix $M$ with the moments $m_{11}$ (second moment along the $x$-axis), $m_{22}$ (second moment along the $y$-axis), $m_{12}$ and $m_{21}$ (cross moments that represent correlations between $x$ and $y$):
 
 $$
 M = 
@@ -138,7 +138,7 @@ cv::Mat M = (cv::Mat_<double>(2, 2) << m11, m12, m21, m22);
 
 ```
 
-3. Compute the eigenvalues and eigenvectors of $$M$$:
+3. Compute the eigenvalues and eigenvectors of $M$:
 ```cpp
 cv::Mat eigenvalues, eigenvectors;
 cv::eigen(M, eigenvalues, eigenvectors);
@@ -148,13 +148,13 @@ cv::Vec2d E1(eigenvectors.at<double>(0, 0), eigenvectors.at<double>(1, 0));
 cv::Vec2d E2(eigenvectors.at<double>(0, 1), eigenvectors.at<double>(1, 1));
 ```
 
-4. Align the image with the _spectrum_ of $$M$$:  
+4. Align the image with the _spectrum_ of $M$:  
 To do this, we perform the following transformations:
-- Translate the origin to the centroid $$(\bar{x}, \bar{y})$$,
-- Rotate the axes to align with the eigenvectors of $$M$$,
-- Scale the axes according to the eigenvalues $$\lambda_1$$ and $$\lambda_2$$.
+- Translate the origin to the centroid $(\bar{x}, \bar{y})$,
+- Rotate the axes to align with the eigenvectors of $M$,
+- Scale the axes according to the eigenvalues $\lambda_1$ and $\lambda_2$.
 
-To ensure that the area of the transformed image approximately matches the area of the input image (which may be of interest), we introduce an adaptive scaling factor $$k$$ based on the area of the character:
+To ensure that the area of the transformed image approximately matches the area of the input image (which may be of interest), we introduce an adaptive scaling factor $k$ based on the area of the character:
 ```cpp
 const int whitePixelCountOriginal = cv::countNonZero(image);
 
@@ -251,8 +251,8 @@ We will understand the above code:
 * **Error Calculation**:  
    After constructing the transformed image, the number of white pixels in the transformed image is compared (relative difference between areas) with the original number of white pixels.
 
-* **Adjustment of Scaling Factor $$k$$**:  
-   If the transformed image's area is smaller than the original, $$k$$ is increased, otherwise $$k$$ is decreased. This brings transformed area closer to the original in each iteration.
+* **Adjustment of Scaling Factor $k$**:  
+   If the transformed image's area is smaller than the original, $k$ is increased, otherwise $k$ is decreased. This brings transformed area closer to the original in each iteration.
 
 * **Stopping criteria**:  
    The algorithm terminates when the error between the original and transformed image areas is below the specified tolerance, or when the maximum number of iterations is reached.

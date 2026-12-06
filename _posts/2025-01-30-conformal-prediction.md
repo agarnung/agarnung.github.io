@@ -51,11 +51,11 @@ $$
 
 Where:
 
-- $$P(Y_{n+1} \in \tau(X_{n+1})) $$is the probability that the real number falls within the range you predicted.
-- $$\tau(X_{n+1}) $$is the prediction range for the next roll.
-- $$1 - \alpha $$is your confidence level (e.g., a 95% confidence).
+- $P(Y_{n+1} \in \tau(X_{n+1})) $is the probability that the real number falls within the range you predicted.
+- $\tau(X_{n+1}) $is the prediction range for the next roll.
+- $1 - \alpha $is your confidence level (e.g., a 95% confidence).
 
-So, if your confidence is 95% ($$\alpha = 0.05$$), that means the real value must fall within your prediction range 95% of the time.
+So, if your confidence is 95% ($\alpha = 0.05$), that means the real value must fall within your prediction range 95% of the time.
 
 The **efficiency** in this case refers to how small or large your predicted range is. If you can make a precise and very narrow prediction, that means your prediction is efficient. For example, if you know the die has a 95% chance of landing on an odd number, but you could also predict between "odd" and "even," this would be less efficient because the range would be larger.
 
@@ -67,17 +67,17 @@ To make a conformal prediction, you first need a **scoring function**: a rule to
 
 - **In classification**, the score measures how confident your model is in its answer. For example, if the model says "there is an 80% chance it’s even," the score would measure how close it was to reality.
 
-Once you have your scores (i.e., how wrong your previous predictions were), you calculate a **percentile** to determine how large your prediction range should be. The$$(1 - \alpha)$$percentile gives you the threshold beyond which you would not accept a prediction as valid.
+Once you have your scores (i.e., how wrong your previous predictions were), you calculate a **percentile** to determine how large your prediction range should be. The$(1 - \alpha)$percentile gives you the threshold beyond which you would not accept a prediction as valid.
 
 Finally, you create the **prediction range** for the next instance. This range will include all values$$$Y $$whose score is less than this percentile value, ensuring that your prediction is reliable with the desired confidence level.
 
-For example, if you get a score of $$\hat{e}$$, then your prediction set for the next roll would be:
+For example, if you get a score of $\hat{e}$, then your prediction set for the next roll would be:
 
 $$
     \tau(X_{n+1}) = \{ Y : s(X_{n+1}, Y) \leq \hat{e} \}
 $$
 
-This set includes all possible answers $$Y $$that fall within a range that gives you a high probability of being correct, based on what you have learned from previous rolls.
+This set includes all possible answers $Y $that fall within a range that gives you a high probability of being correct, based on what you have learned from previous rolls.
 
 ## Extensions of CP
 
@@ -116,7 +116,7 @@ $$
     [\hat{Y} - 5, \hat{Y} + 5] = [95, 105]
 $$
 
-this means that the true price will fall within this interval with a probability of $$1 - \alpha$$.
+this means that the true price will fall within this interval with a probability of $1 - \alpha$.
 
 Conformal prediction is particularly useful in high-stakes fields, offering a clearer understanding of prediction limits and helping make more informed decisions.
 

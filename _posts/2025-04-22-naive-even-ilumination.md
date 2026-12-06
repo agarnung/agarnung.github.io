@@ -19,7 +19,7 @@ When we observe an image with uneven illumination, we often sense that something
 
 # Theoretical Background
 
-Imagine a grayscale image as a 3D surface, where each pixel has coordinates $$(x, y)$$ and an intensity $$z$$. If we fit a plane to this surface using linear regression (least squares), we obtain a representation of the general intensity trend across the image.
+Imagine a grayscale image as a 3D surface, where each pixel has coordinates $(x, y)$ and an intensity $z$. If we fit a plane to this surface using linear regression (least squares), we obtain a representation of the general intensity trend across the image.
 
 This plane can be interpreted as capturing the global illumination or tonal bias of the image. By centering this plane around zero and scaling it appropriately, we can add it to the original image to enhance intensity differences: bright areas become darker and dark areas become brighter, thus improving the homogeneity of illumination.
 
@@ -61,7 +61,7 @@ c
 = I,
 $$
 
-where $$I$$ is the vector of intensities and:
+where $I$ is the vector of intensities and:
 
 $$
 A = \begin{bmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ \vdots & \vdots & \vdots \end{bmatrix}

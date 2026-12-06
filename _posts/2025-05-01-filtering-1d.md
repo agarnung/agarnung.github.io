@@ -174,9 +174,9 @@ m_t, & \text{otherwise}
 \end{cases}
 $$
 where:
-- $$ m_t $$: Median in main window
-- $$ S_t $$: Approximate MAD (median-filtered deviations)
-- $$ t $$: Threshold (equivalent to κ in classic Hampel)
+- $ m_t $: Median in main window
+- $ S_t $: Approximate MAD (median-filtered deviations)
+- $ t $: Threshold (equivalent to κ in classic Hampel)
 
 **Parameters**:
 - `window_size`: Main window size
@@ -206,7 +206,7 @@ $$
 \text{PSNR} = 10 \cdot \log_{10} \left( \frac{\max(y)^2}{\text{MSE}} \right),
 $$
 
-where $$ \max(y) $$ is signal peak value (e.g., 1 for normalized signals).
+where $ \max(y) $ is signal peak value (e.g., 1 for normalized signals).
 
 ## Noise Model
 Our mathematical noise model combines:
@@ -242,8 +242,8 @@ y_i = x_i + \eta_i + s_i,
 $$
 
 where:  
-- $$\eta_i \sim \mathcal{N}(0, \sigma^2)$$: Gaussian noise  
-- $$s_i$$: Spike term (0 or amplitude $$A \sim \mathcal{U}(0, A_{\text{max}})$$)
+- $\eta_i \sim \mathcal{N}(0, \sigma^2)$: Gaussian noise  
+- $s_i$: Spike term (0 or amplitude $A \sim \mathcal{U}(0, A_{\text{max}})$)
 
 ## Results
 

@@ -18,14 +18,14 @@ La limpieza de platos (ya sea de saliva, aceites, grasas o restos líquidos de c
 
 ### Energía térmica y ruptura de enlaces débiles
 
-Al elevar la temperatura del agua ($$T$$), se incrementa la velocidad de las moléculas y, con ello, la [energía cinética promedio](http://hyperphysics.phy-astr.gsu.edu/hbasees/Kinetic/eqpar.html#c2) de sus moléculas:
+Al elevar la temperatura del agua ($T$), se incrementa la velocidad de las moléculas y, con ello, la [energía cinética promedio](http://hyperphysics.phy-astr.gsu.edu/hbasees/Kinetic/eqpar.html#c2) de sus moléculas:
 
 $$E_k = \frac{3}{2} k_B T$$
 
-donde $$k_B$$ es la constante de Boltzmann y $$T$$ la temperatura absoluta. Esto facilita la ruptura de interacciones **inter**moleculares débiles:
+donde $k_B$ es la constante de Boltzmann y $T$ la temperatura absoluta. Esto facilita la ruptura de interacciones **inter**moleculares débiles:
 
-- **Puentes de Hidrógeno** (entre hidrógeno y oxígeno): [Dominantes en moléculas](https://epgp.inflibnet.ac.in/epgpdata/uploads/epgp_content/food_technology/food_chemistry/02.water_in_food_systems/et/10_et_m2.pdf) (además que en el agua), como en grasas, almidones, azúcares y proteínas. La energía térmica supera su [energía de cohesión](https://www.sciencedirect.com/topics/physics-and-astronomy/hydrogen-bond); esta última no excede los 0.42 eV ($$40 \, \text{kJ/mol}$$), mucho menor que los [enlaces covalentes ordinarios](https://study.com/academy/lesson/covalent-compounds-properties-naming-formation.html). La energía de ruptura de un puente de hidrógeno (sabiendo que 1 mol tiene $$6.022 \times 10^{23}$$ moléculas) es $$6.64 \times 10^{-23} \, \text{J/molécula}$$. Sustituyendo el valor de $$k_B = 1.38 \times 10^{-23} \, \text{J/K}$$, nos da una temperatura de 255 K, aprox. -18 ºC. Esto es una temperatura muy baja; las moléculas en este punto estarían vibrando con más intensidad y los puentes de hidrógeno podrían debilitarse o romperse parcialmente. Sin embargo, esto no implica necesariamente que el agua pase de líquido a gas, sino que las interacciones intermoleculares se debilitan, lo que puede afectar propiedades como la viscosidad o la capacidad de disolución. 
-- **Fuerzas de Van der Waals**: Interacciones dipolo-dipolo inducidas ($$E_{\text{vdW}} \approx 0.1\text{--}5 \, \text{kJ/mol}$$). Su ruptura permite separar moléculas no polares (e.g. aceites) de superficies.
+- **Puentes de Hidrógeno** (entre hidrógeno y oxígeno): [Dominantes en moléculas](https://epgp.inflibnet.ac.in/epgpdata/uploads/epgp_content/food_technology/food_chemistry/02.water_in_food_systems/et/10_et_m2.pdf) (además que en el agua), como en grasas, almidones, azúcares y proteínas. La energía térmica supera su [energía de cohesión](https://www.sciencedirect.com/topics/physics-and-astronomy/hydrogen-bond); esta última no excede los 0.42 eV ($40 \, \text{kJ/mol}$), mucho menor que los [enlaces covalentes ordinarios](https://study.com/academy/lesson/covalent-compounds-properties-naming-formation.html). La energía de ruptura de un puente de hidrógeno (sabiendo que 1 mol tiene $6.022 \times 10^{23}$ moléculas) es $6.64 \times 10^{-23} \, \text{J/molécula}$. Sustituyendo el valor de $k_B = 1.38 \times 10^{-23} \, \text{J/K}$, nos da una temperatura de 255 K, aprox. -18 ºC. Esto es una temperatura muy baja; las moléculas en este punto estarían vibrando con más intensidad y los puentes de hidrógeno podrían debilitarse o romperse parcialmente. Sin embargo, esto no implica necesariamente que el agua pase de líquido a gas, sino que las interacciones intermoleculares se debilitan, lo que puede afectar propiedades como la viscosidad o la capacidad de disolución. 
+- **Fuerzas de Van der Waals**: Interacciones dipolo-dipolo inducidas ($E_{\text{vdW}} \approx 0.1\text{--}5 \, \text{kJ/mol}$). Su ruptura permite separar moléculas no polares (e.g. aceites) de superficies.
 
 #### Ecuación de Arrhenius:
 La tasa de ruptura de enlaces sigue:
@@ -34,7 +34,7 @@ $$
 k = A e^{-E_a/(RT)}
 $$
 
-donde $$k$$ es la constante de velocidad, $$E_a$$ la energía de activación, y $$R$$ la constante de los gases. Un aumento de $$T$$ aumenta el término exponencial, y con ello del valor de $$k$$. Esto significa que las reacciones químicas (como la descomposición o solubilización) aceleran exponencialmente con la temperatura, haciendo más rápida la disolución de residuos. Desde este punto de vista tiene sentido utilizar agua caliente para este fin.
+donde $k$ es la constante de velocidad, $E_a$ la energía de activación, y $R$ la constante de los gases. Un aumento de $T$ aumenta el término exponencial, y con ello del valor de $k$. Esto significa que las reacciones químicas (como la descomposición o solubilización) aceleran exponencialmente con la temperatura, haciendo más rápida la disolución de residuos. Desde este punto de vista tiene sentido utilizar agua caliente para este fin.
 
 > [!WARNING] ¿Y los restos de saliva, desaparecen?
 >
@@ -46,7 +46,7 @@ donde $$k$$ es la constante de velocidad, $$E_a$$ la energía de activación, y 
 
 ### Reducción de Viscosidad y Tensión Superficial
 
-#### Viscosidad ($$\eta$$)
+#### Viscosidad ($\eta$)
 
 > [!NOTE]
 > Fluidos newtonianos
@@ -58,7 +58,7 @@ La viscosidad es una medida de la resistencia interna al flujo dentro de un líq
 
 $$\eta \propto e^{B/T}$$
 
-donde $$B$$ es un parámetro característico de cada sustancia. Al calentar, las grasas disminuyen su viscosidad, facilitando el flujo y arrastre. Sin embargo, la ecuación de Andrade es válida, o segura, solo para un rango limitado de temperatura, según la sustancia de interés.
+donde $B$ es un parámetro característico de cada sustancia. Al calentar, las grasas disminuyen su viscosidad, facilitando el flujo y arrastre. Sin embargo, la ecuación de Andrade es válida, o segura, solo para un rango limitado de temperatura, según la sustancia de interés.
 
 > [!NOTE]
 > Fuerzas de Van der Waals
@@ -83,7 +83,7 @@ Los aceites y grasas son compuestos hidrofóbicos que no se mezclan fácilmente 
 > La emulsificación es la unión más o menos homogénea de dos líquidos inmiscibles, o sea, que no se mezclan totalmente el uno con el otro un proceso. Permite combinar dos líquidos que no se mezclan fácilmente, como el agua y el aceite. El resultado es una emulsión, esto es, una mezcla estable de dos fases líquidas. 
 > Por ejemplo, conlleva la formación de pequeñas gotitas dispersas en agua, típicamente mediante una máquina rotor-estátor. La emulsión implica que pequeñas gotas de un líquido (como el aceite) estén dispersas de manera estable en otro líquido (como el agua).
 
-#### Tensión Superficial ($$\gamma$$)
+#### Tensión Superficial ($\gamma$)
 
 > [!TIP]
 > Surfractantes
@@ -96,7 +96,7 @@ $$
 \gamma = k \left( T_c - T - 6 \right),
 $$
 
-donde $$T_c$$ es la temperatura crítica. Al aumentar $$T$$, $$\gamma$$ disminuye, mejorando la humectación de superficies.
+donde $T_c$ es la temperatura crítica. Al aumentar $T$, $\gamma$ disminuye, mejorando la humectación de superficies.
 
 La [tensión superficial](https://es.wikipedia.org/wiki/Tensi%C3%B3n_superficial) del agua es de aproximadamente 72 mN/m (o 72 dina/cm) a temperatura ambiente (20 ºC). Otras sustancias tienen [diferentes tensiones superficiales](https://www.researchgate.net/publication/269094854_Surface_Tension_Prediction_of_Vegetable_Oils_Using_Artificial_Neural_Networks_and_Multiple_Linear_Regression/figures). Los [aceites](https://www.researchgate.net/publication/282997104_Separation_of_toxic_heavy_metals_from_its_aqueous_solution_using_environmentally_benign_vegetable_oil_as_liquid_membrane/figures?lo=1) suelen rondar los 30 dina/cm, es decir, tienen [tensiones superficiales menores que el agua](https://www.cradle-cfd.com/media/column/a143), lo que influye en su comportamiento hidrofóbico. Una alta tensión superficial en el agua (sin aditivos) hace que ésta tienda a formar gotas en vez de extenderse sobre la superficie, lo que limita su capacidad para penetrar y desprender la suciedad adherida. Sin embargo, es posible reducir su tensión superficial incrementando su temperatura o mezclándola con otras sustancias, como surfactantes. Así es como los detergentes, al añadirse al agua, reducen la tensión superficial (a menudo hasta valores cercanos a 30–40 mN/m) y favorecen la humectación de la superficie del plato, facilitando la emulsificación (mezcla de dos líquidos "difíciles de mezclar") y remoción de sustancias oleosas y grasas.
 
@@ -123,7 +123,7 @@ En [esta tabla](https://www.microcare.com/es-US/Resources/Resource-Center/FAQs/H
 >
 > La hidrólisis es una reacción química que implica la acción del agua sobre otras especies, bien modificando sus propiedades ácido-base, o bien provocando la ruptura de determinados enlaces, fragmentado la molécula y dando lugar a otras especies distintas a la molécula original.
 
-Dos átomos de carbono pueden formar un enlace covalente fuerte. Para romper un enlace $$C\text{--}C$$, se [necesita en promedio](https://bioquibi.webs.ull.es/temascompletos/InteraccionesNC/presentacion.htm) aprox. $$E \approx 350 \, \text{kJ/mol}$$ (energía de disociación), mientras que el agua tiene una capacidad calorífica de 4.184 J/g·°C [lo que significa que para elevar la temperatura de 1 gramo de agua en 1 °C, se requieren 4.184 julios de energía], con lo que si consideramos, por exagerar, 18 g de agua [que es aproximadamente 1 mol, 6,022 x 10^23 moléculas de H2O], la energía absorbida al calentarla de 25 °C a 100 °C sería: 4.184 J/g·°C × 75 °C × 18 g = 5648.4 J, muy por debajo de los 348000 J necesarios para romper un mol de enlaces C-C. Aunque el agua caliente no rompe enlaces covalentes fuertes como este, sí que induce hidrólisis en grupos funcionales:
+Dos átomos de carbono pueden formar un enlace covalente fuerte. Para romper un enlace $C\text{--}C$, se [necesita en promedio](https://bioquibi.webs.ull.es/temascompletos/InteraccionesNC/presentacion.htm) aprox. $E \approx 350 \, \text{kJ/mol}$ (energía de disociación), mientras que el agua tiene una capacidad calorífica de 4.184 J/g·°C [lo que significa que para elevar la temperatura de 1 gramo de agua en 1 °C, se requieren 4.184 julios de energía], con lo que si consideramos, por exagerar, 18 g de agua [que es aproximadamente 1 mol, 6,022 x 10^23 moléculas de H2O], la energía absorbida al calentarla de 25 °C a 100 °C sería: 4.184 J/g·°C × 75 °C × 18 g = 5648.4 J, muy por debajo de los 348000 J necesarios para romper un mol de enlaces C-C. Aunque el agua caliente no rompe enlaces covalentes fuertes como este, sí que induce hidrólisis en grupos funcionales:
 
 > [!TIP]
 > ¿Qué enlaces son los más comunes en los restos de comida?
@@ -155,26 +155,26 @@ El agua caliente ayuda a volatilizar los compuestos aromáticos. Muchos ésteres
 > [!TIP]
 > [Constante de Boltzmann y constante de los gases ideales](https://es.wikipedia.org/wiki/Constante_de_Boltzmann)
 >
-> Macroscópicamente, la ley de los gases ideales establece que, para un gas ideal, el producto de la presión $$p$$ y el volumen $$V$$ es proporcional al producto de cantidad de sustancia $$n$$ y la temperatura absoluta $$T$$:
+> Macroscópicamente, la ley de los gases ideales establece que, para un gas ideal, el producto de la presión $p$ y el volumen $V$ es proporcional al producto de cantidad de sustancia $n$ y la temperatura absoluta $T$:
 > 
-> $$p V = n R T$$
+> $p V = n R T$
 > 
-> donde $$R$$ es la constante molar de los gases (8.31446261815324 J·K⁻¹·mol⁻¹). Introduciendo la constante de Boltzmann como la constante de gas por molécula $$k_B = R/N_A$$ transforma la ley de los gases ideales en una forma alternativa:
+> donde $R$ es la constante molar de los gases (8.31446261815324 J·K⁻¹·mol⁻¹). Introduciendo la constante de Boltzmann como la constante de gas por molécula $k_B = R/N_A$ transforma la ley de los gases ideales en una forma alternativa:
 > 
-> $$p V = N k_B T$$
+> $p V = N k_B T$
 > 
-> donde $$N$$ es el número de moléculas del gas. 
+> donde $N$ es el número de moléculas del gas. 
 
-Visto de otra forma, podemos fijarnos en la energía térmica necesaria para [romper enlaces covalentes simples](https://quimicax2011.blogspot.com/2011/07/energetica-de-enlaces-covalentes.html) (simples, como los C–H o C–C), que es $$E_a \approx 200\text{--}400 \, \text{kJ/mol}$$.
+Visto de otra forma, podemos fijarnos en la energía térmica necesaria para [romper enlaces covalentes simples](https://quimicax2011.blogspot.com/2011/07/energetica-de-enlaces-covalentes.html) (simples, como los C–H o C–C), que es $E_a \approx 200\text{--}400 \, \text{kJ/mol}$.
 
-A 100 °C (373 K), la [energía térmica promedio](http://hyperphysics.phy-astr.gsu.edu/hbasees/Kinetic/eqpar.html#c2) por mol de moléculas se puede estimar utilizando la constante de los gases ideales $$ R $$ (8.314 J/mol·K):
+A 100 °C (373 K), la [energía térmica promedio](http://hyperphysics.phy-astr.gsu.edu/hbasees/Kinetic/eqpar.html#c2) por mol de moléculas se puede estimar utilizando la constante de los gases ideales $ R $ (8.314 J/mol·K):
 
 $$
 E = R \cdot T = 8.314\,\text{J/mol·K} \times 373\,\text{K} \approx 3.1\,\text{kJ/mol}
 $$
 
 > [!NOTE]
-> Cabe destacar que si usáramos la [constante de Boltzmann](http://hyperphysics.phy-astr.gsu.edu/hbasees/Kinetic/eqpar.html), $$k_B$$, la ecuación representaría la energía térmica promedio por partícula ($$k_B T \approx 2.5 \, \text{kJ/mol}$$ a $$100^\circ \text{C}$$), no por mol.
+> Cabe destacar que si usáramos la [constante de Boltzmann](http://hyperphysics.phy-astr.gsu.edu/hbasees/Kinetic/eqpar.html), $k_B$, la ecuación representaría la energía térmica promedio por partícula ($k_B T \approx 2.5 \, \text{kJ/mol}$ a $100^\circ \text{C}$), no por mol.
 
 Así, la energía necesaria para romper enlaces covalentes fuertes es significativamente mayor que la proporcionada por agua en ebullición. Por ello, se requiere acción mecánica o química adicional para potenciar la rotura de los enlaces más fuertes frecuentemente presentes en los restos de comida.
 
@@ -184,7 +184,7 @@ Aplicar jabón o detergente con carácter básico ([pH básico](https://torkalpo
 
 Algunos [detergentes](https://nunalin.com/blog/understanding-the-chemistry-of-dish-detergents-142.htm) modernos para platos contienen enzimas, moléculas biológicas que aceleran las reacciones químicas. Las enzimas en los detergentes para platos están diseñadas para atacar manchas específicas, como las proteínas de los residuos de alimentos. Al descomponer estas moléculas complejas en fragmentos más pequeños y solubles, las enzimas mejoran la eficiencia de limpieza del detergente.
 
-Los detergentes contienen moléculas [anfifílicas](https://es.wikipedia.org/wiki/Mol%C3%A9cula_anfif%C3%ADlica) (esto es, que tienen propiedades tanto hidrófilas como hidrófobas, permitiéndoles interactuar con el agua y con las grasas, pudiendo estar parcialmente disueltas en agua) que reducen la tensión superficial $$\gamma$$ (funcionan como tensioactivos) y forman micelas (membranas celulares o partículas muy pequeñas compuestas de sustancias solubles en agua que se juntan formando una bola, permitiendo transportar otras sustancias en su interior [e.g. arrastrar las moléculas de grasa]). La [concentración micelar crítica](https://books.google.es/books?id=5IxIgmYV1K8C&pg=PA692&dq=Critical+micelle+concentration&hl=fr&ei=BSBXTMqrG4H_4Aaf4pSnBQ&sa=X&oi=book_result&ct=result&redir_esc=y#v=onepage&q&f=false) ([CMC](https://investigacion.unirioja.es/documentos/61765e029a6e185d87489fc0)) es la concentración mínima de un tensioactivo a partir de la cual se forman micelas y depende de la temperatura:
+Los detergentes contienen moléculas [anfifílicas](https://es.wikipedia.org/wiki/Mol%C3%A9cula_anfif%C3%ADlica) (esto es, que tienen propiedades tanto hidrófilas como hidrófobas, permitiéndoles interactuar con el agua y con las grasas, pudiendo estar parcialmente disueltas en agua) que reducen la tensión superficial $\gamma$ (funcionan como tensioactivos) y forman micelas (membranas celulares o partículas muy pequeñas compuestas de sustancias solubles en agua que se juntan formando una bola, permitiendo transportar otras sustancias en su interior [e.g. arrastrar las moléculas de grasa]). La [concentración micelar crítica](https://books.google.es/books?id=5IxIgmYV1K8C&pg=PA692&dq=Critical+micelle+concentration&hl=fr&ei=BSBXTMqrG4H_4Aaf4pSnBQ&sa=X&oi=book_result&ct=result&redir_esc=y#v=onepage&q&f=false) ([CMC](https://investigacion.unirioja.es/documentos/61765e029a6e185d87489fc0)) es la concentración mínima de un tensioactivo a partir de la cual se forman micelas y depende de la temperatura:
 
 $$
 \text{CMC} \propto e^{-\Delta H_{\text{mic}}/(RT)}
@@ -203,7 +203,7 @@ Como es lógico, la acción mecánica facilita la eliminación de residuos adher
 ## Conclusión
 
 El agua caliente optimiza la limpieza mediante:
-1. Reducción de $$\gamma$$ (tensión superficial) y $$\eta$$ (viscosidad).
+1. Reducción de $\gamma$ (tensión superficial) y $\eta$ (viscosidad).
 2. Aceleración de reacciones de hidrólisis.
 3. Debilitamiento de fuerzas de Van der Waals.
 

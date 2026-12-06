@@ -145,7 +145,7 @@ Bien es cierto que el campo evolucionó tan rápido (cada mes traía cambios o a
 A continuación se muestran unos diagramas muy minimalistas que ilustran las diferentes maneras de las que los distintos modelos de procesamiento de lenguaje manipulan los datos, a un alto nivel:
 
 ### 1. RNN / LSTM (Arquitectura Recurrente)
-El concepto clave aquí es el **bucle de retroalimentación** y el estado oculto ($$h_t$$) que viaja a través del tiempo.
+El concepto clave aquí es el **bucle de retroalimentación** y el estado oculto ($h_t$) que viaja a través del tiempo.
 
 ```mermaid
 graph LR

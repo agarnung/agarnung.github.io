@@ -49,7 +49,7 @@ Esta configuración actúa como un **campo de obstáculos dispersores** (no una 
 
 **Dispersión de Mie (el régimen físico dominante)**:
 
-Como las gotas son **mucho mayores** que la longitud de onda ($$\lambda$$), el régimen físico dominante es la **dispersión de Mie** (no de [Rayleigh](https://www.youtube.com/watch?v=bUfNxC_kl0Y&t=105s), porque las gotas no son mucho más pequeñas que $$\lambda$$). Esto implica que hay una fuerte dependencia con la dispersión **angular** (no isotrópica en la práctica). Esto significa que la luz dispersada no se distribuye de manera uniforme en todas las direcciones, lo que genera patrones como halos o coronas coloreadas con patrones no simétricos. Cada microgota actúa como un centro dispersor, generando ondas secundarias.
+Como las gotas son **mucho mayores** que la longitud de onda ($\lambda$), el régimen físico dominante es la **dispersión de Mie** (no de [Rayleigh](https://www.youtube.com/watch?v=bUfNxC_kl0Y&t=105s), porque las gotas no son mucho más pequeñas que $\lambda$). Esto implica que hay una fuerte dependencia con la dispersión **angular** (no isotrópica en la práctica). Esto significa que la luz dispersada no se distribuye de manera uniforme en todas las direcciones, lo que genera patrones como halos o coronas coloreadas con patrones no simétricos. Cada microgota actúa como un centro dispersor, generando ondas secundarias.
 
 **Difracción estadística/aleatoria**:
 
@@ -57,11 +57,11 @@ Sí hay difracción, pero no es una red periódica (no hay órdenes definidos co
 
 $$\theta \sim \frac{\lambda}{a},$$
 
-donde $$a$$ es el tamaño típico de gota.
+donde $a$ es el tamaño típico de gota.
 
-**Por qué aparecen colores (dispersión angular dependiente de $$\lambda$$)**:
+**Por qué aparecen colores (dispersión angular dependiente de $\lambda$)**:
 
-El **azul** ($$\lambda$$ corta) se dispersa/difracta a **ángulos mayores** que el rojo (porque tiene una longitud de onda más corta y una frecuencia más alta). El **rojo** ($$\lambda$$ larga) queda más lejos del centro (en los bordes), al contrario que el azul. Esto crea un centro blanquecino y bordes azulados/rojizos difusos. O sea, como en una [corona solar](https://upload.wikimedia.org/wikipedia/commons/c/c7/Solar_eclipse_1999_4.jpg), pero en versión reducida.
+El **azul** ($\lambda$ corta) se dispersa/difracta a **ángulos mayores** que el rojo (porque tiene una longitud de onda más corta y una frecuencia más alta). El **rojo** ($\lambda$ larga) queda más lejos del centro (en los bordes), al contrario que el azul. Esto crea un centro blanquecino y bordes azulados/rojizos difusos. O sea, como en una [corona solar](https://upload.wikimedia.org/wikipedia/commons/c/c7/Solar_eclipse_1999_4.jpg), pero en versión reducida.
 
 > [!NOTE] La corona solar (como fenómeno atmosférico) se produce por la difracción de la luz solar al pasar por diminutas gotas de agua o cristales de hielo en nubes delgadas (altocúmulos, cirrocúmulos), creando anillos de colores pastel concéntricos alrededor del Sol, a diferencia de la corona del Sol (la atmósfera externa), visible solo en eclipses totales y causada por el plasma.
 
@@ -72,7 +72,7 @@ Las microgotas introducen desfases aleatorios en el frente de onda, distorsionan
 Es importante destacar que el fenómeno observado involucra tanto **reflexión** como **refracción** de la luz. Cuando la luz de la bombilla LED (luz artificial de bajo consumo) incide sobre las microgotas de agua:
 
 - **Reflexión**: parte de la luz se refleja en la superficie de las gotas, siguiendo la ley de reflexión donde el ángulo de incidencia iguala al ángulo de reflexión.
-- **Refracción**: otra parte de la luz se refracta al entrar y salir de las gotas de agua, cambiando de dirección debido a la diferencia en el índice de refracción entre el aire ($$n \approx 1$$) y el agua ($$n \approx 1.33$$).
+- **Refracción**: otra parte de la luz se refracta al entrar y salir de las gotas de agua, cambiando de dirección debido a la diferencia en el índice de refracción entre el aire ($n \approx 1$) y el agua ($n \approx 1.33$).
 
 Estass bombillas típicamente emiten luz en el rango de **450-650 nm**, con un pico alrededor de **550-570 nm** (luz blanca cálida) o **450-470 nm** (luz blanca fría). Este espectro de longitudes de onda es crucial para el fenómeno de difracción observado, ya que diferentes longitudes de onda se difractan en ángulos distintos, produciendo la separación de colores en la aureola.
 
@@ -98,7 +98,7 @@ Consideramos una **fuente puntual coherente monocromática** que emite un frente
 delta[N//2, N//2] = 1.0 # fuente puntual ideal
 ```
 
-Esta fuente atraviesa una **pantalla delgada** situada en el plano $$(x,y)$$:
+Esta fuente atraviesa una **pantalla delgada** situada en el plano $(x,y)$:
 
 ```py
 rgb = np.zeros((N, N, 3))
@@ -120,31 +120,31 @@ field = np.exp(1j * phase) # Aplicar las gotas al vidrio: U = 1 * e^{iφ}
 ```
 
 > [!IMPORTANT]
-> **Desglose de la ecuación**: $$U_0$$ es "la luz en este punto" (como decir "el nivel de agua" en un en depósito), $$A_0$$ representa "cómo de fuerte" es la luz (altura máxima de las olas), $$e^{i...}$$ es una manera de representar la onda (circular), $$i$$ sirve para decir "hay fase" (pues añade periodicidad a las señales con vectores complejos en el [plano de Argand](https://es.wikipedia.org/wiki/Plano_complejo)), $$k$$ es "cuántas oscilaciones por metro" (e.g. si $$k$$ es grande, las ondas están muy apretadas) y $$z$$ es "cuánto has avanzado" (distancia desde donde se inició la onda). Piénsese en un resorte que gira: en $$z=0$$ apunta a las 12:00, en $$z=\lambda/4$$ apunta a las 3:00, en $$z=\lambda/2$$ apunta a las 6:00. $$e^{ikz}$$ es la manera elegante de decir: "según cuánto avances ($$z$$), el resorte gira un ángulo $$k \cdot z$$".
+> **Desglose de la ecuación**: $U_0$ es "la luz en este punto" (como decir "el nivel de agua" en un en depósito), $A_0$ representa "cómo de fuerte" es la luz (altura máxima de las olas), $e^{i...}$ es una manera de representar la onda (circular), $i$ sirve para decir "hay fase" (pues añade periodicidad a las señales con vectores complejos en el [plano de Argand](https://es.wikipedia.org/wiki/Plano_complejo)), $k$ es "cuántas oscilaciones por metro" (e.g. si $k$ es grande, las ondas están muy apretadas) y $z$ es "cuánto has avanzado" (distancia desde donde se inició la onda). Piénsese en un resorte que gira: en $z=0$ apunta a las 12:00, en $z=\lambda/4$ apunta a las 3:00, en $z=\lambda/2$ apunta a las 6:00. $e^{ikz}$ es la manera elegante de decir: "según cuánto avances ($z$), el resorte gira un ángulo $k \cdot z$".
 
-Como solo nos interesa la dependencia transversal, tomamos $$U_0(x,y) = 1$$ (onda plana normalizada).
+Como solo nos interesa la dependencia transversal, tomamos $U_0(x,y) = 1$ (onda plana normalizada).
 
 > [!NOTE]
-> **¿Por qué se simplifica a $$U_0 = 1$$?** Nos basta con conocer el cambio relativo. En la vida real, la luz viene de la bombilla: $$U = A_0 e^{ikz}$$. En la mampara ($$z=0$$): $$e^{ik \cdot 0} = e^0 = 1$$. Normalizamos diciendo $$A_0 = 1$$ porque nos da igual el brillo absoluto. El resultado es que $$U_0(x,y) = 1$$ en todo el plano de la mampara (de aquí partimos).
+> **¿Por qué se simplifica a $U_0 = 1$?** Nos basta con conocer el cambio relativo. En la vida real, la luz viene de la bombilla: $U = A_0 e^{ikz}$. En la mampara ($z=0$): $e^{ik \cdot 0} = e^0 = 1$. Normalizamos diciendo $A_0 = 1$ porque nos da igual el brillo absoluto. El resultado es que $U_0(x,y) = 1$ en todo el plano de la mampara (de aquí partimos).
 
 **Pantalla de fase aleatoria (mampara con vaho)**:
 
-La mampara introduce un **retardo de fase** $$\phi(x,y)$$, de modo que el campo transmitido es:
+La mampara introduce un **retardo de fase** $\phi(x,y)$, de modo que el campo transmitido es:
 
 $$U(x,y) = U_0(x,y) \cdot e^{i\phi(x,y)} = e^{i\phi(x,y)}$$
 
-**Origen físico de $$\phi(x,y)$$**:
+**Origen físico de $\phi(x,y)$**:
 
-Cada microgota de agua de altura $$h(x,y)$$ introduce un [retardo óptico](https://rua.ua.es/server/api/core/bitstreams/7bd4aff3-605d-4468-997c-a73abfa9027a/content):
+Cada microgota de agua de altura $h(x,y)$ introduce un [retardo óptico](https://rua.ua.es/server/api/core/bitstreams/7bd4aff3-605d-4468-997c-a73abfa9027a/content):
 
 $$\phi(x,y) = k \cdot (n_\text{agua} - n_\text{aire}) \cdot h(x,y)$$
 
 > [!TIP]
-> **Traducción de la ecuación**: $$\phi$$ = cuánto retraso tiene la luz, $$k = 2\pi/\lambda$$ (qué tan sensible es al retraso), $$n_\text{agua} - n_\text{aire} = 1.33 - 1 = 0.33$$ (cuánto más lento es el agua), $$h(x,y)$$ = altura de la gota. En resumen: $$\phi = \text{(sensibilidad)} \times \text{(ralentización)} \times \text{(espesor)},$$
+> **Traducción de la ecuación**: $\phi$ = cuánto retraso tiene la luz, $k = 2\pi/\lambda$ (qué tan sensible es al retraso), $n_\text{agua} - n_\text{aire} = 1.33 - 1 = 0.33$ (cuánto más lento es el agua), $h(x,y)$ = altura de la gota. En resumen: $\phi = \text{(sensibilidad)} \times \text{(ralentización)} \times \text{(espesor)},$
 
-donde $$k = \frac{2\pi}{\lambda}$$ y $$n_\text{agua} \approx 1.33$$.
+donde $k = \frac{2\pi}{\lambda}$ y $n_\text{agua} \approx 1.33$.
 
-La función $$h(x,y)$$ es **aleatoria y suave**, debido a la distribución estadística de gotas, los tamaños del orden de micras y la  ausencia de periodicidad.
+La función $h(x,y)$ es **aleatoria y suave**, debido a la distribución estadística de gotas, los tamaños del orden de micras y la  ausencia de periodicidad.
 
 En el script, esto se modela como:
 
@@ -160,7 +160,7 @@ phase = 2*np.pi * phase / np.std(phase)
 
 **Propagación: plano lejano ([Fraunhofer](https://luz.izt.uam.mx/wikis/mediawiki/index.php/Optica:_Difraccion_de_Fraunhofer#:~:text=Podemos%20decir%20que%20el%20patr%C3%B3n%20de%20difracci%C3%B3n,2%20%CF%80%20u%20x%20d%20u%20.))**
 
-En el régimen de **[Fraunhofer](https://www.redalyc.org/pdf/849/84927487043.pdf)** (asumámoslo en este ejemplo), el campo observado en ángulos $$(\theta_x, \theta_y)$$ es proporcional a la transformada de Fourier del campo en la pantalla (**[función pupila](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://dialnet.unirioja.es/descarga/articulo/2794156.pdf&ved=2ahUKEwjJoe_aufqRAxWlSvEDHR2LC9UQFnoECBsQAQ&usg=AOvVaw0XCigMB64MgaNhrDBSaIRa)**):
+En el régimen de **[Fraunhofer](https://www.redalyc.org/pdf/849/84927487043.pdf)** (asumámoslo en este ejemplo), el campo observado en ángulos $(\theta_x, \theta_y)$ es proporcional a la transformada de Fourier del campo en la pantalla (**[función pupila](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://dialnet.unirioja.es/descarga/articulo/2794156.pdf&ved=2ahUKEwjJoe_aufqRAxWlSvEDHR2LC9UQFnoECBsQAQ&usg=AOvVaw0XCigMB64MgaNhrDBSaIRa)**):
 
 $$U_\infty(f_x, f_y) \sim \mathcal{F}\left\{U(x,y)\right\},$$
 
@@ -168,10 +168,10 @@ donde las frecuencias espaciales están relacionadas con los ángulos:
 
 $$f_x = \frac{\cos\theta_x}{\lambda}, \quad f_y = \frac{\cos\theta_y}{\lambda},$$
 
-relación a la que se llega si se tiene en cuenta la [magnitud del vector de onda](https://es.wikipedia.org/wiki/Vector_de_onda) $$\vec{k} = \frac{2\pi}{\lambda}\mathbf{k}$$ para una onda propagándose por espacio bidimensional.
+relación a la que se llega si se tiene en cuenta la [magnitud del vector de onda](https://es.wikipedia.org/wiki/Vector_de_onda) $\vec{k} = \frac{2\pi}{\lambda}\mathbf{k}$ para una onda propagándose por espacio bidimensional.
 
 > [!TIP]
-> **¿Qué es realmente la [Transformada de Fourier](https://media4.obspm.fr/public/VAU/instrumentacion/optica/rayo/difraccion-fourier/APPRENDRE.html)?** Es un "prisma matemático": convierte un **patrón espacial** en su **patrón de frecuencias**, mostrando cómo se dispersa la luz. Las frecuencias espaciales $$f_x, f_y$$ indican el tamaño de los detalles. Detalles finos → $$f_x$$ grande → ángulos de dispersión grandes. Detalles gruesos → $$f_x$$ pequeño → ángulos pequeños. Otra analogía: como un acorde en un piano, Fourier separa las “notas” de un patrón espacial.
+> **¿Qué es realmente la [Transformada de Fourier](https://media4.obspm.fr/public/VAU/instrumentacion/optica/rayo/difraccion-fourier/APPRENDRE.html)?** Es un "prisma matemático": convierte un **patrón espacial** en su **patrón de frecuencias**, mostrando cómo se dispersa la luz. Las frecuencias espaciales $f_x, f_y$ indican el tamaño de los detalles. Detalles finos → $f_x$ grande → ángulos de dispersión grandes. Detalles gruesos → $f_x$ pequeño → ángulos pequeños. Otra analogía: como un acorde en un piano, Fourier separa las “notas” de un patrón espacial.
 
 **Intensidad observada**:
 
@@ -213,13 +213,13 @@ El resultado físico supone: intensidad uniforme, sin estructura y sin color:
 
 **Aparición del halo (difracción estadística)**:
 
-Cuando $$\phi(x,y)$$ es aleatoria, se destruye la coherencia espacial, el frente de onda se fragmenta y la energía se redistribuye angularmente.
+Cuando $\phi(x,y)$ es aleatoria, se destruye la coherencia espacial, el frente de onda se fragmenta y la energía se redistribuye angularmente.
 
 El ancho angular característico cumple:
 
 $$\theta \sim \frac{\lambda}{a},$$
 
-donde $$a$$ es el tamaño típico de las microgotas. Esto produce una **corona difusa** (no anillos nítidos).
+donde $a$ es el tamaño típico de las microgotas. Esto produce una **corona difusa** (no anillos nítidos).
 
 **Dependencia con la longitud de onda (color)**:
 
@@ -227,12 +227,12 @@ Para cada longitud de onda:
 
 $$I_\lambda(\theta) = \left|\mathcal{F}\left\{e^{i\phi(x,y)}\right\}\right|^2$$
 
-pero el mapeo ángulo–frecuencia depende de $$\lambda$$:
+pero el mapeo ángulo–frecuencia depende de $\lambda$:
 
 $$\theta = \lambda f$$
 
 > [!TIP]
-> **¿Por qué azul afuera, rojo adentro?** Imagínense dos pelotas: una de tenis ($$\lambda$$ grande, rojo) y una canica ($$\lambda$$ pequeña, azul). Se tiran contra una pared con hoyos del mismo tamaño. La canica (azul) pasa por hoyos pequeños y rebota mucho (ángulos grandes). La pelota de tenis (rojo) solo pasa por (menos) hoyos grandes y rebota poco (ángulos pequeños). Es deicr: $$\theta$$ (ángulo) = $$\lambda$$ (tamaño) × $$f$$ (fineness del patrón).
+> **¿Por qué azul afuera, rojo adentro?** Imagínense dos pelotas: una de tenis ($\lambda$ grande, rojo) y una canica ($\lambda$ pequeña, azul). Se tiran contra una pared con hoyos del mismo tamaño. La canica (azul) pasa por hoyos pequeños y rebota mucho (ángulos grandes). La pelota de tenis (rojo) solo pasa por (menos) hoyos grandes y rebota poco (ángulos pequeños). Es deicr: $\theta$ (ángulo) = $\lambda$ (tamaño) × $f$ (fineness del patrón).
 
 En el script, para cada color (R, G, B), se calcula la escala según su longitud de onda (azul: _scale_ ≈ 0.7 → se expande más; rojo: _scale_ ≈ 1.2 → se expande menos).
 
@@ -325,12 +325,12 @@ Menuda simulación, _¿eh?_.
 | Simulación         | Fenómeno físico                  |
 | ------------------ | -------------------------------- |
 | Pantalla de fase   | Microgotas de agua               |
-| $$\phi(x,y)$$      | [Espesor óptico](https://cloudatlas.wmo.int/es/optical-thickness.html) del vaho          |
+| $\phi(x,y)$      | [Espesor óptico](https://cloudatlas.wmo.int/es/optical-thickness.html) del vaho          |
 | FFT                | Propagación de la luz            |
 | Intensidad angular | Imagen en la retina              |
 
 > [!IMPORTANT]
-> **Al observar el fenómeno a través de la mampara**: 1) La bombilla emite luz blanca (todos los colores) → nuestro $$U_0 = 1$$ para cada color. 2) La mampara tiene millones de microgotas → el $$\phi(x,y)$$ aleatorio. 3) Cada color "ve" las gotas de diferente tamaño relativo → azul: las gotas parecen grandes (relativo a $$\lambda$$), rojo: las gotas parecen pequeñas. 4) La difracción depende de (tamaño de gota)/($$\lambda$$) → misma gota: difracta más al azul, menos al rojo. 5) Resultado en la retina: centro = mezcla de todos → blanquecino, borde externo = solo azul difractado suficiente → azulado, borde intermedio = verde y algo de rojo → halo completo.
+> **Al observar el fenómeno a través de la mampara**: 1) La bombilla emite luz blanca (todos los colores) → nuestro $U_0 = 1$ para cada color. 2) La mampara tiene millones de microgotas → el $\phi(x,y)$ aleatorio. 3) Cada color "ve" las gotas de diferente tamaño relativo → azul: las gotas parecen grandes (relativo a $\lambda$), rojo: las gotas parecen pequeñas. 4) La difracción depende de (tamaño de gota)/($\lambda$) → misma gota: difracta más al azul, menos al rojo. 5) Resultado en la retina: centro = mezcla de todos → blanquecino, borde externo = solo azul difractado suficiente → azulado, borde intermedio = verde y algo de rojo → halo completo.
 
 > [!WARNING]
 > **Limitaciones del modelo**: Para mantener el modelo mínimo: no se ha incluido (a propósito) dispersión de Mie explícita ni campo cercano (Fresnel), entre otros. Aun así, el fenómeno principal ya aparece.
@@ -343,9 +343,9 @@ La idea final es que...
 
 $$\boxed{\text{...la aureola no es más que la transformada de Fourier del desorden.}}$$
 
-Intuitivamente: $$\text{Halo} = \text{Fourier}(\text{Luz Blanca} \times e^{i \times \text{Aleatoriedad Gotas}})$$. Donde: Luz Blanca = 1 (simplificado), Aleatoriedad Gotas = $$\phi(x,y)$$ aleatorio, Fourier = propagación a la pared/retina, $$i$$ = el truco matemático para "retrasos".
+Intuitivamente: $\text{Halo} = \text{Fourier}(\text{Luz Blanca} \times e^{i \times \text{Aleatoriedad Gotas}})$. Donde: Luz Blanca = 1 (simplificado), Aleatoriedad Gotas = $\phi(x,y)$ aleatorio, Fourier = propagación a la pared/retina, $i$ = el truco matemático para "retrasos".
 
-Las microgotas desordenan la luz y cada color se desordena de forma diferente porque tiene diferente "tamaño" (longitud de onda). La mampara no crea color, redistribuye ángulos. Y el ángulo depende de $$\lambda.$$
+Las microgotas desordenan la luz y cada color se desordena de forma diferente porque tiene diferente "tamaño" (longitud de onda). La mampara no crea color, redistribuye ángulos. Y el ángulo depende de $\lambda.$
 
 ## Referencias
 
