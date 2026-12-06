@@ -245,8 +245,7 @@ if (typeof cv === 'undefined') {
   initializeOpenCV();
 }
 
-function loadDefaultImage() {
-  const canvas = document.createElement('canvas');
+function drawTestImage(canvas) {
   canvas.width = 400;
   canvas.height = 400;
   const ctx = canvas.getContext('2d');
@@ -268,8 +267,21 @@ function loadDefaultImage() {
   ctx.font = '48px Arial';
   ctx.textAlign = 'center';
   ctx.fillText('Test', 200, 220);
-  
+}
+
+function loadDefaultImage() {
+  const canvas = document.createElement('canvas');
+  drawTestImage(canvas);
   processImageFromCanvas(canvas);
+}
+
+function previewDefaultImage() {
+  if (cvReady) return;
+  drawTestImage(document.getElementById('originalCanvas'));
+  const status = document.getElementById('statusText');
+  if (status.textContent === 'Carga una imagen para comenzar') {
+    status.textContent = 'Imagen de ejemplo cargada. Esperando a OpenCV.js...';
+  }
 }
 
 function processImageFromCanvas(canvas, info) {
@@ -879,6 +891,13 @@ document.getElementById('nlmPatchSizeSlider').addEventListener('input', function
 document.getElementById('nlmHSlider').addEventListener('input', function(e) {
   document.getElementById('nlmHValue').textContent = e.target.value;
 });
+
+// Mostrar la imagen de ejemplo aunque OpenCV.js tarde en cargar
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', previewDefaultImage);
+} else {
+  previewDefaultImage();
+}
 
 // Limpiar memoria al salir
 window.addEventListener('beforeunload', function() {
