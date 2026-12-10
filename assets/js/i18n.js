@@ -9,6 +9,7 @@
       // Navbar
       "nav.About": "About",
       "nav.Blog": "Blog",
+      "nav.Demos": "Demos",
       "nav.Projects": "Projects",
       "nav.Publications": "Publications",
       "nav.Music": "Music",
@@ -75,6 +76,7 @@
       // Navbar
       "nav.About": "Sobre mí",
       "nav.Blog": "Blog",
+      "nav.Demos": "Demos",
       "nav.Projects": "Proyectos",
       "nav.Publications": "Publicaciones",
       "nav.Music": "Música",

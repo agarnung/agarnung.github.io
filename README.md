@@ -110,6 +110,24 @@ This webite is deployed with [Github pages](https://docs.github.com/en/pages/qui
 * Can't see the favicon?: Clear Cache. Try a hard refresh (Ctrl + F5 or Cmd + Shift + R) or open in incognito mode. Browsers often cache favicons aggressively, and sometimes a simple refresh won't show the new favicon.
 * `inotify` limit for monitoring file changes has been reached? Temporarily increase the inotify watcher limit (this change will be lost after a reboot): `sudo sysctl fs.inotify.max_user_watches=524288`
 
+### TODO
+
+Interactive demo ideas still to be built. The reusable infrastructure is already in place (`_data/demos.yml` + `_includes/demo.html`), so each one only needs a new entry and, when ready, its assets. Families marked as `planned` in `_data/demos.yml` are shown in `/blog/demos/` as "en preparación".
+
+- [ ] Microcontrollers with Wokwi (Arduino, ESP32 and Raspberry Pi Pico in the browser).
+- [ ] Mathematics with JSXGraph (functions, derivatives and interactive geometry).
+- [ ] Machine learning with TensorFlow.js (decision boundaries, confusion matrices and in-browser models).
+- [ ] Models with ONNX Runtime Web (inference of trained models without leaving the browser).
+- [ ] Data and finance with Plotly (charts with sliders, CSV download and copyable Python code).
+- [ ] Audio with the Web Audio API (tone generator, spectrogram and tab player).
+- [ ] Networks with Mermaid (topologies, packet flow and subnet calculators).
+- [ ] Interactive figures for papers (figures, DOI, BibTeX and available code or data).
+- [ ] Executable code with CodeMirror (editable, runnable in-browser blocks).
+- [ ] Extract the inline OpenCV.js demos (`simple-noise-filters`, `opencvjs`) to standalone pages and register them in `_data/demos.yml`.
+- [ ] When publishing posts from `unpublished-posts`, move their assets to `assets/blog_data/<slug>/` and replace the raw iframes with `{% include demo.html %}`.
+
+Discarded: Pyodide and Compiler Explorer (Godbolt). They add too much weight for the benefit they provide on this site.
+
 ### Licence
 This portfolio is based on the awesome template [portfolYOU](https://github.com/yousinix/portfolYOU).
 
@@ -129,12 +147,26 @@ Changes made to fulfil my needs:
 * Added scss and modified ```portfolYOU.scss```
 * Customized landing page with dynamic message
 * Added date dropdown page to list posts in blog
+* Blog search with a client-side JSON index
+* Tags page to browse posts by tag
+* Post metadata with date, tags and estimated reading time
+* Disqus comments (opt-in per post)
+* RSS feed via jekyll-feed
+* Open Graph meta tags for social previews
+* Custom light/dark syntax highlighting for code blocks
+* Custom favicon
+* Dark/light theme toggle with localStorage persistence
+* Responsive navbar with collapsible menu
+* Age calculator on the landing page
+* Social links in the footer
+* Google Analytics and Buy Me a Coffee integrations (disabled by default)
+* Customized About page with skills, timeline, publications and contact
 * Added subtitle to skills bars
 * Added a Table of Contents for the HTML in the blog posts (.html and .scss)
 * Added Mermaid support for Markdown posts
 * Added NOTE, IMPORTANT, TIP and WARNING Github-like alerts processor
 * Added optional margin sidenotes via Markdown (`[!ASIDE]` / `[!SIDE]` / `[!MARGIN]`), gingerBill-style
-* Blog post cards: optional square cover image from frontmatter (`image` or `thumbnail`, local path or URL)
+* Blog post cards and post pages: optional cover image from frontmatter (`image` or `thumbnail`, local path or URL), shown centered below the post metadata
 * Blog grid: user-selectable columns (1–4) with localStorage persistence
 * Centered Markdown tables and fitted the content to the page
 * Created music page with dynamic cards for each theme
@@ -144,6 +176,12 @@ Changes made to fulfil my needs:
 * Added i18n (ES/EN) for the whole website UI (navbar, landing, about, contact, publications, music, blog, footer) with a slider to choose the default language
 * Landing marquee shows a random, i18n-aware message (ES/EN) on each pass (list editable in `_data/landing-messages.yml`)
 * Blog cards: added thumbnails to a selection of posts (one per theme), reusing local `assets/blog_images` or representative online image URLs
+* Reusable demo embeds via `_data/demos.yml` and `_includes/demo.html` (open in tab, copy link, source, link back to the post), plus a `/blog/demos/` index grouped by family
+* Copy button for every code block and for demo links, with clipboard fallback
+* Lightbox modal for content images: click or use the expand button, close with Escape or the overlay
+* Web Audio API demo with a live moving-average filter for the 1D filtering post
+
+Pending ideas that could still be added are listed in the `### TODO` section above.
 
 <div align="center">
 <sub><sup>© 2025 Alejandro Garnung Menéndez, licensed under the <a href="./LICENSE">MIT License</a>.</sup></sub>

@@ -7,8 +7,6 @@ description: Levantando un servidor de Minecraft propio y ventajas e inconvenien
 image: https://static0.thegamerimages.com/wordpress/wp-content/uploads/2022/05/Firelink-Shrine-Minecraft.jpg
 ---
 
-![draksouls](https://static0.thegamerimages.com/wordpress/wp-content/uploads/2022/05/Firelink-Shrine-Minecraft.jpg)
-
 Antes de nada: en el **último apartado** relataré los pasos que di personalmente para levantar mi servidor... el resto es información de contexto.
 
 Este post resume opciones, requisitos, diferencias entre posibles arquitecturas, software recomendado y otros aspectos para levantar un server de Minecraft propio.

@@ -44,6 +44,7 @@ nav_exclude: # The following paths are excluded from navbar
   - pages/calendar.html
   - pages/404.html
   - pages/index.md
+  - pages/demos.html
 
 
 

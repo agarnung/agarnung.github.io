@@ -7,8 +7,6 @@ description: Briefly analyzing Linux tree structure
 image: assets/blog_images/2025-02-28-linux-tree/linux.png
 ---
 
-![linux](../assets/blog_images/2025-02-28-linux-tree/linux.png)
-
 # Introduction
 
 I usually find myself having a drink with friends, and a question arises: why would someone want to use Linux? It seems like a reasonable doubt; OSs like Windows are easier to use, have a showcase (UX) that is, at first glance, prettier, you can play more games on them immediately, it does not require computer knowledge to use, everything that a common person needs comes pre-installed, and it has many default tools, it has great support, etc. Moreover, it has the Windows Subsystem for Linux (WSL)!, which is essentially a compatibility layer from Microsoft to run Linux binaries (even using a real Linux kernel) within Windows itself (although obviously more limited than a native one).  

@@ -26,8 +26,6 @@ Other (future) posts will cover the DIY (RasPi Cam) and solar setups, among othe
 I picked up a **cheap 10 € E27 screw-base camera** (light-bulb style) on Wallapop.
 It connects to the **V720 app**, made by *广州钱柜物联科技有限公司*, which has **5 M+ downloads**.
 
-![camera1](../assets/blog_images/2025-10-17-casual-commercial-surveillance/camera1.png)
-
 ---
 
 ## What I discovered when connecting it

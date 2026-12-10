@@ -1,0 +1,40 @@
+{% assign demo = site.data.demos | where: "id", include.id | first %}
+{% if demo %}
+  {% if demo.external %}
+    {% assign demo_src = demo.src %}
+    {% assign demo_abs = demo.src %}
+  {% else %}
+    {% assign demo_src = demo.src | relative_url %}
+    {% assign demo_abs = demo.src | absolute_url %}
+  {% endif %}
+  {% assign demo_height = demo.height | default: 700 %}
+  <figure class="demo-embed" id="demo-{{ demo.id }}">
+    <figcaption>
+      <strong>{{ demo.title }}</strong>
+      {% if demo.description %}<span class="demo-description">{{ demo.description }}</span>{% endif %}
+      <span class="demo-badges">
+        {% if demo.type %}<span class="demo-badge">{{ demo.type }}</span>{% endif %}
+        {% if demo.tool %}<span class="demo-badge">{{ demo.tool }}</span>{% endif %}
+      </span>
+    </figcaption>
+    {% if demo.status == 'planned' %}
+      <div class="demo-planned">En preparación. La demo se añadirá con {{ demo.tool | default: 'la herramienta prevista' }}.</div>
+    {% else %}
+      {% if demo.fallback %}
+        {% assign demo_fallback = demo.fallback | relative_url %}
+        <noscript><img src="{{ demo_fallback }}" alt="{{ demo.title }}"></noscript>
+      {% endif %}
+      <iframe src="{{ demo_src }}" title="{{ demo.title }}" style="min-height:{{ demo_height }}px" loading="lazy" referrerpolicy="no-referrer"{% if demo.allow %} allow="{{ demo.allow }}"{% endif %}{% if demo.allowfullscreen %} allowfullscreen{% endif %}></iframe>
+      <div class="demo-actions">
+        <a href="{{ demo_src }}" target="_blank" rel="noopener">Abrir en pestaña</a>
+        <button type="button" class="demo-copy" data-copy="{{ demo_abs }}">Copiar enlace</button>
+        {% if demo.source_url %}<a href="{{ demo.source_url }}" target="_blank" rel="noopener">Código fuente</a>{% endif %}
+        {% if demo.post_url %}<a href="{{ demo.post_url | relative_url }}">Ver en el post</a>{% endif %}
+        {% if demo.fallback %}<a href="{{ demo_fallback }}">Abrir captura</a>{% endif %}
+      </div>
+      {% if demo.license %}<p class="demo-license">Licencia: {{ demo.license }}.</p>{% endif %}
+    {% endif %}
+  </figure>
+{% else %}
+  <div class="demo-missing">No se encontró la demo <code>{{ include.id }}</code> en <code>_data/demos.yml</code>.</div>
+{% endif %}

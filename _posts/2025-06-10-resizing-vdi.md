@@ -7,8 +7,6 @@ description: Trying to resize the (virtual) disk of my virtual machine
 image: assets/blog_images/2025-06-10-resizing-vdi/C.png
 ---
 
- <img src="../assets/blog_images/2025-06-10-resizing-vdi/C.png" alt="Girl in a jacket" width="500"> 
- 
 ## Introducción
 
 Cada vez es menos frecuente quedarse sin espacio en el disco duro. Mi portátil del trabajo, un Dell de 1,86 GB de almacenamiento, cumple en un espacio muy reducido expectativas que hace no tanto tiempo parecían imposibles. 

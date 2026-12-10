@@ -279,11 +279,9 @@ Clean vs. noisy 10ms signal:
 
 ![signal_CMaj](../assets/blog_images/2025-05-01-1d-filtering/signal_CMaj.png)
 
-Audio Samples:  
+Audio samples:
 
-- Clean: \`<audio controls><source src="../assets/blog_data/2025-05-01-1d-filtering/acorde_do_mayor.wav"></audio>\`  
-- Noisy: \`<audio controls><source src="../assets/blog_data/2025-05-01-1d-filtering/acorde_do_mayor_ruido.wav"></audio>\`  
-- Median-filtered: \`<audio controls><source src="../assets/blog_data/2025-05-01-1d-filtering/acorde_do_mayor_filtrado.wav"></audio>\`  
+{% include demo.html id="filtering-1d" %}
 
 ### Quantitative Comparison
 

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternador y rectificador de onda completa</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --panel:#fff; --ink:#1f2328; --muted:#6b7076; --line:#ddd8cd;
+    --accent:#2a78d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width: 1120px; margin:0 auto; padding:20px 16px 28px; }
+  header { margin-bottom:14px; }
+  h1 { font-size: clamp(1.25rem, 2.2vw, 1.7rem); margin:0 0 5px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:.9rem; line-height:1.5; margin:0; max-width:860px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 10px; }
+  a.open { font-size:.82rem; color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 12px; background:var(--panel); }
+  a.open:hover { border-color:var(--accent); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:8px; box-shadow:0 8px 24px rgba(32,33,36,.05); }
+  iframe { width:100%; height:620px; border:0; border-radius:10px; background:#fff; display:block; }
+  .note { font-size:.76rem; color:var(--muted); line-height:1.5; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Alternador y rectificador</h1>
+    <p class="sub">La fuente alterna representa el alternador. Los cuatro diodos forman un puente rectificador, el condensador filtra y la resistencia es la carga. La tensión de salida se acerca a la de pico menos las caídas de los diodos.</p>
+  </header>
+  <div class="bar">
+    <a class="open" id="openLink" href="#" target="_blank" rel="noopener">Abrir en Falstad</a>
+  </div>
+  <div class="panel">
+    <iframe id="falstad" title="Alternador y rectificador de onda completa" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <p class="note">Circuito embebido con Falstad CircuitJS. Se puede editar dentro del simulador y exportar de nuevo como enlace.</p>
+</div>
+<script>
+(function () {
+  const cct = `$ 1 0.00002 3.176 50 5 48
+v 96 336 96 48 0 1 50 28 0 0 0.5
+w 96 48 224 48 0
+w 224 48 224 112 0
+d 224 112 288 176 1 0.805904783
+d 224 240 288 176 1 0.805904783
+d 160 176 224 112 1 0.805904783
+d 160 176 224 240 1 0.805904783
+w 224 240 224 336 0
+w 224 336 96 336 0
+w 160 176 160 272 0
+w 288 176 336 176 0
+w 160 272 336 272 0
+c 336 176 336 272 0 0.000102 3.5256269570800893
+w 336 176 416 176 0
+w 336 272 416 272 0
+r 416 176 416 272 0 430
+x 451 232 481 235 4 16 load
+o 0 8 0 4098 5 0.00009765625 0 2 0 3
+o 15 8 0 4099 5 0.0125 1 2 15 3`;
+  const url = 'https://www.falstad.com/circuit/circuitjs.html?cct=' + encodeURIComponent(cct);
+  document.getElementById('falstad').src = url;
+  document.getElementById('openLink').href = url;
+})();
+</script>
+</body>
+</html>

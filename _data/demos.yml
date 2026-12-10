@@ -1,0 +1,225 @@
+# Registro central de demos interactivas.
+# Una entrada por demo. El include _includes/demo.html se encarga de pintarla.
+# Campos:
+#   id, title, description, type, tool, src, external, height, fallback,
+#   source_url, license, post_url, post_title, status (live | planned)
+- id: alsa-arquitectura
+  title: Arquitectura de 24 V
+  description: Dos baterías en serie, relé de encendido y dos cargas.
+  type: electronics
+  tool: Falstad CircuitJS
+  src: assets/blog_data/2026-12-09-casual-physics-alsa-electronics/arquitectura.html
+  height: 900
+  source_url: https://www.falstad.com/circuit/
+  license: Falstad CircuitJS
+  post_url: /blog/casual-physics-alsa-electronics
+  post_title: Casual Physics - electrónica de a bordo en un autocar de ALSA
+  status: live
+
+- id: alsa-alternador
+  title: Alternador y rectificador
+  description: Fuente alterna, puente de cuatro diodos, filtro y carga.
+  type: electronics
+  tool: Falstad CircuitJS
+  src: assets/blog_data/2026-12-09-casual-physics-alsa-electronics/alternador.html
+  height: 900
+  source_url: https://www.falstad.com/circuit/
+  license: Falstad CircuitJS
+  post_url: /blog/casual-physics-alsa-electronics
+  post_title: Casual Physics - electrónica de a bordo en un autocar de ALSA
+  status: live
+
+- id: alsa-separacion
+  title: Separación de circuitos
+  description: Banco de arranque, separador y banco de servicio.
+  type: electronics
+  tool: Falstad CircuitJS
+  src: assets/blog_data/2026-12-09-casual-physics-alsa-electronics/separacion.html
+  height: 900
+  source_url: https://www.falstad.com/circuit/
+  license: Falstad CircuitJS
+  post_url: /blog/casual-physics-alsa-electronics
+  post_title: Casual Physics - electrónica de a bordo en un autocar de ALSA
+  status: live
+
+- id: alsa-inversor
+  title: Inversor en puente H
+  description: Cuatro interruptores y una carga para invertir la corriente.
+  type: electronics
+  tool: Falstad CircuitJS
+  src: assets/blog_data/2026-12-09-casual-physics-alsa-electronics/inversor.html
+  height: 900
+  source_url: https://www.falstad.com/circuit/
+  license: Falstad CircuitJS
+  post_url: /blog/casual-physics-alsa-electronics
+  post_title: Casual Physics - electrónica de a bordo en un autocar de ALSA
+  status: live
+
+- id: alsa-buck
+  title: Convertidor buck de 24 V a 5 V
+  description: Interruptor, diodo de rueda libre, inductancia, condensador y carga.
+  type: electronics
+  tool: Falstad CircuitJS
+  src: assets/blog_data/2026-12-09-casual-physics-alsa-electronics/buck.html
+  height: 900
+  source_url: https://www.falstad.com/circuit/
+  license: Falstad CircuitJS
+  post_url: /blog/casual-physics-alsa-electronics
+  post_title: Casual Physics - electrónica de a bordo en un autocar de ALSA
+  status: live
+
+- id: alsa-gestion
+  title: Relé de cabina y carga
+  description: Fuente de 24 V, relé de cabina y carga.
+  type: electronics
+  tool: Falstad CircuitJS
+  src: assets/blog_data/2026-12-09-casual-physics-alsa-electronics/gestion.html
+  height: 900
+  source_url: https://www.falstad.com/circuit/
+  license: Falstad CircuitJS
+  post_url: /blog/casual-physics-alsa-electronics
+  post_title: Casual Physics - electrónica de a bordo en un autocar de ALSA
+  status: live
+
+- id: control-systems-1
+  title: Sistemas de control I - fundamentos
+  description: Respuesta temporal, polos y estabilidad.
+  type: control
+  tool: JavaScript
+  src: assets/blog_data/2026-08-10-control-systems/control-I-fundamentos.html
+  height: 1100
+  post_url: /blog/control-systems-I
+  post_title: Sistemas de control I
+  status: live
+
+- id: control-systems-2
+  title: Sistemas de control II - PID
+  description: Respuesta de un PID y efecto de sus términos.
+  type: control
+  tool: JavaScript
+  src: assets/blog_data/2026-08-10-control-systems/control-II-pid.html
+  height: 1200
+  post_url: /blog/control-systems-II
+  post_title: Sistemas de control II
+  status: live
+
+- id: fourier-faces
+  title: Caras de Fourier
+  description: Descomposición de imágenes con series de Fourier.
+  type: math
+  tool: JavaScript
+  src: assets/blog_data/2026-08-24-fourier-faces/index.html
+  height: 1100
+  post_url: /blog/fourier-faces
+  post_title: Caras de Fourier
+  status: live
+
+- id: little-math-challenge-1
+  title: Little math challenge I - problema 1
+  description: Gráfica interactiva de Desmos para el primer problema.
+  type: math
+  tool: Desmos
+  src: https://www.desmos.com/calculator/eaxo2ddfmt?embed
+  external: true
+  height: 700
+  post_url: /blog/little-math-challenge-I
+  post_title: Little math challenge I
+  status: live
+
+- id: little-math-challenge-2
+  title: Little math challenge I - problema 2
+  description: Gráfica interactiva de Desmos para el segundo problema.
+  type: math
+  tool: Desmos
+  src: https://www.desmos.com/calculator/szhjzbi7si?embed
+  external: true
+  height: 700
+  post_url: /blog/little-math-challenge-I
+  post_title: Little math challenge I
+  status: live
+
+- id: summarizing-a-text
+  title: Resumen interactivo de un texto
+  description: Notebook extendido para resumir un texto.
+  type: nlp
+  tool: JavaScript
+  src: assets/blog_data/2025-06-12-summarizing-a-text/notebook_extended.html
+  height: 600
+  post_url: /blog/summarizing-a-text
+  post_title: Summarizing a text
+  status: live
+
+- id: filtering-1d
+  title: Filtro de media móvil en audio
+  description: Reproduce el acorde limpio, con ruido o filtrado y compara la media móvil en tiempo real.
+  type: audio
+  tool: Web Audio API
+  src: assets/blog_data/2025-05-01-1d-filtering/index.html
+  height: 620
+  post_url: /blog/filtering-1d
+  post_title: 1D Filtering
+  status: live
+
+# Herramientas previstas, una por familia. No se implementan todavía.
+- id: family-embedded-wokwi
+  title: Microcontroladores con Wokwi
+  description: Arduino, ESP32 y Raspberry Pi Pico en el navegador.
+  type: embedded
+  tool: Wokwi
+  status: planned
+
+- id: family-math-jsxgraph
+  title: Matemáticas con JSXGraph
+  description: Funciones, derivadas y geometría interactiva.
+  type: math
+  tool: JSXGraph
+  status: planned
+
+- id: family-ml-tfjs
+  title: Machine learning con TensorFlow.js
+  description: Fronteras de decisión, matrices de confusión y modelos en el navegador.
+  type: ml
+  tool: TensorFlow.js
+  status: planned
+
+- id: family-ml-onnx
+  title: Modelos con ONNX Runtime Web
+  description: Inferencia de modelos entrenados sin salir del navegador.
+  type: ml
+  tool: ONNX Runtime Web
+  status: planned
+
+- id: family-data-plotly
+  title: Datos y finanzas con Plotly
+  description: Gráficas con sliders, descarga de CSV y código Python copiable.
+  type: data
+  tool: Plotly
+  status: planned
+
+- id: family-music-webaudio
+  title: Audio con Web Audio API
+  description: Generador de tonos, espectrograma y reproductor de tabs.
+  type: audio
+  tool: Web Audio API
+  status: planned
+
+- id: family-networks-mermaid
+  title: Redes con Mermaid
+  description: Topologías, flujo de paquetes y calculadoras de subredes.
+  type: networks
+  tool: Mermaid
+  status: planned
+
+- id: family-papers-figures
+  title: Figuras interactivas para papers
+  description: Figuras, DOI, BibTeX y código o datos disponibles.
+  type: papers
+  tool: JavaScript
+  status: planned
+
+- id: family-programming-codemirror
+  title: Código ejecutable con CodeMirror
+  description: Bloques editables y ejecutables en el navegador.
+  type: programming
+  tool: CodeMirror
+  status: planned

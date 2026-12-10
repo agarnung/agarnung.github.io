@@ -7,8 +7,6 @@ description: Quantifying uncertainity in Machine Learning
 image: assets/blog_images/2025-01-30-conformal-prediction/CP.png
 ---
 
-<img src="../assets/blog_images/2025-01-30-conformal-prediction/CP.png" alt="CP" width=500>
-
 A few days ago, I came across a very interesting concept in machine learning that is worth mentioning. I am just a novice in the field, merely a student and an active enthusiast of working with ML tools, but I enjoy delving into the mathematical subtleties of many concepts in this area, and this one is an example of such cases. We are talking about **conformal prediction** (CP).
 
 AI is often criticized for being unreliable in critical or industrial systems. "If you don't know how it reaches the solution, why should we trust it?". For some time now, we have been learning that we can indeed trust, and a lot, artificial intelligence systems designed to follow statistically grounded paradigms: they can **give us assurance that they provide good guarantees** for their predictions. Whether it's a linear regressor, an SVM, or a deep neural network, the goal is to make model predictions more reliable.

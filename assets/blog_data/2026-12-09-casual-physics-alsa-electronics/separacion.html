@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separación de circuitos: arranque y servicio</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --panel:#fff; --ink:#1f2328; --muted:#6b7076; --line:#ddd8cd;
+    --accent:#2a78d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width: 1120px; margin:0 auto; padding:20px 16px 28px; }
+  header { margin-bottom:14px; }
+  h1 { font-size: clamp(1.25rem, 2.2vw, 1.7rem); margin:0 0 5px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:.9rem; line-height:1.5; margin:0; max-width:860px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 10px; }
+  a.open { font-size:.82rem; color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 12px; background:var(--panel); }
+  a.open:hover { border-color:var(--accent); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:8px; box-shadow:0 8px 24px rgba(32,33,36,.05); }
+  iframe { width:100%; height:620px; border:0; border-radius:10px; background:#fff; display:block; }
+  .note { font-size:.76rem; color:var(--muted); line-height:1.5; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Separación de circuitos: arranque y servicio</h1>
+    <p class="sub">El banco de arranque son dos fuentes de 12 V en serie. El interruptor central es el separador de baterías y el interruptor de la derecha representa el relé de servicio. Al abrir el separador, el banco de servicio deja de compartir la carga con el de arranque.</p>
+  </header>
+  <div class="bar">
+    <a class="open" id="openLink" href="#" target="_blank" rel="noopener">Abrir en Falstad</a>
+  </div>
+  <div class="panel">
+    <iframe id="falstad" title="Separación de circuitos: arranque y servicio" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <p class="note">Circuito embebido con Falstad CircuitJS. Se puede editar dentro del simulador y exportar de nuevo como enlace.</p>
+</div>
+<script>
+(function () {
+  const cct = `$ 1 5.0E-6 10 50 5.0
+v 96 368 96 208 0 0 40 12 0 0
+v 96 208 96 48 0 0 40 12 0 0
+w 96 48 192 48 0
+r 192 48 192 128 0 100
+w 192 128 224 128 0
+w 224 128 224 368 0
+w 224 368 96 368 0
+w 96 48 288 48 0
+s 288 48 288 128 0 false false
+v 288 208 288 128 0 0 40 24 0 0
+r 288 128 288 208 0 100
+w 288 208 288 368 0
+w 288 368 96 368 0
+g 96 368 96 400 0
+x 205 80 265 83 4 16 arranque
+x 305 160 365 163 4 16 servicio
+x 300 50 360 53 4 16 separador`;
+  const url = 'https://www.falstad.com/circuit/circuitjs.html?cct=' + encodeURIComponent(cct);
+  document.getElementById('falstad').src = url;
+  document.getElementById('openLink').href = url;
+})();
+</script>
+</body>
+</html>

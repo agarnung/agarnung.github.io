@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertidor buck de 24 V a 5 V</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --panel:#fff; --ink:#1f2328; --muted:#6b7076; --line:#ddd8cd;
+    --accent:#2a78d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width: 1120px; margin:0 auto; padding:20px 16px 28px; }
+  header { margin-bottom:14px; }
+  h1 { font-size: clamp(1.25rem, 2.2vw, 1.7rem); margin:0 0 5px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:.9rem; line-height:1.5; margin:0; max-width:860px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 10px; }
+  a.open { font-size:.82rem; color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 12px; background:var(--panel); }
+  a.open:hover { border-color:var(--accent); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:8px; box-shadow:0 8px 24px rgba(32,33,36,.05); }
+  iframe { width:100%; height:620px; border:0; border-radius:10px; background:#fff; display:block; }
+  .note { font-size:.76rem; color:var(--muted); line-height:1.5; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Convertidor buck de 24 V a 5 V</h1>
+    <p class="sub">El interruptor representa la conmutación PWM, el diodo es la rueda libre, la inductancia y el condensador filtran, y la resistencia es la carga. La tensión media de salida depende del ciclo de trabajo.</p>
+  </header>
+  <div class="bar">
+    <a class="open" id="openLink" href="#" target="_blank" rel="noopener">Abrir en Falstad</a>
+  </div>
+  <div class="panel">
+    <iframe id="falstad" title="Convertidor buck de 24 V a 5 V" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <p class="note">Circuito embebido con Falstad CircuitJS. Se puede editar dentro del simulador y exportar de nuevo como enlace.</p>
+</div>
+<script>
+(function () {
+  const cct = `$ 1 5.0E-6 10 50 5.0
+v 96 368 96 48 0 0 40 24 0 0
+w 96 48 160 48 0
+r 160 48 224 48 0 39
+s 224 48 288 48 0 false false
+d 288 128 288 48 0 0.805904783
+l 288 48 352 48 0 0.001 0
+c 352 48 352 128 0 0.0001 0
+r 352 48 352 128 0 10
+w 288 128 352 128 0
+w 96 368 288 368 0
+w 288 368 288 128 0
+g 96 368 96 400 0
+x 240 80 300 83 4 16 PWM
+x 360 140 420 143 4 16 salida`;
+  const url = 'https://www.falstad.com/circuit/circuitjs.html?cct=' + encodeURIComponent(cct);
+  document.getElementById('falstad').src = url;
+  document.getElementById('openLink').href = url;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+.demo-embed,
+.demo-card {
+  --demo-bg: #fff;
+  --demo-fg: #1f2328;
+  --demo-muted: #6b7076;
+  --demo-border: #d9d4ca;
+  --demo-chip: #eef1f5;
+  --demo-chip-fg: #4b5563;
+  --demo-soft: #faf9f5;
+  background: var(--demo-bg);
+  color: var(--demo-fg);
+  border: 1px solid var(--demo-border);
+  border-radius: 12px;
+}
+
+.demo-embed {
+  margin: 1.5rem 0;
+  padding: 12px;
+}
+
+.demo-embed figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.demo-embed figcaption strong {
+  font-size: 1rem;
+}
+
+.demo-description {
+  color: var(--demo-muted);
+  font-size: .88rem;
+}
+
+.demo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo-embed figcaption .demo-badges {
+  margin-left: auto;
+}
+
+.demo-badge {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--demo-chip);
+  color: var(--demo-chip-fg);
+}
+
+.demo-badge-planned {
+  background: #fdf2e6;
+  color: #a15c00;
+}
+
+.demo-embed iframe {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--demo-bg);
+  display: block;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.demo-actions a,
+.demo-actions button {
+  font-size: .8rem;
+  border: 1px solid var(--demo-border);
+  background: var(--demo-bg);
+  color: #2a78d6;
+  border-radius: 999px;
+  padding: 6px 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.demo-actions a:hover,
+.demo-actions button:hover {
+  border-color: #2a78d6;
+}
+
+.demo-copy.copied {
+  background: #1e7a5a;
+  border-color: #1e7a5a;
+  color: #fff;
+}
+
+.demo-license {
+  font-size: .74rem;
+  color: var(--demo-muted);
+  margin: 6px 0 0;
+}
+
+.demo-planned {
+  padding: 18px;
+  border: 1px dashed var(--demo-border);
+  border-radius: 8px;
+  color: var(--demo-muted);
+  background: var(--demo-soft);
+}
+
+.demo-missing {
+  padding: 12px;
+  border: 1px solid #e34948;
+  border-radius: 8px;
+  color: #b42318;
+  background: #fff5f5;
+  font-size: .85rem;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 1rem 0 2rem;
+}
+
+.demo-card {
+  padding: 14px;
+}
+
+.demo-card h3 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.demo-card p {
+  color: var(--demo-muted);
+  font-size: .86rem;
+  margin: 0 0 10px;
+}
+
+.demo-card .demo-badges {
+  margin-bottom: 10px;
+}
+
+.demo-card .demo-actions {
+  margin-top: 0;
+}
+
+[data-theme="dark"] .demo-embed,
+[data-theme="dark"] .demo-card {
+  --demo-bg: #242526;
+  --demo-fg: rgba(255, 255, 255, .9);
+  --demo-muted: rgba(255, 255, 255, .6);
+  --demo-border: #2c3032;
+  --demo-chip: #2c3032;
+  --demo-chip-fg: rgba(255, 255, 255, .7);
+  --demo-soft: #17191a;
+}
+
+[data-theme="dark"] .demo-badge-planned {
+  background: #3a2a12;
+  color: #f0b35a;
+}
+
+[data-theme="dark"] .demo-missing {
+  background: #3a1a1a;
+  color: #ff9a9a;
+  border-color: #7a2a2a;
+}
+
+.markdown-body pre {
+  position: relative;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: .72rem;
+  line-height: 1;
+  padding: 5px 9px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  background: var(--demo-bg);
+  color: var(--demo-muted);
+  cursor: pointer;
+  opacity: .85;
+}
+
+.code-copy-btn:hover {
+  border-color: #2a78d6;
+  color: #2a78d6;
+  opacity: 1;
+}
+
+.code-copy-btn.copied {
+  background: #1e7a5a;
+  border-color: #1e7a5a;
+  color: #fff;
+}

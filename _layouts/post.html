@@ -35,7 +35,28 @@ layout: page
 
 </p>
 
+{% assign header_image = page.image | default: page.thumbnail %}
+{% if header_image %}
+  {% if header_image contains 'http://' or header_image contains 'https://' %}
+    {% assign header_image_url = header_image %}
+  {% else %}
+    {% assign header_image_url = header_image | relative_url %}
+  {% endif %}
+  <figure class="post-header-image">
+    <img src="{{ header_image_url }}" alt="{{ page.title }}" loading="lazy">
+  </figure>
+{% endif %}
+
 {{ content }}
+
+{% if page.demo %}
+  {% include demo.html id=page.demo %}
+{% endif %}
+{% if page.demos %}
+  {% for demo_id in page.demos %}
+    {% include demo.html id=demo_id %}
+  {% endfor %}
+{% endif %}
 
 {% include blog/toc.html %}
 

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtro de media móvil en audio</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fcfcfb;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7076;
+    --border: #d9d4ca;
+    --accent: #2a78d6;
+    --grid: #e8e5dd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #1a1a19;
+      --surface: #242526;
+      --text: rgba(255,255,255,.9);
+      --muted: rgba(255,255,255,.6);
+      --border: #2c3032;
+      --accent: #75a7ff;
+      --grid: #2c2c2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  h1 { font-size: 1.05rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  label { font-size: .82rem; color: var(--muted); }
+  select, input[type="range"] {
+    accent-color: var(--accent);
+  }
+  select {
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  input[type="range"] { width: 160px; }
+  .toggle { display: flex; align-items: center; gap: 6px; }
+  audio { width: 100%; margin-bottom: 12px; }
+  .plots {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  figure { margin: 0; }
+  figcaption {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  canvas {
+    width: 100%;
+    height: 150px;
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .status {
+    min-height: 1.2em;
+    margin-top: 10px;
+    font-size: .78rem;
+    color: var(--muted);
+  }
+  .note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: .78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <h1>Filtro de media móvil sobre el acorde de Do mayor</h1>
+  <p>Elige la señal, activa el filtro y mueve la ventana para ver cómo cambia la forma de onda en tiempo real.</p>
+
+  <div class="controls">
+    <label>Señal:
+      <select id="sourceSelect">
+        <option value="acorde_do_mayor.wav">Limpia</option>
+        <option value="acorde_do_mayor_ruido.wav" selected>Con ruido</option>
+        <option value="acorde_do_mayor_filtrado.wav">Filtrada (mediana, referencia)</option>
+      </select>
+    </label>
+    <span class="toggle">
+      <input type="checkbox" id="filterToggle" checked>
+      <label for="filterToggle">Aplicar media móvil</label>
+    </span>
+    <label>Ventana: <span id="windowValue">31</span> muestras
+      <input type="range" id="windowSlider" min="3" max="101" step="2" value="31">
+    </label>
+  </div>
+
+  <audio id="audio" controls preload="metadata" src="acorde_do_mayor_ruido.wav"></audio>
+
+  <div class="plots">
+    <figure>
+      <figcaption>Entrada</figcaption>
+      <canvas id="inputCanvas" width="900" height="150"></canvas>
+    </figure>
+    <figure>
+      <figcaption>Salida</figcaption>
+      <canvas id="outputCanvas" width="900" height="150"></canvas>
+    </figure>
+  </div>
+
+  <p class="status" id="status">Pulsa play para activar el audio y el análisis.</p>
+
+  <p class="note">La media móvil es un filtro paso bajo. La señal «filtrada» incluida en el post es una mediana, no una media, así que sirve como referencia y no como resultado exacto de esta demo. Si el navegador no soporta AudioWorklet, la reproducción nativa sigue funcionando.</p>
+
+<script>
+(function () {
+  const audio = document.getElementById('audio');
+  const sourceSelect = document.getElementById('sourceSelect');
+  const filterToggle = document.getElementById('filterToggle');
+  const windowSlider = document.getElementById('windowSlider');
+  const windowValue = document.getElementById('windowValue');
+  const status = document.getElementById('status');
+  const inputCanvas = document.getElementById('inputCanvas');
+  const outputCanvas = document.getElementById('outputCanvas');
+
+  let audioCtx = null;
+  let source = null;
+  let worklet = null;
+  let inputAnalyser = null;
+  let outputAnalyser = null;
+  let inputSink = null;
+  let ready = false;
+  let filterEnabled = filterToggle.checked;
+  let windowSize = Number(windowSlider.value);
+
+  const processorCode = `
+    class MovingAverageProcessor extends AudioWorkletProcessor {
+      constructor(options) {
+        super();
+        this.window = (options.processorOptions && options.processorOptions.window) || 31;
+        this.buffer = new Float32Array(this.window);
+        this.index = 0;
+        this.sum = 0;
+        this.port.onmessage = (event) => {
+          this.window = event.data;
+          this.buffer = new Float32Array(this.window);
+          this.index = 0;
+          this.sum = 0;
+        };
+      }
+      process(inputs, outputs) {
+        const input = inputs[0];
+        const output = outputs[0];
+        if (!input || !input.length) return true;
+        const inChannel = input[0];
+        const outChannel = output[0];
+        if (!inChannel || !outChannel) return true;
+        for (let i = 0; i < outChannel.length; i++) {
+          const x = inChannel[i];
+          this.sum += x - this.buffer[this.index];
+          this.buffer[this.index] = x;
+          this.index = (this.index + 1) % this.window;
+          outChannel[i] = this.sum / this.window;
+        }
+        return true;
+      }
+    }
+    registerProcessor('moving-average', MovingAverageProcessor);
+  `;
+
+  function draw(canvas, analyser) {
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width;
+    const height = canvas.height;
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--grid');
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 1; i < 4; i++) {
+      const y = (height / 4) * i;
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+    }
+    ctx.stroke();
+
+    if (!analyser) return;
+    const data = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(data);
+
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i < data.length; i++) {
+      const x = (i / (data.length - 1)) * width;
+      const y = height / 2 - data[i] * (height / 2) * 0.9;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  function frame() {
+    if (inputAnalyser) draw(inputCanvas, inputAnalyser);
+    if (outputAnalyser) draw(outputCanvas, outputAnalyser);
+    requestAnimationFrame(frame);
+  }
+
+  function route() {
+    if (!ready) return;
+    source.disconnect();
+    worklet.disconnect();
+    outputAnalyser.disconnect();
+    inputAnalyser.disconnect();
+    inputSink.disconnect();
+
+    source.connect(inputAnalyser);
+    inputAnalyser.connect(inputSink);
+    inputSink.connect(audioCtx.destination);
+
+    if (filterEnabled) {
+      source.connect(worklet);
+      worklet.connect(outputAnalyser);
+    } else {
+      source.connect(outputAnalyser);
+    }
+    outputAnalyser.connect(audioCtx.destination);
+  }
+
+  async function init() {
+    if (ready) return;
+    if (!window.AudioContext || !window.AudioContext.prototype.createMediaElementSource) {
+      status.textContent = 'Tu navegador no soporta Web Audio API. La reproducción nativa sigue disponible.';
+      return;
+    }
+    try {
+      audioCtx = new AudioContext();
+      await audioCtx.resume();
+      source = audioCtx.createMediaElementSource(audio);
+
+      inputAnalyser = audioCtx.createAnalyser();
+      inputAnalyser.fftSize = 2048;
+      inputSink = audioCtx.createGain();
+      inputSink.gain.value = 0;
+
+      outputAnalyser = audioCtx.createAnalyser();
+      outputAnalyser.fftSize = 2048;
+
+      if (audioCtx.audioWorklet) {
+        const blob = new Blob([processorCode], { type: 'application/javascript' });
+        const url = URL.createObjectURL(blob);
+        try {
+          await audioCtx.audioWorklet.addModule(url);
+          worklet = new AudioWorkletNode(audioCtx, 'moving-average', {
+            processorOptions: { window: windowSize }
+          });
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      if (!worklet) {
+        filterToggle.checked = false;
+        filterToggle.disabled = true;
+        filterEnabled = false;
+        status.textContent = 'AudioWorklet no disponible. Se reproduce la señal sin filtro.';
+      } else {
+        status.textContent = 'Listo. Pulsa play para escuchar y ver la forma de onda.';
+      }
+
+      ready = true;
+      route();
+      frame();
+    } catch (error) {
+      status.textContent = 'No se pudo inicializar el audio: ' + error.message;
+    }
+  }
+
+  audio.addEventListener('play', async () => {
+    await init();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      await audioCtx.resume();
+    }
+  });
+
+  sourceSelect.addEventListener('change', () => {
+    const wasPlaying = !audio.paused;
+    audio.src = sourceSelect.value;
+    audio.load();
+    if (wasPlaying) {
+      audio.play().catch(() => {});
+    }
+  });
+
+  filterToggle.addEventListener('change', () => {
+    filterEnabled = filterToggle.checked;
+    route();
+  });
+
+  windowSlider.addEventListener('input', () => {
+    windowSize = Number(windowSlider.value);
+    windowValue.textContent = windowSize;
+    if (worklet) {
+      worklet.port.postMessage(windowSize);
+    }
+  });
+
+  const resize = () => {
+    for (const canvas of [inputCanvas, outputCanvas]) {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.round(rect.width));
+    }
+  };
+  resize();
+  window.addEventListener('resize', resize);
+})();
+</script>
+</body>
+</html>

@@ -9,8 +9,6 @@ image: assets/blog_images/2026-08-10-filebrowser-raspberry-pi/filebrowser-ui.png
 
 ## Introducción
 
-![filebrowser-ui](../assets/blog_images/2026-08-10-filebrowser-raspberry-pi/filebrowser-ui.png)
-
 Tengo una [Raspberry Pi](https://www.raspberrypi.com/) en casa que uso como servidor: servicios sueltos, discos montados en `/media`, scripts, backups... El acceso habitual es por [SSH](https://en.wikipedia.org/wiki/Secure_Shell) desde el portátil, a veces por la red local y a veces por [Tailscale](https://tailscale.com/). Funciona, pero **mover, subir o reorganizar ficheros** desde el móvil o desde un navegador se vuelve un rollo: `scp`, `rsync`, montajes, apps de SFTP, firewall de Windows, etc.
 
 La motivación de este post es precisamente **usar un gestor de archivos en el navegador** (ver, crear, borrar, editar y, sobre todo, **arrastrar ficheros** para copiarlos) apuntando a la Pi, sin abrir el router a Internet y sin escribir una web casera desde cero.

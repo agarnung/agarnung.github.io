@@ -13,7 +13,7 @@
 </div>
 </a>
 
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
     <i class="fas fa-1x fa-bars text-themed"></i>
   </button>
 
@@ -50,11 +50,15 @@
 
       {% for html_page in filtered_pages %}  
 
+        {%- assign active_status = "" -%}
         {%- if page.url contains html_page.url -%}
           {%- assign active_status = "active" -%}
-        {%- else -%}
-          {%- assign active_status = "" -%}
         {%- endif -%}
+        {%- for child in html_page.children -%}
+          {%- if page.url contains child.url -%}
+            {%- assign active_status = "active" -%}
+          {%- endif -%}
+        {%- endfor -%}
 
         {%- if html_page.external_url -%}
           {%- assign url = html_page.external_url -%}
@@ -62,7 +66,19 @@
           {%- assign url = html_page.url | relative_url -%}
         {%- endif -%}
 
+        {%- if html_page.children -%}
+        <div class="nav-item dropdown">
+          <a class="nav-link {{ active_status }}" href="{{ url }}" data-i18n="nav.{{ html_page.title }}">{{ html_page.title }}</a>
+          <button class="nav-link dropdown-toggle dropdown-toggle-split" type="button" id="navbarDropdown-{{ html_page.title | slugify }}" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="visually-hidden">{{ html_page.title }}</span></button>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown-{{ html_page.title | slugify }}">
+            {%- for child in html_page.children -%}
+            <li><a class="dropdown-item" href="{{ child.url | relative_url }}" data-i18n="nav.{{ child.title }}">{{ child.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        {%- else -%}
         <a class="nav-item nav-link {{ active_status }}" href="{{ url }}" data-i18n="nav.{{ html_page.title }}" {%- if html_page.external_url and site.open_new_tab -%} target="_blank" {%- endif -%}>{{ html_page.title }}</a>
+        {%- endif -%}
 
       {% endfor %}
 

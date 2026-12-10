@@ -1,0 +1,39 @@
+---
+layout: default
+title: Demos
+permalink: /blog/demos/
+---
+
+<div class="markdown-body">
+  <h1>Demos interactivas</h1>
+  <p>Una demo por familia, con la herramienta que mejor encaja en cada caso. Las que están en preparación aparecen marcadas y se irán añadiendo sin cambiar la estructura de los posts.</p>
+
+  {% assign types = site.data.demos | map: 'type' | uniq %}
+  {% for type in types %}
+    {% assign type_label = type | capitalize | replace: 'Nlp', 'NLP' | replace: 'Ml', 'ML' %}
+    <h2>{{ type_label }}</h2>
+    <div class="demo-grid">
+      {% for demo in site.data.demos %}
+        {% if demo.type == type %}
+          <div class="demo-card" id="demo-card-{{ demo.id }}">
+            <h3>{{ demo.title }}</h3>
+            <p>{{ demo.description }}</p>
+            <div class="demo-badges">
+              <span class="demo-badge">{{ demo.tool }}</span>
+              {% if demo.status == 'planned' %}<span class="demo-badge demo-badge-planned">En preparación</span>{% endif %}
+            </div>
+            <div class="demo-actions">
+              {% if demo.status == 'planned' %}
+                <span class="demo-description">Se añadirá próximamente.</span>
+              {% else %}
+                {% if demo.external %}{% assign demo_src = demo.src %}{% else %}{% assign demo_src = demo.src | relative_url %}{% endif %}
+                <a href="{{ demo_src }}" target="_blank" rel="noopener">Abrir demo</a>
+                {% if demo.post_url %}<a href="{{ demo.post_url | relative_url }}">Ver en el post</a>{% endif %}
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

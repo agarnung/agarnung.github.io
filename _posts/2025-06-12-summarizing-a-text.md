@@ -12,5 +12,5 @@ Imagina que te dan un conjunto de frases y te preguntan: ¿qué se te ocurre hac
 
 A continuación, se incluye el HTML del cuaderno en un `iframe` y se remite al [repositorio correspondiente](https://github.com/agarnung/computerVisionMiscellaneous/tree/main/2025-06-13-summarizing-a-text) para poder ejecutarlo fácilmente o modificarlo si resulta de interés.
 
-<iframe src="../assets/blog_data/2025-06-12-summarizing-a-text/notebook_extended.html" width="100%" height="600px"></iframe>
+{% include demo.html id="summarizing-a-text" %}
 

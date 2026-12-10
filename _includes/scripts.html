@@ -49,3 +49,56 @@ $(function () {
 
 <!-- i18n (static UI texts: ES/EN) -->
 <script src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
+
+<!-- Copy buttons for code blocks and demo links -->
+<script>
+(function () {
+  function copyText(text, button) {
+    function done() {
+      var old = button.textContent;
+      button.textContent = 'Copiado';
+      button.classList.add('copied');
+      setTimeout(function () {
+        button.textContent = old;
+        button.classList.remove('copied');
+      }, 1200);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.markdown-body pre').forEach(function (pre) {
+      if (pre.querySelector('.code-copy-btn')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy-btn';
+      btn.textContent = 'Copiar';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        copyText(code ? code.innerText : pre.innerText, btn);
+      });
+      pre.style.position = 'relative';
+      pre.appendChild(btn);
+    });
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyText(btn.getAttribute('data-copy'), btn);
+      });
+    });
+  });
+})();
+</script>
+
+<!-- Image lightbox -->
+<script src="{{ '/assets/js/lightbox.js' | relative_url }}"></script>

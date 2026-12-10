@@ -7,8 +7,6 @@ description: Metaphorically explaining Neural Networks
 image: assets/blog_images/2025-02-08-methaphorizing-neural-networks/nn.png
 ---
 
-![nn](../assets/blog_images/2025-02-08-methaphorizing-neural-networks/nn.png)
-
 Richard Feynman had a very simple way of explaining how he would explain complex concepts to people who had no knowledge about the topic, or to anyone in general. The typical thing that is said is that if you can’t explain it to an elderly person (many people like to use the example of their grandmother), you don’t understand it. This comes from the quote by Albert Einstein: "If you can't explain it simply, then you don’t understand it well enough." I don’t like this point of view; it seems incomplete to me. Feynman, for his part, tells us that his (very useful) recipe for success is as follows:
 
 1. **Explain (literally) the concept to a small but smart child**: Imagine you’re explaining the topic to an 8-year-old, like your cousin. Use simple language, analogies, and examples that make it easier to understand. The goal is to simplify it as much as possible.

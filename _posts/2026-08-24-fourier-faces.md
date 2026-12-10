@@ -84,9 +84,4 @@ Como el truncado y la reconstrucción (paso 5) son mucho más baratos que Canny 
 
 A continuación puedes probarlo con tu webcam o subiendo una imagen:
 
-<iframe
-  src="../assets/blog_data/2026-08-24-fourier-faces/index.html"
-  title="Fourier Faces"
-  style="width:100%; min-height:1100px; border:0; border-radius:8px; background:transparent;"
-  loading="lazy"
-  referrerpolicy="no-referrer"></iframe>
+{% include demo.html id="fourier-faces" %}
