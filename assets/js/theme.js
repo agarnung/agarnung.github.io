@@ -48,7 +48,15 @@ function setTheme(value) {
   syncGiscusTheme();
 }
 
+function syncGiscusScriptTheme() {
+  const script = document.querySelector("script[data-repo]");
+  if (!script) return false;
+  script.setAttribute("data-theme", getTheme() === themes.DARK ? themes.DARK : themes.LIGHT);
+  return true;
+}
+
 function syncGiscusTheme() {
+  syncGiscusScriptTheme();
   const iframe = document.querySelector("iframe.giscus-frame");
   if (!iframe || !iframe.contentWindow) return;
   const theme = getTheme() === themes.DARK ? themes.DARK : themes.LIGHT;
@@ -62,6 +70,13 @@ function watchGiscus() {
   if (!document.body) {
     document.addEventListener("DOMContentLoaded", watchGiscus);
     return;
+  }
+
+  if (!syncGiscusScriptTheme()) {
+    const scriptObserver = new MutationObserver(function () {
+      if (syncGiscusScriptTheme()) scriptObserver.disconnect();
+    });
+    scriptObserver.observe(document.documentElement, { childList: true, subtree: true });
   }
 
   const existing = document.querySelector("iframe.giscus-frame");

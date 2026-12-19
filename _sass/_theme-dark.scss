@@ -9,6 +9,11 @@ $dark-900: #17191a;
     color: $text-white;
   }
 
+  .navbar.navbar-themed,
+  .site-footer {
+    background-color: $dark-900;
+  }
+
   // Code blocks & Syntax highlighting
 
   @import "native.scss";
