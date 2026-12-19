@@ -222,6 +222,7 @@
     overflow-x: auto;
     margin: 1rem auto;  
     width: fit-content; 
+    max-width: 100%; 
 
     td {
       border: 1px solid #ddd;
