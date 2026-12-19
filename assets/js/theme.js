@@ -1,6 +1,7 @@
 const STORAGE_KEY = "theme";
 const THEME_ATTR  = "data-theme";
 const QUERY_KEY   = "(prefers-color-scheme: dark)";
+const GISCUS_ORIGIN = "https://giscus.app";
 
 const themes = {
   LIGHT: "light",
@@ -8,6 +9,7 @@ const themes = {
 };
 
 initTheme();
+watchGiscus();
 
 function initTheme() {
   const savedTheme = localStorage.getItem(STORAGE_KEY);
@@ -43,4 +45,38 @@ function getTheme() {
 
 function setTheme(value) {
   document.documentElement.setAttribute(THEME_ATTR, value);
+  syncGiscusTheme();
+}
+
+function syncGiscusTheme() {
+  const iframe = document.querySelector("iframe.giscus-frame");
+  if (!iframe || !iframe.contentWindow) return;
+  const theme = getTheme() === themes.DARK ? themes.DARK : themes.LIGHT;
+  iframe.contentWindow.postMessage(
+    { giscus: { setConfig: { theme: theme } } },
+    GISCUS_ORIGIN
+  );
+}
+
+function watchGiscus() {
+  if (!document.body) {
+    document.addEventListener("DOMContentLoaded", watchGiscus);
+    return;
+  }
+
+  const existing = document.querySelector("iframe.giscus-frame");
+  if (existing) {
+    existing.addEventListener("load", syncGiscusTheme);
+    syncGiscusTheme();
+    return;
+  }
+
+  const observer = new MutationObserver(function () {
+    const iframe = document.querySelector("iframe.giscus-frame");
+    if (!iframe) return;
+    observer.disconnect();
+    iframe.addEventListener("load", syncGiscusTheme);
+    syncGiscusTheme();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
 }
