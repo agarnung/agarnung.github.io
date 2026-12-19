@@ -150,7 +150,7 @@ Changes made to fulfil my needs:
 * Blog search with a client-side JSON index
 * Tags page to browse posts by tag
 * Post metadata with date, tags and estimated reading time
-* Disqus comments (opt-in per post)
+* Blog comments with giscus, backed by GitHub Discussions (opt-in per post)
 * RSS feed via jekyll-feed
 * Open Graph meta tags for social previews
 * Custom light/dark syntax highlighting for code blocks
