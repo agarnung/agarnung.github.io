@@ -284,7 +284,7 @@
       // Design: landing
       "landing.loc": "Gijón, ES",
       "landing.kicker": "Desarrollador de software | Ingeniero de IA y analítica de datos | Doctor en visión artificial 3D | Investigador en ciencias de la computación | LLM y GenAI | Músico",
-      "landing.lead_html": "Ingeniero industrial (informática, electrónica y automática) especializado en <strong>visión artificial</strong>. Trabajo en <strong>IA industrial</strong>, inspección y metrología 2D y 3D y <strong>deep learning</strong>. Desarrollo full stack, mantenimiento predictivo, <strong>modelos generativos y multimodales</strong>, <strong>agentes LLM</strong>, <strong>RAGs y NLP</strong>, <strong>optimización y análisis de datos</strong>.",
+      "landing.lead_html": "Ingeniero industrial (informática, electrónica y automática) especializado en <strong>visión artificial</strong>. Trabajo en <strong>IA industrial</strong>, inspección y metrología 2D y 3D y <strong>deep learning</strong>, desarrollo full stack, mantenimiento predictivo, <strong>modelos generativos y multimodales</strong>, <strong>agentes LLM</strong>, <strong>RAGs y NLP</strong>, <strong>optimización y análisis de datos</strong>.",
       "landing.lead2_html": "Mi investigación doctoral se centra en el <strong>filtrado de nubes de puntos 3D</strong> mediante <strong>EDP, métodos variacionales, cálculo fraccionario y redes neuronales sobre grafos</strong>. Combino <strong>investigación aplicada</strong>, <strong>publicaciones científicas</strong> y <strong>proyectos personales y open-source</strong>.",
       "landing.cta_projects": "Ver proyectos →",
       "landing.cta_pubs": "Publicaciones",
@@ -313,7 +313,7 @@
       "about.send_message": "Envíame un mensaje",
       "about.role_title": "Ingeniero de visión artificial e IA",
       "about.role_sub": "Entre la industria y la academia · Gijón, Asturias",
-      "about.bio_p1": "Ingeniero industrial (informática, electrónica y automática) especializado en <strong>visión artificial</strong>. Trabajo en <strong>IA industrial</strong>, inspección y metrología 2D y 3D y <strong>deep learning</strong>. Desarrollo full stack, mantenimiento predictivo, <strong>modelos generativos y multimodales</strong>, <strong>agentes LLM</strong>, <strong>RAGs y NLP</strong>, <strong>optimización y análisis de datos</strong>.",
+      "about.bio_p1": "Ingeniero industrial (informática, electrónica y automática) especializado en <strong>visión artificial</strong>. Trabajo en <strong>IA industrial</strong>, inspección y metrología 2D y 3D y <strong>deep learning</strong>, desarrollo full stack, mantenimiento predictivo, <strong>modelos generativos y multimodales</strong>, <strong>agentes LLM</strong>, <strong>RAGs y NLP</strong>, <strong>optimización y análisis de datos</strong>.",
       "about.bio_p2": "Mi investigación doctoral se centra en el <strong>filtrado de nubes de puntos 3D</strong> mediante <strong>EDP, métodos variacionales, cálculo fraccionario y redes neuronales sobre grafos</strong>. Combino <strong>investigación aplicada</strong>, <strong>publicaciones científicas</strong> y <strong>proyectos personales y open-source</strong>.",
       "about.stat_pubs": "Publicaciones",
       "about.stat_stars": "Estrellas GitHub",
