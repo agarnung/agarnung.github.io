@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Von Neumann vs neuromorphic architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d16"/>
+      <stop offset="1" stop-color="#171022"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffa24c"/>
+      <stop offset="1" stop-color="#ff6b35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <text x="640" y="72" text-anchor="middle" font-family="'Space Grotesk',system-ui,sans-serif" font-size="42" font-weight="700" fill="#eef1ff" letter-spacing="-1">Von Neumann vs Neuromorphic</text>
+
+  <!-- Divider -->
+  <line x1="640" y1="120" x2="640" y2="660" stroke="#2a2f45" stroke-width="2"/>
+
+  <!-- ===== Left: Von Neumann ===== -->
+  <text x="330" y="150" text-anchor="middle" font-family="'Space Grotesk',system-ui,sans-serif" font-size="24" font-weight="600" fill="url(#acc)">Von Neumann</text>
+
+  <!-- CPU -->
+  <rect x="210" y="200" width="240" height="96" rx="14" fill="#161a2b" stroke="#3a4060" stroke-width="2"/>
+  <text x="330" y="258" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="26" font-weight="600" fill="#eef1ff">CPU</text>
+
+  <!-- Bus -->
+  <rect x="290" y="316" width="80" height="86" fill="#1f2438" stroke="#3a4060" stroke-width="2"/>
+  <line x1="330" y1="316" x2="330" y2="402" stroke="url(#acc)" stroke-width="6"/>
+  <text x="415" y="368" font-family="Inter,system-ui,sans-serif" font-size="18" fill="#9aa3bd">bus compartido</text>
+
+  <!-- Memory -->
+  <rect x="210" y="422" width="240" height="96" rx="14" fill="#161a2b" stroke="#3a4060" stroke-width="2"/>
+  <text x="330" y="480" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="26" font-weight="600" fill="#eef1ff">Memoria</text>
+
+  <!-- I/O -->
+  <rect x="210" y="540" width="240" height="80" rx="14" fill="#161a2b" stroke="#3a4060" stroke-width="2"/>
+  <text x="330" y="589" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="500" fill="#c7cde4">E/S</text>
+
+  <text x="330" y="668" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="18" fill="#9aa3bd">cuello de botella CPU–memoria</text>
+
+  <!-- ===== Right: Neuromorphic ===== -->
+  <text x="950" y="150" text-anchor="middle" font-family="'Space Grotesk',system-ui,sans-serif" font-size="24" font-weight="600" fill="url(#acc)">Neuromórfica</text>
+
+  <!-- Neuron network -->
+  <g stroke="#3a4060" stroke-width="3" fill="none">
+    <line x1="820" y1="250" x2="950" y2="210"/>
+    <line x1="950" y1="210" x2="1080" y2="250"/>
+    <line x1="820" y1="250" x2="950" y2="320"/>
+    <line x1="950" y1="320" x2="1080" y2="250"/>
+    <line x1="820" y1="250" x2="820" y2="380"/>
+    <line x1="1080" y1="250" x2="1080" y2="380"/>
+    <line x1="820" y1="380" x2="950" y2="440"/>
+    <line x1="950" y1="440" x2="1080" y2="380"/>
+    <line x1="950" y1="320" x2="950" y2="440"/>
+  </g>
+
+  <g>
+    <circle cx="820" cy="250" r="26" fill="url(#acc)"/>
+    <circle cx="950" cy="210" r="26" fill="#ffa24c"/>
+    <circle cx="1080" cy="250" r="26" fill="#ff8a4c"/>
+    <circle cx="950" cy="320" r="30" fill="url(#acc)"/>
+    <circle cx="820" cy="380" r="26" fill="#ff8a4c"/>
+    <circle cx="1080" cy="380" r="26" fill="#ffa24c"/>
+    <circle cx="950" cy="440" r="26" fill="url(#acc)"/>
+  </g>
+
+  <text x="950" y="540" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="20" fill="#c7cde4">cómputo y memoria</text>
+  <text x="950" y="572" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="20" fill="#c7cde4">co-localizados en la neurona</text>
+  <text x="950" y="650" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="18" fill="#9aa3bd">sin bus compartido</text>
+</svg>
