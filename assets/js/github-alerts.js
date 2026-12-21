@@ -2,7 +2,7 @@
 // Converts markdown alert blocks (> [!NOTE], > [!ASIDE], etc.) to styled blocks
 
 document.addEventListener('DOMContentLoaded', function() {
-  const markdownBody = document.querySelector('.markdown-body');
+  const markdownBody = document.querySelector('.markdown-body, .prose');
   if (!markdownBody) return;
 
   const blockquotes = markdownBody.querySelectorAll('blockquote');

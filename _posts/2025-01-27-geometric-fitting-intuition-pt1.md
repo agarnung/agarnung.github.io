@@ -48,14 +48,19 @@ To the benefict of better visualization, you can access the post main content in
 
   function renderPage(pageNumber, canvas, pdf) {
     pdf.getPage(pageNumber).then(function (page) {
-      var viewport = page.getViewport({ scale: 0.2 });
-      var scale = canvas.clientWidth / viewport.width;
+      var baseViewport = page.getViewport({ scale: 1 });
+      var container = document.getElementById('pdf-viewer');
+      var targetWidth = Math.max(320, Math.min(container ? container.clientWidth : 800, 1200));
+      var scale = targetWidth / baseViewport.width;
 
       var scaledViewport = page.getViewport({ scale: scale });
 
       var context = canvas.getContext('2d');
       canvas.height = scaledViewport.height;
       canvas.width = scaledViewport.width;
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = scaledViewport.width + 'px';
+      canvas.style.height = 'auto';
 
       var renderContext = {
         canvasContext: context,

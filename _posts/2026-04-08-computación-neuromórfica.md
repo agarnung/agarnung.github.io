@@ -4,7 +4,7 @@ tags: [computer science, divulgation]
 style: fill
 color: danger
 description: Un primer acercamiento a este paradigma de computación.
-image: https://www.researchgate.net/profile/Prasanna-Date/publication/358255092/figure/fig1/AS:1118564325031937@1643697925232/Comparison-of-the-von-Neumann-architecture-with-the-neuromorphic-architecture-These_W640.jpg
+image: /assets/blog_images/2026-04-08-computacion-neuromorfica/vonneumann-vs-neuromorphic.svg
 ---
 
 ## Introducción
@@ -15,7 +15,7 @@ Ya comentamos en [un post](./quantum-post) alguna cosa sencilla sobre la computa
 > La arquitectura de **Von Neumann**, en la que se basan los computadores clásicos y la gran mayoría del hardware moderno, consta principalmente de una unidad central de procesamiento (CPU), memoria principal (RAM) y unidades de entrada y salida (E/S) o periféricas, donde tanto datos como programas se almacenan en la misma memoria.
 > Excepcionalmente (en menor medida), también usa la arquitectura **Harvard**, sobre todo para microcontroladores (e.g. ATMega, PIC...) y procesadores de señales (e.g. DSPs), que tiene buses independientes porque usa memorias separadas (un bloque para instrucciones y otro distinto para datos), lo que lo hace más rápido en ciertas tareas, la poder leer una instrucción y guardar un datos simultáneamente, por ejemplo.
 
-![vonneumann-vs-neuromorphic](https://www.researchgate.net/profile/Prasanna-Date/publication/358255092/figure/fig1/AS:1118564325031937@1643697925232/Comparison-of-the-von-Neumann-architecture-with-the-neuromorphic-architecture-These_W640.jpg)
+![vonneumann-vs-neuromorphic](/assets/blog_images/2026-04-08-computacion-neuromorfica/vonneumann-vs-neuromorphic.svg)
 
 Es un concepto en el que ya se pensaba desde hace tiempo, pero requería algo de investigación teórica y evolución de nuevo hardware para llevar al mundo real. Si pensamos en el cerebro humano, sabemos que las neuronas no son rígidas, ni en el sentido individual (nacen y mueren neuronas constantemente a lo largo de nuestra vida [aunque esta tasa varíe con la edad]) ni en el sentido colectivo (los enlaces y sinapsis entre neuronas y grupos de neuronas se degradan, reorganizan y refuerzan de maneras impredecibles). Por tanto, las redes neuronales clásicas (con pesos y _biases_) son, en este sentido, una limitación arquitectónica muy simplificada de la realidad. Un modelo más fidedigno necesitaría dar flexibilidad a las conexiones (por lo menos), i.e. la red debería aprender cómo auto-organizarse dinámicamente.
 

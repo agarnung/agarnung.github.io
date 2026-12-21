@@ -19,7 +19,7 @@
     closeButton.type = 'button';
     closeButton.className = 'image-lightbox-close';
     closeButton.setAttribute('aria-label', 'Cerrar imagen ampliada');
-    closeButton.innerHTML = '&times;';
+    closeButton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
     overlayImage = document.createElement('img');
     overlayImage.alt = '';
@@ -111,7 +111,7 @@
   }
 
   function init() {
-    document.querySelectorAll('.markdown-body img, .post-header-image img').forEach(enhance);
+    document.querySelectorAll('.prose img, .markdown-body img, .post-header-image img, .paper-card img').forEach(enhance);
   }
 
   document.addEventListener('keydown', function (event) {
