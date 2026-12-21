@@ -1,7 +1,7 @@
 /* Simple i18n for static UI texts (ES/EN). Post content is not translated. */
 (function () {
   const LANG_KEY = "lang";
-  const DEFAULT_LANG = "en";
+  const DEFAULT_LANG = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
   const SUPPORTED = ["en", "es"];
 
   const translations = {
@@ -14,6 +14,7 @@
       "nav.Publications": "Publications",
       "nav.Music": "Music",
       "nav.lang_toggle_title": "Switch language",
+      "common.copied": "Copied",
 
       // Landing
       "landing.welcome": "Hi! Welcome to my website",
@@ -32,7 +33,6 @@
       "about.programming_skills": "Programming Skills",
       "about.other_skills": "Other Skills",
       "about.professional_experience": "Professional experience",
-      "about.education": "Education",
 
       // Contact
       "contact.title": "Contact",
@@ -70,7 +70,135 @@
 
       // Footer
       "footer.license_html":
-        "&copy; {year} (and <i class=\"fas fa-code\"></i> by) <strong>{name}</strong>. Under the <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\" target=\"_blank\">MIT License</a>."
+        "&copy; {year} (and <i class=\"fas fa-code\"></i> by) <strong>{name}</strong>. Under the <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\" target=\"_blank\">MIT License</a>.",
+      "footer.notice": "Legal notice",
+      "footer.privacy": "Privacy",
+      "footer.terms": "Terms",
+      "footer.license": "License",
+      "footer.mit": "MIT",
+      "footer.feed": "Subscribe to the feed",
+      "footer.feed_desc": "and get new notes.",
+      "blog.columns": "Columns",
+      "blog.badges": "Tags",
+      "blog.all": "all",
+      "blog.subscribe_feed": "Subscribe to the feed",
+      "blog.subscribe_feed_desc": "and get new notes.",
+      "toc.title": "In this article",
+      "toc.side": "Switch side",
+
+      // Design: landing
+      "landing.loc": "Gijón, ES",
+      "landing.kicker": "Software Developer | AI & Data Analytics Engineer | 3D Computer Vision PhD | Computer Sciences Researcher | LLM & GenAI | Musician",
+      "landing.lead_html": "Industrial engineer (computer science, electronics and automation) specialised in <strong>computer vision</strong>. I work in <strong>industrial AI</strong>, 2D/3D inspection and metrology, and <strong>deep learning</strong>. I do full-stack development, predictive maintenance, <strong>generative and multimodal models</strong>, <strong>LLM agents</strong>, <strong>RAGs and NLP</strong>, <strong>optimisation and data analysis</strong>.",
+      "landing.lead2_html": "My PhD research focuses on <strong>3D point-cloud filtering</strong> through <strong>PDEs, variational methods, fractional calculus and graph neural networks</strong>. I combine <strong>applied research</strong>, <strong>scientific publications</strong> and <strong>personal and open-source projects</strong>.",
+      "landing.cta_projects": "See projects →",
+      "landing.cta_pubs": "Publications",
+      "landing.cta_contact": "Let's talk",
+      "landing.stat_pubs": "Publications",
+      "landing.stat_stars": "GitHub stars",
+      "landing.stat_phd": "UniOvi",
+      "landing.stat_phd_label": "PhD student",
+      "landing.stat_curiosity": "Curiosity",
+      "landing.idcard_phd": "PhD student · UniOvi",
+      "landing.idcard_loc": "📍 Gijón, Asturias · ES",
+      "landing.work_title": "Selected work",
+      "landing.work_link": "A sample; see all projects ↗",
+      "landing.research_title": "Recent research",
+      "landing.research_sub": "Peer-reviewed papers and preprints",
+      "landing.refresh_projects": "Refresh projects",
+      "landing.marquee_html": "<i>◆</i> 3D metrology <i>◆</i> deep learning <i>◆</i> PDEs <i>◆</i> point clouds <i>◆</i> computer vision <i>◆</i> optimisation <i>◆</i> edge AI <i>◆</i> 3D Gaussian Splatting <i>◆</i>",
+      "greeting.morning": "Good morning",
+      "greeting.afternoon": "Good afternoon",
+      "greeting.evening": "Good evening",
+
+      // Design: about
+      "about.eyebrow": "About",
+      "about.page_title": "Alejandro<br>Garnung Menéndez",
+      "about.present": "present",
+      "about.send_message": "Send me a message",
+      "about.role_title": "Computer vision & AI engineer",
+      "about.role_sub": "Between industry and academia · Gijón, Asturias",
+      "about.bio_p1": "Industrial engineer (computer science, electronics and automation) specialised in <strong>computer vision</strong>. I work in <strong>industrial AI</strong>, 2D/3D inspection and metrology, and <strong>deep learning</strong>. I do full-stack development, predictive maintenance, <strong>generative and multimodal models</strong>, <strong>LLM agents</strong>, <strong>RAGs and NLP</strong>, <strong>optimisation and data analysis</strong>.",
+      "about.bio_p2": "My PhD research focuses on <strong>3D point-cloud filtering</strong> through <strong>PDEs, variational methods, fractional calculus and graph neural networks</strong>. I combine <strong>applied research</strong>, <strong>scientific publications</strong> and <strong>personal and open-source projects</strong>.",
+      "about.stat_pubs": "Publications",
+      "about.stat_stars": "GitHub stars",
+      "about.stat_phd": "UniOvi",
+      "about.experience": "Experience",
+      "about.education": "Education",
+      "about.skills": "Skills",
+      "about.contact": "Contact",
+      "about.cv_es": "CV (ES) ↗",
+      "about.cv_en": "CV (EN) ↗",
+
+      // Design: blog
+      "blog.eyebrow": "Blog · {year}",
+      "blog.title_html": "Notes on vision,<br>maths and tinkering.",
+      "blog.sub": "Things I document while building 3D vision systems, industrial AI and assorted experiments.",
+      "blog.all_posts": "all",
+      "blog.now": "Now",
+      "blog.now_loc": "Gijón, Asturias",
+      "blog.now_desc": "Vision and AI engineer. Writing about what I learn.",
+      "blog.tags": "Tags",
+      "blog.under_hood": "Under the hood",
+      "blog.under_hood_desc": "This site is generated from Markdown: a .md file with front matter becomes this page, without touching HTML.",
+      "blog.rss": "RSS",
+      "blog.empty": "No notes match that filter.",
+      "blog.reading_time": "{n} min read",
+      "blog.featured": "Featured",
+      "blog.min": "{n} min",
+      "blog.read_article": "Read the article →",
+      "blog.read": "Read →",
+
+      // Design: projects
+      "projects.eyebrow": "Projects",
+      "projects.title_html": "Things I<br>build.",
+      "projects.sub": "Open tools, visualisations and experiments. Everything lives on GitHub.",
+      "projects.sub_html": "Open tools, visualisations and experiments. Everything lives on <a href=\"https://github.com/agarnung?tab=repositories\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+      "projects.all": "all",
+      "projects.count": "{count} projects",
+
+      // Design: publications
+      "pub.eyebrow": "Publications",
+      "pub.title_html": "Papers, preprints<br>and works.",
+      "pub.sub": "A mix of formal and informal documents.",
+      "pub.all": "all",
+      "pub.paper": "paper",
+      "pub.preprint": "preprint",
+      "pub.work": "work",
+      "pub.count": "{count} documents",
+      "pub.abstract_label": "Abstract",
+      "pub.sub_all": "A mix of formal and informal documents.",
+      "pub.figure": "Figure ↗",
+      "pub.bibtex": "BibTeX",
+
+      // Design: music
+      "music.eyebrow": "Music",
+      "music.title_html": "Experimental<br>tracks.",
+      "music.sub": "An amateur album of ambient, atmospheric, instrumental and post-rock sound. Each track has its video.",
+      "music.youtube": "Watch on YouTube ↗",
+
+      // Design: post
+      "post.reading_time": "{n} min read",
+      "post.prev": "← Previous",
+      "post.next": "Next →",
+      "post.back_blog": "Back to blog",
+      "post.featured": "Featured",
+      "post.min": "{n} min",
+      "post.read_article": "Read the article →",
+      "post.read": "Read →",
+
+      // Design: subscribe
+      "subscribe.heading": "Get an email with every new post",
+      "subscribe.email_label": "Email address",
+      "subscribe.placeholder": "Enter your email here",
+      "subscribe.button": "Subscribe",
+      "subscribe.feed": "Or subscribe to the RSS feed",
+      "subscribe.powered": "Powered by follow.it",
+      "legal.aviso-legal": "<h1>Legal notice</h1>\n<p><strong>Owner.</strong> Alejandro Garnung Menéndez, Gijón, Asturias (Spain). Contact: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>\n<p><strong>Purpose.</strong> Personal, informative site about projects, publications, blog and music. It is not a commercial offer or professional advice.</p>\n<p><strong>Content and licence.</strong> Original content and code are distributed under the <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\">MIT licence</a>. Third-party trademarks and materials belong to their owners.</p>\n<p><strong>Use and links.</strong> Access is free. Unlawful use or use that damages the site is not allowed. External links are governed by their own terms; I do not control their content.</p>\n<p><strong>Liability and law.</strong> Information is provided “as is”, without warranties. Unless otherwise required by law, Spanish law and the courts of Gijón apply.</p>",
+      "legal.privacidad": "<h1>Privacy and cookies</h1>\n<p><strong>Controller.</strong> Alejandro Garnung Menéndez, Gijón, Asturias (Spain). Contact: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>\n<p><strong>Data.</strong> I process the email you send me, the follow.it subscription email, giscus/GitHub comment data and technical data from hosting and embedded services.</p>\n<p><strong>Purposes.</strong> Answering queries, sending new notes if you subscribe, managing comments and keeping the site secure. The legal basis is your consent or legitimate interest.</p>\n<p><strong>Cookies and local storage.</strong> I use local storage to remember theme, language, table-of-contents side, blog columns and tag count. I do not use my own advertising or analytics cookies. giscus, follow.it, YouTube, Google Fonts and Font Awesome may use their own cookies.</p>\n<p><strong>Rights.</strong> You may request access, rectification, erasure, objection, restriction and portability by writing to <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>. You may also complain to the <a href=\"https://www.aepd.es\">AEPD</a>.</p>",
+      "legal.terminos": "<h1>Terms of use</h1>\n<p><strong>Acceptance.</strong> By using this site you accept these terms. If you do not agree, do not use it.</p>\n<p><strong>Permitted use.</strong> You may browse, read and link to the content. Unlawful use, unauthorised access attempts, malware, interference, impersonation and bulk scraping are not allowed.</p>\n<p><strong>Content and comments.</strong> Original content and code are governed by the <a href=\"/legal/licencia/\">licence</a>. Comments are managed with giscus and GitHub; each user is responsible for their content.</p>\n<p><strong>Warranties and liability.</strong> The site is provided “as is” and “as available”, without warranty of being error-free. To the extent permitted by law, I am not liable for damage arising from use of the site.</p>\n<p><strong>Law and contact.</strong> Spanish law and the courts of Gijón apply, unless another legal forum is mandatory. Contact: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>",
+      "legal.licencia": "<h1>Licence</h1>\n<p><strong>Code.</strong> The source code is distributed under the <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\">MIT licence</a>. You may use, copy, modify, merge, publish, distribute, sublicense and sell copies, provided you include the copyright notice and licence text.</p>\n<p><strong>Original content.</strong> Unless otherwise stated, original texts and images are distributed under the same MIT licence. If you reuse content, credit the author and link to the source.</p>\n<p><strong>Third parties.</strong> Third-party images, trademarks, logos, fonts and videos belong to their owners and are governed by their own licences.</p>\n<p><strong>No warranty.</strong> Content is provided “as is”, without express or implied warranty. The author is not liable for damage arising from its use.</p>\n<p><strong>Contact.</strong> For other permissions or to remove content: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>",
+      "terminal.banner_html": "Terminal · open with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> or tap <b>&gt;_</b>"
     },
     es: {
       // Navbar
@@ -81,6 +209,7 @@
       "nav.Publications": "Publicaciones",
       "nav.Music": "Música",
       "nav.lang_toggle_title": "Cambiar idioma",
+      "common.copied": "Copiado",
 
       // Landing
       "landing.welcome": "¡Hola! Bienvenido a mi web",
@@ -99,7 +228,6 @@
       "about.programming_skills": "Habilidades de programación",
       "about.other_skills": "Otras habilidades",
       "about.professional_experience": "Experiencia profesional",
-      "about.education": "Formación",
 
       // Contact
       "contact.title": "Contacto",
@@ -137,7 +265,135 @@
 
       // Footer
       "footer.license_html":
-        "&copy; {year} (y <i class=\"fas fa-code\"></i> por) <strong>{name}</strong>. Bajo la <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\" target=\"_blank\">Licencia MIT</a>."
+        "&copy; {year} (y <i class=\"fas fa-code\"></i> por) <strong>{name}</strong>. Bajo la <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\" target=\"_blank\">Licencia MIT</a>.",
+      "footer.notice": "Aviso legal",
+      "footer.privacy": "Privacidad",
+      "footer.terms": "Términos",
+      "footer.license": "Licencia",
+      "footer.mit": "MIT",
+      "footer.feed": "Suscríbete al feed",
+      "footer.feed_desc": "y recibe las notas nuevas.",
+      "blog.columns": "Columnas",
+      "blog.badges": "Etiquetas",
+      "blog.all": "todas",
+      "blog.subscribe_feed": "Suscríbete al feed",
+      "blog.subscribe_feed_desc": "y recibe las notas nuevas.",
+      "toc.title": "En este artículo",
+      "toc.side": "Cambiar lado",
+
+      // Design: landing
+      "landing.loc": "Gijón, ES",
+      "landing.kicker": "Desarrollador de software | Ingeniero de IA y analítica de datos | Doctor en visión artificial 3D | Investigador en ciencias de la computación | LLM y GenAI | Músico",
+      "landing.lead_html": "Ingeniero industrial (informática, electrónica y automática) especializado en <strong>visión artificial</strong>. Trabajo en <strong>IA industrial</strong>, inspección y metrología 2D y 3D y <strong>deep learning</strong>. Desarrollo full stack, mantenimiento predictivo, <strong>modelos generativos y multimodales</strong>, <strong>agentes LLM</strong>, <strong>RAGs y NLP</strong>, <strong>optimización y análisis de datos</strong>.",
+      "landing.lead2_html": "Mi investigación doctoral se centra en el <strong>filtrado de nubes de puntos 3D</strong> mediante <strong>EDP, métodos variacionales, cálculo fraccionario y redes neuronales sobre grafos</strong>. Combino <strong>investigación aplicada</strong>, <strong>publicaciones científicas</strong> y <strong>proyectos personales y open-source</strong>.",
+      "landing.cta_projects": "Ver proyectos →",
+      "landing.cta_pubs": "Publicaciones",
+      "landing.cta_contact": "Hablemos",
+      "landing.stat_pubs": "Publicaciones",
+      "landing.stat_stars": "Estrellas GitHub",
+      "landing.stat_phd": "UniOvi",
+      "landing.stat_phd_label": "Doctorando",
+      "landing.stat_curiosity": "Curiosidad",
+      "landing.idcard_phd": "Doctorando · UniOvi",
+      "landing.idcard_loc": "📍 Gijón, Asturias · ES",
+      "landing.work_title": "Trabajo seleccionado",
+      "landing.work_link": "Una muestra; ver todos los proyectos ↗",
+      "landing.research_title": "Investigación reciente",
+      "landing.research_sub": "Artículos revisados por pares y preprints",
+      "landing.refresh_projects": "Actualizar proyectos",
+      "landing.marquee_html": "<i>◆</i> metrología 3D <i>◆</i> deep learning <i>◆</i> EDPs <i>◆</i> point clouds <i>◆</i> visión por computador <i>◆</i> optimización <i>◆</i> edge AI <i>◆</i> 3D Gaussian Splatting <i>◆</i>",
+      "greeting.morning": "Buenos días",
+      "greeting.afternoon": "Buenas tardes",
+      "greeting.evening": "Buenas noches",
+
+      // Design: about
+      "about.eyebrow": "Sobre mí",
+      "about.page_title": "Alejandro<br>Garnung Menéndez",
+      "about.present": "actualidad",
+      "about.send_message": "Envíame un mensaje",
+      "about.role_title": "Ingeniero de visión artificial e IA",
+      "about.role_sub": "Entre la industria y la academia · Gijón, Asturias",
+      "about.bio_p1": "Ingeniero industrial (informática, electrónica y automática) especializado en <strong>visión artificial</strong>. Trabajo en <strong>IA industrial</strong>, inspección y metrología 2D y 3D y <strong>deep learning</strong>. Desarrollo full stack, mantenimiento predictivo, <strong>modelos generativos y multimodales</strong>, <strong>agentes LLM</strong>, <strong>RAGs y NLP</strong>, <strong>optimización y análisis de datos</strong>.",
+      "about.bio_p2": "Mi investigación doctoral se centra en el <strong>filtrado de nubes de puntos 3D</strong> mediante <strong>EDP, métodos variacionales, cálculo fraccionario y redes neuronales sobre grafos</strong>. Combino <strong>investigación aplicada</strong>, <strong>publicaciones científicas</strong> y <strong>proyectos personales y open-source</strong>.",
+      "about.stat_pubs": "Publicaciones",
+      "about.stat_stars": "Estrellas GitHub",
+      "about.stat_phd": "UniOvi",
+      "about.experience": "Experiencia",
+      "about.education": "Educación",
+      "about.skills": "Skills",
+      "about.contact": "Contacto",
+      "about.cv_es": "CV (ES) ↗",
+      "about.cv_en": "CV (EN) ↗",
+
+      // Design: blog
+      "blog.eyebrow": "Blog · {year}",
+      "blog.title_html": "Notas sobre visión,<br>matemáticas y cacharreo.",
+      "blog.sub": "Cosas que documento mientras construyo sistemas de visión 3D, IA industrial y experimentos varios.",
+      "blog.all_posts": "todos",
+      "blog.now": "Ahora",
+      "blog.now_loc": "Gijón, Asturias",
+      "blog.now_desc": "Ingeniero de visión e IA. Escribiendo sobre lo que aprendo.",
+      "blog.tags": "Etiquetas",
+      "blog.under_hood": "Bajo el capó",
+      "blog.under_hood_desc": "Este sitio se genera desde Markdown: un archivo .md con front matter se convierte en esta página, sin tocar HTML.",
+      "blog.rss": "RSS",
+      "blog.empty": "No hay notas que encajen con ese filtro.",
+      "blog.reading_time": "{n} min de lectura",
+      "blog.featured": "Destacado",
+      "blog.min": "{n} min",
+      "blog.read_article": "Leer el artículo →",
+      "blog.read": "Leer →",
+
+      // Design: projects
+      "projects.eyebrow": "Proyectos",
+      "projects.title_html": "Cosas que<br>construyo.",
+      "projects.sub": "Herramientas abiertas, visualizaciones y experimentos. Todo vive en GitHub.",
+      "projects.sub_html": "Herramientas abiertas, visualizaciones y experimentos. Todo vive en <a href=\"https://github.com/agarnung?tab=repositories\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+      "projects.all": "todos",
+      "projects.count": "{count} proyectos",
+
+      // Design: publications
+      "pub.eyebrow": "Publicaciones",
+      "pub.title_html": "Papers, preprints<br>y trabajos.",
+      "pub.sub": "Una mezcla de documentos formales e informales.",
+      "pub.all": "todos",
+      "pub.paper": "paper",
+      "pub.preprint": "preprint",
+      "pub.work": "work",
+      "pub.count": "{count} documentos",
+      "pub.abstract_label": "Resumen",
+      "pub.sub_all": "Una mezcla de documentos formales e informales.",
+      "pub.figure": "Figura ↗",
+      "pub.bibtex": "BibTeX",
+
+      // Design: music
+      "music.eyebrow": "Música",
+      "music.title_html": "Temas<br>experimentales.",
+      "music.sub": "Un álbum amateur de sonido ambiente, atmosférico, instrumental y post-rock. Cada tema tiene su vídeo.",
+      "music.youtube": "Ver en YouTube ↗",
+
+      // Design: post
+      "post.reading_time": "{n} min de lectura",
+      "post.prev": "← Anterior",
+      "post.next": "Siguiente →",
+      "post.back_blog": "Volver al blog",
+      "post.featured": "Destacado",
+      "post.min": "{n} min",
+      "post.read_article": "Leer el artículo →",
+      "post.read": "Leer →",
+
+      // Design: subscribe
+      "subscribe.heading": "Recibe un mail con cada nuevo post",
+      "subscribe.email_label": "Correo electrónico",
+      "subscribe.placeholder": "Ingresa tu correo aquí",
+      "subscribe.button": "Subscríbete",
+      "subscribe.feed": "O suscríbete al feed RSS",
+      "subscribe.powered": "Powered by follow.it",
+      "legal.aviso-legal": "<h1>Aviso legal</h1>\n<p><strong>Titular.</strong> Alejandro Garnung Menéndez, Gijón, Asturias (España). Contacto: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>\n<p><strong>Objeto.</strong> Sitio personal informativo sobre proyectos, publicaciones, blog y música. No es una oferta comercial ni asesoramiento profesional.</p>\n<p><strong>Contenido y licencia.</strong> Los contenidos originales y el código se distribuyen bajo la <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\">licencia MIT</a>. Las marcas y materiales de terceros pertenecen a sus titulares.</p>\n<p><strong>Uso y enlaces.</strong> El acceso es libre. No se permite un uso ilícito o que dañe el sitio. Los enlaces externos se rigen por sus propias condiciones; no controlo sus contenidos.</p>\n<p><strong>Responsabilidad y ley.</strong> La información se ofrece «tal cual», sin garantías. Salvo disposición legal en contrario, se aplica la legislación española y los juzgados de Gijón.</p>",
+      "legal.privacidad": "<h1>Privacidad y cookies</h1>\n<p><strong>Responsable.</strong> Alejandro Garnung Menéndez, Gijón, Asturias (España). Contacto: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>\n<p><strong>Datos.</strong> Se tratan el correo que me envías, el correo de suscripción a follow.it, los datos de comentarios de giscus/GitHub y datos técnicos del alojamiento y servicios incrustados.</p>\n<p><strong>Finalidades.</strong> Atender consultas, enviar nuevas notas si te suscribes, gestionar comentarios y mantener la seguridad del sitio. La base jurídica es tu consentimiento o el interés legítimo.</p>\n<p><strong>Cookies y almacenamiento local.</strong> Uso almacenamiento local para recordar tema, idioma, posición del índice, columnas y etiquetas del blog. No uso cookies publicitarias ni analíticas propias. giscus, follow.it, YouTube, Google Fonts y Font Awesome pueden usar sus propias cookies.</p>\n<p><strong>Derechos.</strong> Puedes solicitar acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>. También puedes reclamar ante la <a href=\"https://www.aepd.es\">AEPD</a>.</p>",
+      "legal.terminos": "<h1>Términos de uso</h1>\n<p><strong>Aceptación.</strong> Al usar este sitio aceptas estos términos. Si no estás de acuerdo, no lo utilices.</p>\n<p><strong>Uso permitido.</strong> Puedes navegar, leer y enlazar el contenido. No se permite un uso ilícito, intentar acceder sin autorización, introducir malware, interferir en el funcionamiento, suplantar identidades ni extraer contenido de forma masiva.</p>\n<p><strong>Contenido y comentarios.</strong> Los contenidos originales y el código se rigen por la <a href=\"/legal/licencia/\">licencia</a>. Los comentarios se gestionan con giscus y GitHub; cada usuario es responsable de su contenido.</p>\n<p><strong>Garantías y responsabilidad.</strong> El sitio se ofrece «tal cual» y «según disponibilidad», sin garantía de ausencia de errores. En la medida permitida por la ley, no respondo de daños derivados del uso del sitio.</p>\n<p><strong>Ley y contacto.</strong> Se aplica la legislación española y los juzgados de Gijón, salvo otro fuero legal. Contacto: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>",
+      "legal.licencia": "<h1>Licencia</h1>\n<p><strong>Código.</strong> El código fuente se distribuye bajo la <a href=\"https://github.com/agarnung/agarnung.github.io/blob/main/LICENSE\">licencia MIT</a>. Puedes usarlo, copiarlo, modificarlo, publicarlo, distribuirlo, sublicenciarlo y vender copias incluyendo el aviso de copyright y el texto de la licencia.</p>\n<p><strong>Contenido original.</strong> Salvo indicación contraria, los textos e imágenes originales se distribuyen bajo la misma licencia MIT. Si reutilizas contenido, indica la autoría y enlaza a la fuente.</p>\n<p><strong>Terceros.</strong> Las imágenes, marcas, logotipos, fuentes y vídeos de terceros pertenecen a sus titulares y se rigen por sus propias licencias.</p>\n<p><strong>Sin garantía.</strong> El contenido se ofrece «tal cual», sin garantía expresa o implícita. El autor no responde de daños derivados de su uso.</p>\n<p><strong>Contacto.</strong> Para permisos distintos o para retirar contenido: <a href=\"mailto:garnungalejandro@gmail.com\">garnungalejandro@gmail.com</a>.</p>",
+      "terminal.banner_html": "Terminal · abre con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> o toca <b>&gt;_</b>"
     }
   };
 
