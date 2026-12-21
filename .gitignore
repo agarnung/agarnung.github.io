@@ -14,3 +14,6 @@ Gemfile.lock
 *.log
 
 TODO.txt
+
+# Generated backup of the old root-owned _site
+_site_old/
