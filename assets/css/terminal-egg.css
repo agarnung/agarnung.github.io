@@ -1,0 +1,109 @@
+.egg-trigger{position:fixed;right:18px;bottom:18px;z-index:70;width:40px;height:40px;border-radius:999px;border:1px solid #3ddc84;background:#0c1a12;color:#b6ffcf;font:600 12px/1 "JetBrains Mono",ui-monospace,monospace;display:grid;place-items:center;cursor:pointer;opacity:.95;transition:opacity .25s,transform .25s,border-color .25s,box-shadow .25s;box-shadow:0 10px 28px -12px rgba(0,0,0,.8),0 0 0 0 rgba(61,220,132,.5)}
+.egg-trigger:hover{opacity:1;transform:translateY(-2px);border-color:#3ddc84;box-shadow:0 0 26px -8px rgba(61,220,132,.55);animation:eggPulse 3.4s ease-in-out infinite}
+@keyframes eggPulse{0%,100%{box-shadow:0 10px 28px -12px rgba(0,0,0,.8),0 0 0 0 rgba(61,220,132,0)}50%{box-shadow:0 10px 28px -12px rgba(0,0,0,.8),0 0 0 7px rgba(61,220,132,.13)}}
+
+#eggOverlay{--eacc:#3ddc84;--efg:#c9f7d8;--edim:#5f7d6b;--eline:#1c2b21;--ebg:#070b08;position:fixed;inset:0;z-index:9998;display:none;place-items:center;padding:16px;background:rgba(3,6,4,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#eggOverlay[data-eggaccent="amber"]{--eacc:#ffb454;--efg:#ffe9c7;--edim:#8a7150;--eline:#2e2417;--ebg:#0b0805}
+#eggOverlay.open{display:grid;animation:eggFade .22s ease}
+.egg-static #eggOverlay.open,.egg-static .egg-win{animation:none!important}
+.egg-static .egg-banner.show{opacity:1;transform:translateX(-50%);transition:none}
+@keyframes eggFade{from{opacity:0}to{opacity:1}}
+.egg-win{position:relative;width:min(860px,100%);height:min(600px,86vh);max-height:86vh;display:flex;flex-direction:column;border:1px solid var(--eline);border-radius:12px;background:var(--ebg);color:var(--efg);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.7;box-shadow:0 44px 110px -32px #000,0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;animation:eggIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes eggIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.egg-win::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px);opacity:.32}
+.egg-bar{display:flex;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid var(--eline);background:color-mix(in srgb,var(--ebg) 70%,#000);position:relative;z-index:6}
+.egg-bar .dots{display:flex;gap:6px;flex:none}
+.egg-bar .dots i{width:10px;height:10px;border-radius:50%;display:block}
+.egg-bar .dots i:nth-child(1){background:#ff5f57}
+.egg-bar .dots i:nth-child(2){background:#febc2e}
+.egg-bar .dots i:nth-child(3){background:#28c840}
+.egg-title{flex:1;min-width:0;text-align:center;color:var(--edim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.egg-acc{display:flex;gap:4px;flex:none}
+.egg-acc button{background:transparent;border:1px solid var(--eline);color:var(--edim);font:inherit;font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer}
+.egg-acc button:hover{color:var(--eacc);border-color:var(--eacc)}
+.egg-close{background:transparent;border:1px solid var(--eline);color:var(--edim);width:24px;height:24px;border-radius:4px;cursor:pointer;font:inherit;font-size:12px;display:grid;place-items:center;flex:none}
+.egg-close:hover{color:var(--efg);border-color:var(--eacc)}
+.egg-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:18px 20px 14px;scrollbar-width:thin;scrollbar-color:var(--eline) transparent}
+.egg-body::-webkit-scrollbar{width:8px}
+.egg-body::-webkit-scrollbar-thumb{background:var(--eline);border-radius:4px}
+.egg-boot{color:var(--edim);font-size:12px;line-height:1.9;white-space:pre-wrap}
+.egg-boot .ok{color:var(--eacc)}
+.egg-hero{display:flex;gap:16px;align-items:center;margin:14px 0 2px;flex-wrap:wrap}
+.egg-hero img{width:78px;height:78px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.95);border:1px solid var(--eline);box-shadow:0 0 0 4px color-mix(in srgb,var(--eacc) 10%,transparent);flex:none}
+.egg-hero h2{margin:0;font-size:17px;letter-spacing:-.01em;color:var(--efg);font-weight:500}
+.egg-hero h2 b{color:var(--eacc);font-weight:500}
+.egg-hero p{margin:3px 0 0;color:var(--edim);font-size:11.5px}
+.egg-status{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--edim);margin-top:7px}
+.egg-status b{color:var(--eacc);font-weight:400}
+.egg-out{white-space:pre-wrap;margin-top:12px}
+#eggOut > div{margin-top:12px}
+#eggOut > div:first-child{margin-top:0}
+.egg-out .cmt{color:var(--edim)}
+.egg-out .k{color:var(--eacc)}
+.egg-out .warn{color:#ffb454}
+.egg-out a{color:var(--efg);border-bottom:0;text-decoration:underline dotted;text-underline-offset:3px}
+.egg-out a:hover{color:var(--eacc)}
+.egg-fetch{display:flex;gap:14px;margin:6px 0 0;font:inherit;font-size:12.5px;line-height:1.55;color:inherit;max-width:100%}
+.egg-fetch pre{margin:0;font:inherit;white-space:pre;color:inherit}
+.egg-fetch .k{color:var(--eacc)}
+.egg-banner{position:fixed;left:50%;bottom:18px;z-index:71;display:flex;align-items:center;gap:9px;max-width:calc(100% - 96px);padding:8px 9px 8px 11px;border:1px solid #24352a;border-radius:999px;background:rgba(10,15,11,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#a8e9be;font:500 11px/1.35 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 14px 34px -16px rgba(0,0,0,.85);opacity:0;transform:translateX(-50%) translateY(10px);transition:opacity .35s,transform .35s;pointer-events:none}
+.egg-banner.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.egg-banner-ico{color:#3ddc84;border:1px solid #24352a;border-radius:6px;padding:3px 6px;font-size:10px;flex:none}
+.egg-banner kbd{font:inherit;font-size:10px;border:1px solid #2c4436;border-radius:4px;padding:1px 5px;color:#d8ffe6;background:rgba(61,220,132,.08)}
+.egg-banner b{color:#3ddc84;font-weight:500}
+.egg-banner-close{background:transparent;border:1px solid #24352a;color:#6f8f7c;width:20px;height:20px;border-radius:50%;cursor:pointer;font:inherit;font-size:10px;display:grid;place-items:center;flex:none;padding:0}
+.egg-banner-close:hover{color:#d8ffe6;border-color:#3ddc84}
+.egg-line{position:sticky;bottom:0;z-index:4;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:12px;padding:8px 0 2px;background:var(--ebg)}
+.egg-prompt{color:var(--eacc);white-space:nowrap}
+.egg-prompt .path{color:#ffb454}
+.egg-in{flex:1;min-width:120px;background:transparent;border:0;outline:0;color:var(--efg);font:inherit;caret-color:var(--eacc);padding:2px 0}
+.egg-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.egg-chips button{background:transparent;border:1px solid var(--eline);color:var(--edim);font:inherit;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;transition:.2s}
+.egg-chips button:hover{color:var(--eacc);border-color:var(--eacc);background:color-mix(in srgb,var(--eacc) 7%,transparent)}
+.egg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.egg-panel{border:1px solid var(--eline);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--ebg) 82%,transparent)}
+.egg-panel h3{margin:0 0 8px;font-size:10.5px;color:var(--edim);font-weight:400;letter-spacing:.06em}
+.egg-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed color-mix(in srgb,var(--eline) 70%,transparent);font-size:12px}
+.egg-row:last-child{border-bottom:0}
+.egg-row a{color:var(--efg);border-bottom:0}
+.egg-row a:hover{color:var(--eacc)}
+.egg-row .meta{color:var(--edim);font-size:10.5px;white-space:nowrap}
+.egg-hint{margin-top:12px;color:var(--edim);font-size:10px;text-align:center}
+.egg-hint b{color:var(--eacc);font-weight:400}
+.egg-hint kbd{font:inherit;border:1px solid var(--eline);border-radius:3px;padding:0 4px;color:var(--efg)}
+.egg-win button:focus-visible{outline:1px solid var(--eacc);outline-offset:2px}
+.egg-in:focus-visible{outline:none}
+@media(max-width:600px){
+  .egg-fetch{display:block}
+  .egg-fetch-art{display:none}
+  .egg-fetch-info{white-space:pre-wrap}
+}
+@media(max-width:700px){
+  .egg-trigger{width:36px;height:36px;right:14px;bottom:14px}
+  .egg-banner{left:50%;bottom:14px;max-width:calc(100% - 28px);font-size:10px;padding:7px 8px 7px 9px}
+  #eggOverlay{padding:10px}
+  .egg-win{height:min(620px,88vh);max-height:88vh;font-size:12.5px}
+  .egg-bar{gap:7px;padding:8px 10px}
+  .egg-title{font-size:10px}
+  .egg-acc{display:none}
+  .egg-body{padding:14px 14px 12px}
+  .egg-hero img{width:64px;height:64px}
+  .egg-hero h2{font-size:15px}
+  .egg-grid{grid-template-columns:1fr}
+  .egg-hint{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  #eggOverlay.open,.egg-win{animation:none}
+}
+
+/* Keep the terminal trigger clear of the portfolio agent button (bottom-right) */
+html.agent-on .egg-trigger{left:18px;right:auto}
+
+/* Terminal ls/papers rows: aligned name + description columns */
+.egg-ls{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.egg-ls>a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.egg-ls>.cmt{flex:none;white-space:nowrap}
+.egg-ls.egg-ls-p{justify-content:flex-start}
+.egg-ls.egg-ls-p>.k{flex:none;width:3.6em}
+.egg-ls.egg-ls-p>a{flex:1}
+.egg-ls-foot{margin-top:2px}
