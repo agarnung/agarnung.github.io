@@ -3,9 +3,13 @@ layout: default
 title: Projects
 permalink: /projects/
 weight: 1
-remote_projects: 
+remote_projects:
   - git-for-wizards
   - arduino-visitor-counter
 ---
-
-{% include projects/index.html %}
+{% assign design = site.design | default: 'legacy' %}
+{% if design != 'legacy' %}
+  {% include design/projects.html %}
+{% else %}
+  {% include projects/index.html %}
+{% endif %}

@@ -1,80 +1,36 @@
 ---
 layout: page
 ---
-
+{% assign design = site.design | default: 'legacy' %}
+{% if page.legacy %}{% assign design = 'legacy' %}{% endif %}
+{% if design != 'legacy' %}
+{% include design/post.html content=content %}
+{% else %}
 <h1><b>{{ page.title }}</b></h1>
-
 <p class="post-metadata text-muted">
-  
-  {%- if page.description != empty -%}
-    <b>Description: </b> {{ page.description }}
-  {%- endif -%}
-
+  {%- if page.description != empty -%}<b>Description: </b> {{ page.description }}{%- endif -%}
   <br>
-  
-  {{ page.date | date_to_long_string }} -  
-  <b>
-  {%- assign words = content | number_of_words -%}
-  {%- if words < 360 -%}
-    less than 1 min read time
-  {%- else -%}
-    {{ words | divided_by: 180 }} mins read time
-  {%- endif -%}
-  </b>
-
+  {{ page.date | date_to_long_string }} -
+  <b>{%- assign words = content | number_of_words -%}{%- if words < 360 -%}less than 1 min read time{%- else -%}{{ words | divided_by: 180 }} mins read time{%- endif -%}</b>
   <br>
-
   {%- if page.tags != empty -%}
-    Tags: 
-    {% for tag in page.tags %}
-    <a class="text-decoration-none no-underline" href="{{ tag | slugify | prepend:'/blog/tags#' | relative_url }}">
-      <span class="tag badge badge-pill text-primary border border-primary">{{ tag }}</span>
-    </a>
-    {% endfor %}
+    Tags:
+    {% for tag in page.tags %}<a class="text-decoration-none no-underline" href="{{ tag | slugify | prepend:'/blog/tags#' | relative_url }}"><span class="tag badge badge-pill text-primary border border-primary">{{ tag }}</span></a>{% endfor %}
   {%- endif -%}
-
 </p>
-
 {% assign header_image = page.image | default: page.thumbnail %}
 {% if header_image %}
-  {% if header_image contains 'http://' or header_image contains 'https://' %}
-    {% assign header_image_url = header_image %}
-  {% else %}
-    {% assign header_image_url = header_image | relative_url %}
-  {% endif %}
-  <figure class="post-header-image">
-    <img src="{{ header_image_url }}" alt="{{ page.title }}" loading="lazy">
-  </figure>
+  {% if header_image contains 'http://' or header_image contains 'https://' %}{% assign header_image_url = header_image %}{% else %}{% assign header_image_url = header_image | relative_url %}{% endif %}
+  <figure class="post-header-image"><img src="{{ header_image_url }}" alt="{{ page.title }}" loading="lazy"></figure>
 {% endif %}
-
 {{ content }}
-
-{% if page.demo %}
-  {% include demo.html id=page.demo %}
-{% endif %}
-{% if page.demos %}
-  {% for demo_id in page.demos %}
-    {% include demo.html id=demo_id %}
-  {% endfor %}
-{% endif %}
-
+{% if page.demo %}{% include demo.html id=page.demo %}{% endif %}
+{% if page.demos %}{% for demo_id in page.demos %}{% include demo.html id=demo_id %}{% endfor %}{% endif %}
 {% include blog/toc.html %}
-
+{% if page.comments %}<div class="pt-5">{% include blog/comments.html %}</div>{% endif %}
 {% include blog/subscribe.html %}
-
-{% if page.comments %}
-<div class="pt-5">
-  {% include blog/comments.html %}
-</div>
-{% endif %}
-
 <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],
-    processEscapes: true
-  }
-});
+MathJax.Hub.Config({tex2jax:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true}});
 </script>
 <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+{% endif %}

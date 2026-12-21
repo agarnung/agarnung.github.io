@@ -1,31 +1,31 @@
 <!DOCTYPE html>
-
-<!--
-  portfolYOU Jekyll theme by yousinix
-  Free for personal and commercial use under the MIT license
-  https://github.com/yousinix/portfolYOU
--->
-
+{% assign design = site.design | default: 'legacy' %}
+{% if page.legacy %}{% assign design = 'legacy' %}{% endif %}
+{% if design == 'legacy' %}
 <html lang="en" class="h-100">
-
 {% include head.html %}
-
 <body class="h-100 d-flex flex-column">
-
   {% include navbar.html %}
-
   <main class="flex-shrink-0 container mt-1">
     {{ content }}
   </main>
   {% include footer.html %}
-
   {% include analytics.html %}
   {% include scripts.html %}
   {% include mermaid.html %}
-
-  {%- if site.buymeacoffee.enabled == true -%}
+  {% if site.buymeacoffee.enabled == true %}
     <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="{{ site.buymeacoffee.username }}" data-description="{{ site.buymeacoffee.description }}" data-message="{{ site.buymeacoffee.message }}" data-color="{{ site.buymeacoffee.color }}" data-position="Right" data-x_margin="16" data-y_margin="16"></script>
-  {%- endif -%}
+  {% endif %}
 </body>
-
 </html>
+{% else %}
+<html lang="es" {% if design == 'aurora' %}data-theme="dark" data-accent="ember"{% endif %}{% if site.agent_widget %} class="agent-on"{% endif %}>
+{% include design/head.html design=design %}
+<body class="theme-{{ design }}">
+  {% include design/nav.html design=design %}
+  <main class="view">{{ content }}</main>
+  {% include design/footer.html %}
+  {% include design/scripts.html %}
+</body>
+</html>
+{% endif %}

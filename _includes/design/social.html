@@ -1,0 +1,15 @@
+{%- assign social = site.data.social-media -%}
+<div class="sfoot-social-links">
+{%- for account in site.author -%}
+  {%- assign key = account[0] -%}
+  {%- assign value = account[1] -%}
+  {%- assign data = social[key] -%}
+  {%- if data and value and value != '' -%}
+    {%- if key == 'email' -%}
+      <a href="{{ data.url }}{{ value }}" aria-label="Email" title="Email"><i class="{{ data.icon }}" aria-hidden="true"></i></a>
+    {%- else -%}
+      <a href="{{ data.url }}{{ value }}" target="_blank" rel="noopener" aria-label="{{ key | capitalize }}" title="{{ key | capitalize }}"><i class="{{ data.icon }}" aria-hidden="true"></i></a>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+</div>

@@ -1,0 +1,18 @@
+{% assign tracks = site.music | sort: 'date' | reverse %}
+<div class="swrap">
+  <header class="page-head">
+    <p class="eyebrow" data-i18n="music.eyebrow">Música</p>
+    <h1 class="page-title" data-i18n-html="music.title_html">Temas<br>experimentales.</h1>
+    <p class="page-sub" data-i18n="music.sub">Un álbum amateur de sonido ambiente, atmosférico, instrumental y post-rock. Cada tema tiene su vídeo.</p>
+  </header>
+  <div class="project-grid">
+    {% for track in tracks %}
+      <a class="project-card" href="{{ track.video_url | default: '#' }}" target="_blank" rel="noopener">
+        <div class="cover{% if track.image %} has-img{% endif %}">
+          {% if track.image %}<img class="cover-img" src="{{ track.image }}" alt="" loading="lazy">{% endif %}
+        </div>
+        <div class="project-body"><h3>{{ track.title }}</h3><p>{{ track.description }}</p><span class="read" data-i18n="music.youtube">Ver en YouTube ↗</span></div>
+      </a>
+    {% endfor %}
+  </div>
+</div>

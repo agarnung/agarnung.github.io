@@ -1,0 +1,36 @@
+{% assign total = site.data.papers.size | plus: site.data.preprints.size | plus: site.data.works.size | plus: site.data.other.size %}
+{% assign years = '2026,2025,2024,2023,2022,2021,2020,2019,2018' | split: ',' %}
+<div class="swrap">
+  <header class="page-head">
+    <p class="eyebrow" data-i18n="pub.eyebrow">Publicaciones</p>
+    <h1 class="page-title" data-i18n-html="pub.title_html">Papers, preprints<br>y trabajos.</h1>
+    <p class="page-sub" id="pubSubtitle" data-i18n="pub.sub_all">Una mezcla de documentos formales e informales.</p>
+  </header>
+  <div class="toolrow">
+    <div class="chiprow" id="pubChips">
+      <button type="button" class="chip" data-ptype="todos" aria-pressed="true" data-i18n="pub.all">todos</button>
+      <button type="button" class="chip" data-ptype="paper" aria-pressed="false" data-i18n="pub.paper">paper</button>
+      <button type="button" class="chip" data-ptype="preprint" aria-pressed="false" data-i18n="pub.preprint">preprint</button>
+      <button type="button" class="chip" data-ptype="work" aria-pressed="false" data-i18n="pub.work">work</button>
+      <button type="button" class="chip" data-ptype="other" aria-pressed="false" data-i18n="pub.other">other</button>
+    </div>
+    <span id="pubCount" style="font-size:.74rem;color:var(--muted)" data-i18n="pub.count" data-i18n-var-count="{{ total }}">{{ total }} documentos</span>
+  </div>
+  {% assign sources = 'papers,preprints,works,other' | split: ',' %}
+  {% for y in years %}
+    {% capture cards %}
+      {% for source in sources %}
+        {% case source %}{% when 'papers' %}{% assign type = 'paper' %}{% when 'preprints' %}{% assign type = 'preprint' %}{% when 'works' %}{% assign type = 'work' %}{% else %}{% assign type = 'other' %}{% endcase %}
+        {% for item in site.data[source] | sort: 'date_iso' | reverse %}
+          {% assign year = item.date | split: ' ' | last %}
+          {% if year == y %}{% include design/paper-card.html item=item type=type year=year %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign cards = cards | strip %}
+    {% if cards != '' %}
+      <p class="year-label" data-year="{{ y }}">{{ y }}</p>
+      {{ cards }}
+    {% endif %}
+  {% endfor %}
+</div>

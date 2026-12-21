@@ -1,0 +1,48 @@
+<div class="swrap">
+  <header class="page-head">
+    <p class="eyebrow" data-i18n="blog.eyebrow" data-i18n-var-year="{{ site.time | date: '%Y' }}">Blog · {{ site.time | date: '%Y' }}</p>
+    <h1 class="page-title" data-i18n-html="blog.title_html">Notas sobre visión,<br>matemáticas y cacharreo.</h1>
+    <p class="page-sub" data-i18n="blog.sub">Cosas que documento mientras construyo sistemas de visión 3D, IA industrial y experimentos varios.</p>
+  </header>
+  <div class="toolrow">
+    <div class="chiprow" id="tagChips">
+      <button type="button" class="chip" data-tag="todos" aria-pressed="true" data-i18n="blog.all_posts">todos</button>
+      {% for tag in site.tags %}<button type="button" class="chip" data-tag="{{ tag[0] | slugify }}" data-tag-name="{{ tag[0] }}" aria-pressed="false">{{ tag[0] }}</button>{% endfor %}
+    </div>
+    <div class="searchbar"><span>⌕</span><input id="q" type="search" placeholder="Buscar en el blog…" aria-label="Buscar" data-i18n-placeholder="blog.search_placeholder"><kbd>/</kbd></div>
+  </div>
+  <div class="viewrow" id="blogView" data-default-cols="{{ site.blog.columns | default: 3 }}" data-default-badges="{{ site.blog.badges | default: 3 }}">
+    <div class="viewgroup">
+      <span class="viewlabel" data-i18n="blog.columns">Columnas</span>
+      <div class="chiprow" id="blogCols">
+        <button type="button" class="chip" data-cols="1" aria-pressed="false">1</button>
+        <button type="button" class="chip" data-cols="2" aria-pressed="false">2</button>
+        <button type="button" class="chip" data-cols="3" aria-pressed="true">3</button>
+        <button type="button" class="chip" data-cols="4" aria-pressed="false">4</button>
+      </div>
+    </div>
+    <div class="viewgroup">
+      <span class="viewlabel" data-i18n="blog.badges">Etiquetas</span>
+      <div class="chiprow" id="blogBadges">
+        <button type="button" class="chip" data-badges="2" aria-pressed="false">2</button>
+        <button type="button" class="chip" data-badges="3" aria-pressed="true">3</button>
+        <button type="button" class="chip" data-badges="4" aria-pressed="false">4</button>
+        <button type="button" class="chip" data-badges="all" aria-pressed="false" data-i18n="blog.all">todas</button>
+      </div>
+    </div>
+  </div>
+  <div class="blog-layout">
+    <div>
+      <div class="post-grid" id="postGrid">
+        {% for post in site.posts %}{% include design/post-card.html post=post index=forloop.index %}{% endfor %}
+      </div>
+      <p class="empty" id="emptyState" hidden data-i18n="blog.empty">No hay notas que encajen con ese filtro.</p>
+    </div>
+    <aside class="blog-side">
+      <div class="side-card"><h3 data-i18n="blog.now">Ahora</h3><p class="big" data-i18n="blog.now_loc">Gijón, Asturias</p><p data-i18n="blog.now_desc">Ingeniero de visión e IA. Escribiendo sobre lo que aprendo.</p><p class="big" style="font-size:.95rem;margin-top:.4rem" data-clock>--:--</p></div>
+      <div class="side-card"><h3 data-i18n="blog.tags">Tags</h3><div style="display:flex;gap:.3rem;flex-wrap:wrap">{% for tag in site.tags %}<a class="tag" href="{{ '/blog/' | relative_url }}?tag={{ tag[0] | slugify }}" data-tag-name="{{ tag[0] }}">{{ tag[0] }}</a>{% endfor %}</div></div>
+      <div class="side-card"><h3 data-i18n="blog.under_hood">Bajo el capó</h3><p data-i18n="blog.under_hood_desc">Este sitio se genera desde Markdown: un archivo <code>.md</code> con front matter se convierte en esta página, sin tocar HTML.</p></div>
+      <div class="side-card"><h3 data-i18n="blog.rss">RSS</h3><p><a class="feed-link" href="{{ '/feed.xml' | relative_url }}"><strong data-i18n="blog.subscribe_feed">Suscríbete al feed</strong></a> <span data-i18n="blog.subscribe_feed_desc">y recibe las notas nuevas.</span></p></div>
+    </aside>
+  </div>
+</div>

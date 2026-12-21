@@ -1,0 +1,55 @@
+{% assign research = site.data.papers | concat: site.data.preprints | sort: 'date_iso' | reverse %}
+<div id="progress"></div>
+<div id="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="spot" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<header class="hero wrap">
+  <div class="hero-main">
+    <span class="pill reveal"><span class="pulse"></span><span data-greeting>Buenas noches</span> · <span data-clock>--:--</span> · <span data-i18n="landing.loc">Gijón, ES</span></span>
+    <p class="kicker reveal" data-i18n="landing.kicker">Software Developer | AI & Data Analytics Engineer | 3D Computer Vision PhD | Computer Sciences Researcher | LLM & GenAI | Musician</p>
+    <h1 class="reveal">Alejandro <em>Garnung</em></h1>
+    <p class="lead reveal" data-i18n-html="landing.lead_html">Ingeniero industrial (informática, electrónica y automática) especializado en visión artificial. Trabajo en IA industrial, inspección y metrología 2D y 3D y deep learning. Desarrollo full stack, mantenimiento predictivo, modelos generativos y multimodales, agentes LLM, RAGs y NLP, optimización y análisis de datos.</p>
+    <p class="lead reveal" data-i18n-html="landing.lead2_html">Mi investigación doctoral se centra en el filtrado de nubes de puntos 3D mediante EDP, métodos variacionales, cálculo fraccionario y redes neuronales sobre grafos. Combino investigación aplicada, publicaciones científicas y proyectos personales y open-source.</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="#work" data-i18n="landing.cta_projects">Ver proyectos →</a>
+      <a class="btn ghost" href="#research" data-i18n="landing.cta_pubs">Publicaciones</a>
+      <a class="btn ghost" href="mailto:{{ site.author.email }}" data-i18n="landing.cta_contact">Hablemos</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>{{ research.size }}+</b><span data-i18n="landing.stat_pubs">Publicaciones</span></div>
+      <div class="stat"><b>130+</b><span data-i18n="landing.stat_stars">Estrellas GitHub</span></div>
+      <div class="stat"><b data-i18n="landing.stat_phd_label">PhD student</b><span data-i18n="landing.stat_phd">UniOvi</span></div>
+      <div class="stat"><b>∞</b><span data-i18n="landing.stat_curiosity">Curiosidad</span></div>
+    </div>
+  </div>
+  <aside class="idcard reveal">
+    <img class="idcard-img" src="{{ site.author.image | relative_url }}" alt="{{ site.author.name }}">
+    <div class="idcard-ava">AG</div>
+    <h2>{{ site.author.name }}</h2>
+    <p data-i18n="landing.idcard_phd">PhD student · UniOvi</p>
+    <p class="loc" data-i18n="landing.idcard_loc">📍 Gijón, Asturias · ES</p>
+  </aside>
+</header>
+<div class="marquee" aria-hidden="true"><div class="mtrack"><span data-i18n-html="landing.marquee_html"><i>◆</i> metrología 3D <i>◆</i> deep learning <i>◆</i> EDPs <i>◆</i> point clouds <i>◆</i> visión por computador <i>◆</i> optimización <i>◆</i> edge AI <i>◆</i> 3D Gaussian Splatting <i>◆</i></span><span data-i18n-html="landing.marquee_html"><i>◆</i> metrología 3D <i>◆</i> deep learning <i>◆</i> EDPs <i>◆</i> point clouds <i>◆</i> visión por computador <i>◆</i> optimización <i>◆</i> edge AI <i>◆</i> 3D Gaussian Splatting <i>◆</i></span></div></div>
+<section id="work" class="wrap">
+  <div class="head reveal"><h2 data-i18n="landing.work_title">Trabajo seleccionado</h2><p><a href="{{ '/projects/' | relative_url }}" data-i18n="landing.work_link">Una muestra; ver todos los proyectos ↗</a></p></div>
+  <div class="grid" id="landingProjects">
+    {% for project in site.projects limit:4 %}
+    <a class="card reveal" href="{{ project.external_url | default: project.url | relative_url }}" target="_blank" rel="noopener">
+      <span class="arrow">↗</span><span class="tag">{{ project.tools.first | default: 'proyecto' }}</span><h3>{{ project.name }}</h3><p>{{ project.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  <script type="application/json" id="landingProjectsData">[
+  {% for project in site.projects %}{"name":{{ project.name | jsonify }},"description":{{ project.description | default: '' | jsonify }},"url":{{ project.external_url | default: project.url | jsonify }},"tool":{{ project.tools.first | default: 'proyecto' | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]</script>
+  <div class="work-refresh"><button type="button" class="refresh-btn" id="refreshProjects" data-i18n-title="landing.refresh_projects" title="Actualizar proyectos" aria-label="Actualizar proyectos">↻</button></div>
+</section>
+<section id="research" class="wrap">
+  <div class="head reveal"><h2 data-i18n="landing.research_title">Investigación reciente</h2><p><a href="{{ '/publications/' | relative_url }}" data-i18n="landing.research_sub">Artículos revisados por pares y preprints</a></p></div>
+  <div class="papers">
+    {% for item in research limit:4 %}
+    <a class="paper reveal" href="{{ item.url }}" target="_blank" rel="noopener"><div><h4>{{ item.title }}</h4><small>{{ item.publisher | default: 'Documento' }}</small></div><span class="venue">{{ item.date | split: ' ' | last }}</span></a>
+    {% endfor %}
+  </div>
+</section>

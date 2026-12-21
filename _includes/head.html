@@ -27,6 +27,9 @@
   {% if image contains 'http://' or image contains 'https://' %}
     {% assign absolute_image = image %}
   {% else %}
+    {% assign image = image | remove_first: './' %}
+    {% assign first = image | slice: 0 %}
+    {% if first != '/' %}{% assign image = image | prepend: '/' %}{% endif %}
     {% assign absolute_image = site.url | append: site.baseurl | append: image %}
   {% endif %}
 

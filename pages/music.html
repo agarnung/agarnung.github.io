@@ -4,5 +4,9 @@ title: Music
 permalink: /music/
 weight: 4
 ---
-
-{% include blog/music.html %}
+{% assign design = site.design | default: 'legacy' %}
+{% if design != 'legacy' %}
+  {% include design/music.html %}
+{% else %}
+  {% include blog/music.html %}
+{% endif %}

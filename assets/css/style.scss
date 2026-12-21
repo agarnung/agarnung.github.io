@@ -1,3 +1,13 @@
 ---
 ---
+{% assign design = site.design | default: 'legacy' %}
+{% if design == 'legacy' %}
 @import "portfolYOU";
+{% else %}
+@import "design/base";
+@import "design/{{ design }}";
+@import "native";
+@import "demo";
+@import "lightbox";
+@import "404";
+{% endif %}

@@ -4,7 +4,8 @@
 
 <html class="error-html" lang="en">
 
-{% include head.html %}
+{% assign design = site.design | default: 'legacy' %}
+{% if design == 'legacy' %}{% include head.html %}{% else %}{% include design/head.html design=design %}{% endif %}
 
 <body class="error-body">
 

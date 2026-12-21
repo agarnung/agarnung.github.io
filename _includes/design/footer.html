@@ -1,0 +1,16 @@
+<footer class="sfoot">
+  <div class="swrap sfoot-inner">
+    <div class="sfoot-about">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }} · <a href="{{ '/legal/licencia/' | relative_url }}" data-i18n="footer.mit">MIT</a></span>
+      <div class="sfoot-legal" role="navigation" aria-label="Legal">
+        <a href="{{ '/legal/aviso-legal/' | relative_url }}" data-i18n="footer.notice">Aviso legal</a>
+        <a href="{{ '/legal/privacidad/' | relative_url }}" data-i18n="footer.privacy">Privacidad</a>
+        <a href="{{ '/legal/terminos/' | relative_url }}" data-i18n="footer.terms">Términos</a>
+        <a href="{{ '/legal/licencia/' | relative_url }}" data-i18n="footer.license">Licencia</a>
+      </div>
+    </div>
+    <div class="sfoot-social">
+      {% include design/social.html %}
+    </div>
+  </div>
+</footer>

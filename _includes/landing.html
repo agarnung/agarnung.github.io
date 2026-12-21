@@ -1,51 +1,21 @@
+{% assign design = site.design | default: 'legacy' %}
+{% if design == 'aurora' %}
+  {% include design/landing-aurora.html %}
+{% else %}
 <div class="row justify-content-center align-items-center p-0 m-0">
   <div class="col-md-6 text-center mt-0">
-
-    <!-- Fine Circle Responsive Image -->
-    <div id="container" class="my-2">
-      <div id="element">
-        <img src="{{ site.author.image }}" alt="{{ site.title }}" class="circle-image wow animated zoomIn"
-          data-wow-delay=".1s" data-toggle="tooltip" title="me">
-      </div>
-    </div>
-
-    <div class="text-muted wow animated slideInUp" data-wow-delay=".2s">
-      <div class="container mt-4">
-        <h3 class="font-weight-bold" style="margin-top: 0px" data-i18n="landing.welcome">Hi! Welcome to my website</h3>
-      </div>
-    </div>
-
+    <div id="container" class="my-2"><div id="element"><img src="{{ site.author.image }}" alt="{{ site.title }}" class="circle-image wow animated zoomIn" data-wow-delay=".1s" data-toggle="tooltip" title="me"></div></div>
+    <div class="text-muted wow animated slideInUp" data-wow-delay=".2s"><div class="container mt-4"><h3 class="font-weight-bold" style="margin-top: 0px" data-i18n="landing.welcome">Hi! Welcome to my website</h3></div></div>
   </div>
-
 <section class="p-4 align-items-start" class="text-muted wow animated slideInUp" data-wow-delay=".1s">
   <div class="col-lg-8 mx-auto markdown-body" style="text-align: justify; margin-top: 0px">
-    <p data-i18n-html="landing.intro_html">
-      I am Alejandro, <span id="age"></span> years old. Here, you can take a look at my (personal) <a href="/projects">projects</a> (I have selected several that are available on my GitHub profile), <a href="/blog">blog</a> (where I document and share insights about computer vision, image processing, math, geometry and engineering, among other topics), <a href="/publications">publications</a> (a mix of informal, formal, and quasi-formal documents I find valuable for anyone interested in my fields), and, if you'd like to know more about me, <a href="/about">additional information</a>.
-    </p>
-
-	<div class="d-flex justify-content-center align-items-center">
-		<span class="mr-2" style="margin-top: 1.1rem;" data-i18n="landing.freetime">Free time?,</span>
-		{% include elements/dropdown.html
-			 id="playGameDropdown"
-			 label="play a game!"
-			 label_i18n_key="landing.play_game"
-			 menu_class="dropdown dropup"
-			 source=site.data.games-dropdown-items
-		%}
-	</div>
-
+    <p data-i18n-html="landing.intro_html">I am Alejandro, <span id="age"></span> years old. Here, you can take a look at my (personal) <a href="/projects">projects</a> (I have selected several that are available on my GitHub profile), <a href="/blog">blog</a> (where I document and share insights about computer vision, image processing, math, geometry and engineering, among other topics), <a href="/publications">publications</a> (a mix of informal, formal, and quasi-formal documents I find valuable for anyone interested in my fields), and, if you'd like to know more about me, <a href="/about">additional information</a>.</p>
+    <div class="d-flex justify-content-center align-items-center"><span class="mr-2" style="margin-top: 1.1rem;" data-i18n="landing.freetime">Free time?,</span>{% include elements/dropdown.html id="playGameDropdown" label="play a game!" label_i18n_key="landing.play_game" menu_class="dropdown dropup" source=site.data.games-dropdown-items %}</div>
   </div>
 </section>
-
 </div>
-
-<div id="scroll-container">
-  <div id="scroll-text">
-    <span id="scroll-message">&lt;div&gt; 🚀 {{ site.description }} 🚀 &lt;/div&gt;</span>
-  </div>
-</div>
-
+<div id="scroll-container"><div id="scroll-text"><span id="scroll-message">&lt;div&gt; 🚀 {{ site.description }} 🚀 &lt;/div&gt;</span></div></div>
 <script type="application/json" id="scroll-messages">{{ site.data.landing-messages | jsonify }}</script>
 <script src="{{ '/assets/js/random-message.js' | relative_url }}"></script>
-
 <script src="{{ '/assets/js/age-calculator.js' | relative_url }}"></script>
+{% endif %}

@@ -1,0 +1,66 @@
+<div class="swrap">
+  <header class="page-head">
+    <p class="eyebrow" data-i18n="about.eyebrow">Sobre mí</p>
+    <h1 class="page-title" data-i18n-html="about.page_title">Alejandro<br>Garnung Menéndez</h1>
+  </header>
+  <section class="profile">
+    {% if site.author.image %}
+    <div class="profile-ava profile-photo"><img src="{{ site.author.image | relative_url }}" alt="{{ site.author.name }}"></div>
+    {% else %}
+    <div class="profile-ava">AG</div>
+    {% endif %}
+    <div>
+      <h1 data-i18n="about.role_title">Computer vision &amp; AI engineer</h1>
+      <p class="role" data-i18n="about.role_sub">Entre la industria y la academia · Gijón, Asturias</p>
+      <p class="bio" data-i18n-html="about.bio_p1">Ingeniero industrial (informática, electrónica y automática) especializado en visión artificial. Trabajo en IA industrial, inspección y metrología 2D y 3D y deep learning. Desarrollo full stack, mantenimiento predictivo, modelos generativos y multimodales, agentes LLM, RAGs y NLP, optimización y análisis de datos.</p>
+      <p class="bio" data-i18n-html="about.bio_p2">Mi investigación doctoral se centra en el filtrado de nubes de puntos 3D mediante EDP, métodos variacionales, cálculo fraccionario y redes neuronales sobre grafos. Combino investigación aplicada, publicaciones científicas y proyectos personales y open-source.</p>
+      <div class="profile-actions">
+        <a class="btn" href="{{ '/assets/cv_es.pdf' | relative_url }}" target="_blank" data-i18n="about.cv_es">CV (ES) ↗</a>
+        <a class="btn" href="{{ '/assets/cv_en.pdf' | relative_url }}" target="_blank" data-i18n="about.cv_en">CV (EN) ↗</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <p class="eyebrow" style="margin-bottom:.7rem" data-i18n="about.experience">Experiencia</p>
+    <div class="timeline">
+      {% for item in site.data.timeline_experience %}
+        <div class="titem"><span class="ty">{{ item.from }} — {% if item.to == 'present' %}<span data-i18n="about.present">present</span>{% else %}{{ item.to }}{% endif %}</span><div><h3>{{ item.title }}</h3><p>{{ item.description | strip_html | truncate: 260 }}</p></div></div>
+      {% endfor %}
+    </div>
+  </section>
+  <section style="margin-top:2.4rem">
+    <p class="eyebrow" style="margin-bottom:.7rem" data-i18n="about.education">Educación</p>
+    <div class="timeline">
+      {% for item in site.data.timeline %}
+        <div class="titem"><span class="ty">{{ item.from }} — {% if item.to == 'present' %}<span data-i18n="about.present">present</span>{% else %}{{ item.to }}{% endif %}</span><div><h3>{{ item.title }}</h3><p>{{ item.description | strip_html | truncate: 260 }}</p></div></div>
+      {% endfor %}
+    </div>
+  </section>
+  <section style="margin-top:2.4rem">
+    <p class="eyebrow" style="margin-bottom:.8rem" data-i18n="about.skills">Skills</p>
+    <div class="skills">
+      {% for skill in site.data.programming-skills %}<div class="skill"><h4>{{ skill.name }}<span>{{ skill.percentage }}%</span></h4><p>{{ skill.subtitle }}</p><div class="sbar"><i style="--w:{{ skill.percentage }}%"></i></div></div>{% endfor %}
+      {% for skill in site.data.other-skills %}<div class="skill"><h4>{{ skill.name }}<span>{{ skill.percentage }}%</span></h4><p>{{ skill.subtitle }}</p><div class="sbar"><i style="--w:{{ skill.percentage }}%"></i></div></div>{% endfor %}
+    </div>
+  </section>
+  <section style="margin-top:2.6rem">
+    <div class="side-card">
+      <h3 data-i18n="about.contact">Contacto</h3>
+      <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> · <a href="https://github.com/{{ site.author.github }}">GitHub</a> · <a href="https://es.linkedin.com/in/agarnung/">LinkedIn</a> · <a href="https://medium.com/@{{ site.author.medium }}">Medium</a></p>
+    </div>
+  </section>
+  <section style="margin-top:1.4rem">
+    <div class="side-card contact-form-card">
+      <h3 data-i18n="about.send_message">Envíame un mensaje</h3>
+      <form name="contact" method="post" action="https://formspree.io/{{ site.contact.formspree_email }}">
+        <label class="sr-only" for="about-contact-name" data-i18n="contact.name_placeholder">Nombre / Asunto</label>
+        <input type="text" name="name" id="about-contact-name" placeholder="Nombre / Asunto" data-i18n-placeholder="contact.name_placeholder" required>
+        <label class="sr-only" for="about-contact-email" data-i18n="contact.email_placeholder">Correo electrónico</label>
+        <input type="email" name="email" id="about-contact-email" placeholder="Correo electrónico" data-i18n-placeholder="contact.email_placeholder" required>
+        <label class="sr-only" for="about-contact-message" data-i18n="contact.message_placeholder">Mensaje</label>
+        <textarea name="message" id="about-contact-message" rows="5" placeholder="Mensaje" data-i18n-placeholder="contact.message_placeholder" required></textarea>
+        <button type="submit" class="btn solid" data-i18n="contact.send">Enviar</button>
+      </form>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,18 @@
+{% assign post = include.post %}
+{% assign img = post.image | default: post.thumbnail %}
+{% assign idx = include.index | default: 1 %}
+{% assign words = post.content | number_of_words %}
+<a class="post-card" href="{{ post.url | relative_url }}" data-search="{{ post.title | downcase }} {{ post.description | downcase }} {{ post.tags | join: ' ' | downcase }}" data-tag="{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}">
+  <div class="cover c{{ idx | modulo: 6 | plus: 1 }}{% if img %} has-img{% endif %}">
+    {% if img %}<img class="cover-img" src="{% if img contains 'http' %}{{ img }}{% else %}{{ img | relative_url }}{% endif %}" alt="" loading="lazy">{% endif %}
+    <span class="cover-tag">{{ post.tags.first }}</span>
+    <span class="cover-glyph">{% if idx < 10 %}0{% endif %}{{ idx }}</span>
+  </div>
+  <div class="post-body">
+    <p class="post-meta">{{ post.date | date: "%d %b %Y" }} · <span data-i18n="post.min" data-i18n-var-n="{{ words | divided_by: 180 | plus: 1 }}">{{ words | divided_by: 180 | plus: 1 }} min</span></p>
+    <h2 class="post-title">{{ post.title }}</h2>
+    <p class="post-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 150 }}</p>
+    <div class="post-tags">{% for tag in post.tags %}<span class="tag" data-tag-name="{{ tag }}">{{ tag }}</span>{% endfor %}</div>
+    <span class="read" data-i18n="post.read">Leer →</span>
+  </div>
+</a>

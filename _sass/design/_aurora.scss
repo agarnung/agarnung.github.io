@@ -1,0 +1,60 @@
+body.theme-aurora{
+  --bg:#06070f; --navbg:rgba(6,7,15,.72); --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.1); --text:#eef1ff; --muted:#9aa3bd; --prose:#c7cde4;
+  --acc:#ffa24c; --acc2:#ff6b35;
+  --accent-border:color-mix(in srgb,var(--acc) 40%,transparent);
+  --radius:20px; --radius-sm:14px;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:Inter,system-ui,sans-serif;
+  --brandbg:linear-gradient(135deg,var(--acc),var(--acc2)); --brandfg:#06070f;
+  --avatar:linear-gradient(135deg,var(--acc),var(--acc2)); --avatarfg:#06070f;
+  --track:rgba(255,255,255,.08); --codebg:rgba(0,0,0,.35);
+  --mathbg:color-mix(in srgb,var(--acc) 5%,transparent);
+  --quote:rgba(255,255,255,.03);
+  --callout-bg:color-mix(in srgb,var(--acc) 6%,transparent);
+  --callout-border:color-mix(in srgb,var(--acc) 28%,transparent);
+  --figurebg:rgba(255,255,255,.03); --inputbg:rgba(255,255,255,.04); --chipbg:rgba(255,255,255,.03);
+  --chipon:color-mix(in srgb,var(--acc) 12%,transparent); --chipfg:#eef1ff;
+  --cardhover:0 20px 44px -26px color-mix(in srgb,var(--acc) 40%,transparent);
+  --viewpad:3.4rem;
+}
+html[data-accent="custom"] body.theme-aurora{--acc:var(--custom-acc); --acc2:var(--custom-acc2)}
+html[data-theme="light"] body.theme-aurora{
+  --bg:#f5f7fc; --navbg:rgba(245,247,252,.78); --card:rgba(255,255,255,.72);
+  --line:rgba(15,23,42,.1); --text:#0d1220; --muted:#5b647a; --prose:#333a4d;
+  --acc:#e8590c; --acc2:#c2410c;
+  --accent-border:color-mix(in srgb,var(--acc) 35%,transparent);
+  --track:rgba(15,23,42,.08); --codebg:rgba(15,23,42,.04);
+  --mathbg:color-mix(in srgb,var(--acc) 6%,transparent);
+  --quote:rgba(15,23,42,.03);
+  --callout-bg:color-mix(in srgb,var(--acc) 6%,transparent);
+  --callout-border:color-mix(in srgb,var(--acc) 25%,transparent);
+  --figurebg:rgba(15,23,42,.03); --inputbg:rgba(255,255,255,.6); --chipbg:rgba(255,255,255,.5);
+  --chipon:color-mix(in srgb,var(--acc) 10%,transparent); --chipfg:#0d1220;
+  --cardhover:0 20px 44px -28px color-mix(in srgb,var(--acc) 30%,transparent);
+}
+html[data-theme="light"][data-accent="custom"] body.theme-aurora{--acc:var(--custom-acc-light); --acc2:var(--custom-acc2-light)}
+body.theme-aurora::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px circle at 10% -10%, color-mix(in srgb,var(--acc) 16%,transparent), transparent 60%),
+    radial-gradient(820px circle at 94% 108%, color-mix(in srgb,var(--acc2) 18%,transparent), transparent 60%);
+}
+body.theme-aurora .post-card,
+body.theme-aurora .paper-card,
+body.theme-aurora .side-card,
+body.theme-aurora .toc,
+body.theme-aurora .project-card{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.theme-aurora .featured{background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 60%)}
+body.theme-aurora .page-title em,
+body.theme-aurora .profile h1 em,
+body.theme-aurora .article-head h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+body.theme-aurora .cover{border-bottom:1px solid var(--line)}
+body.theme-aurora .profile-ava{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 10%,transparent)}
+body.theme-aurora .toc{background:color-mix(in srgb,var(--card) 80%,transparent)}
+body.theme-aurora .snav-links a.active{color:var(--text)}
+body.theme-aurora .btn.solid{box-shadow:0 12px 28px -14px color-mix(in srgb,var(--acc) 60%,transparent)}
+body.theme-aurora .sicon{background:color-mix(in srgb,var(--card) 70%,transparent)}

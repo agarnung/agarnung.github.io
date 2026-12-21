@@ -1,7 +1,18 @@
 ---
 layout: default
 ---
-
+{% assign design = site.design | default: 'legacy' %}
+{% if page.legacy %}{% assign design = 'legacy' %}{% endif %}
+{% if design == 'legacy' %}
 <div class="col-lg-10 mx-auto mt-5 markdown-body">
   {{ content }}
 </div>
+{% else %}
+{% if page.collection == 'posts' %}{{ content }}{% else %}{% case page.url %}
+{% when '/publications/' %}{% include design/publications.html %}
+{% when '/projects/' %}{% include design/projects.html %}
+{% when '/about/' %}{% include design/about.html %}
+{% when '/music/' %}{% include design/music.html %}
+{% else %}<div class="swrap prose">{{ content }}</div>
+{% endcase %}{% endif %}
+{% endif %}

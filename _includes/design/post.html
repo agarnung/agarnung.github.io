@@ -1,0 +1,32 @@
+{% assign words = include.content | number_of_words %}
+<div class="swrap">
+  <article class="article">
+    <header class="article-head">
+      <div class="post-tags">{% for tag in page.tags %}<a class="tag" href="{{ '/blog/' | relative_url }}?tag={{ tag | slugify }}" data-tag-name="{{ tag }}">{{ tag }}</a>{% endfor %}</div>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="article-desc">{{ page.description }}</p>{% endif %}
+      <div class="article-meta"><span>{{ page.date | date: "%d %b %Y" }}</span><span class="dot"></span><span data-i18n="post.reading_time" data-i18n-var-n="{{ words | divided_by: 180 | plus: 1 }}">{{ words | divided_by: 180 | plus: 1 }} min de lectura</span><span class="dot"></span><span>{{ site.author.name }}</span></div>
+    </header>
+    <div class="article-main prose" id="articleBody">
+      {% assign header_image = page.image | default: page.thumbnail %}
+      {% if header_image %}<figure class="post-hero"><img src="{% if header_image contains 'http' %}{{ header_image }}{% else %}{{ header_image | relative_url }}{% endif %}" alt="{{ page.title }}" loading="lazy"></figure>{% endif %}
+      {{ include.content }}
+    </div>
+    <aside class="toc" id="toc">
+      <div class="toc-head">
+        <h3 data-i18n="toc.title">En este artículo</h3>
+        <button type="button" class="toc-btn" id="tocSide" aria-label="Cambiar lado del índice" title="Cambiar lado del índice">⇄</button>
+      </div>
+    </aside>
+    <div class="pager">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small data-i18n="post.prev">← Anterior</small>{{ page.previous.title }}</a>{% else %}<a href="{{ '/blog/' | relative_url }}"><small data-i18n="post.prev">← Anterior</small><span data-i18n="post.back_blog">Volver al blog</span></a>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}" style="text-align:right"><small data-i18n="post.next">Siguiente →</small>{{ page.next.title }}</a>{% else %}<a href="{{ '/blog/' | relative_url }}" style="text-align:right"><small data-i18n="post.next">Siguiente →</small><span data-i18n="post.back_blog">Volver al blog</span></a>{% endif %}
+    </div>
+  </article>
+  {% if page.comments %}<div class="comments">{% include blog/comments.html %}</div>{% endif %}
+  <div class="post-subscribe">{% include design/subscribe.html %}</div>
+</div>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({tex2jax:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true}});
+</script>
+<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>

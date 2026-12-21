@@ -1,0 +1,15 @@
+{% assign item = include.item %}
+{% assign year = include.year %}
+<article class="paper-card" data-type="{{ include.type }}" data-year="{{ year }}">
+  <div>
+    <h3>{{ item.title }}</h3>
+    <p class="paper-authors">{{ site.author.name }} · {{ item.publisher | default: item.language | default: 'Documento' }}</p>
+    {% if item.description %}<details class="abstract"><summary data-i18n="pub.abstract_label">Abstract</summary><p class="abstract-text"><span data-lang="en">{{ item.description | strip_html | truncate: 420 }}</span>{% if item.description_es %}<span data-lang="es">{{ item.description_es | strip_html | truncate: 420 }}</span>{% endif %}</p></details>{% endif %}
+  </div>
+  <div class="paper-links">
+    <button type="button" class="paper-venue" aria-expanded="false">{{ include.type }}</button>
+    {% if item.image %}{% if item.image contains 'http' %}{% assign pub_img_url = item.image %}{% else %}{% assign pub_img_url = item.image | relative_url %}{% endif %}<span class="paper-thumb"><img src="{{ pub_img_url }}" alt="{{ item.title | escape }}" loading="lazy"></span>{% endif %}
+    {% if item.url %}<a class="btn" href="{{ item.url }}" target="_blank" rel="noopener">{% if item.url contains 'arxiv' %}arXiv{% elsif item.url contains 'doi' or item.url contains 'mdpi' %}DOI{% else %}PDF{% endif %} ↗</a>{% endif %}
+    <button type="button" class="btn copy-bib" data-bib="{{ item.title | slugify | truncate: 28, '' }}" data-title="{{ item.title | escape }}" data-venue="{{ item.publisher | default: item.language | escape }}" data-year="{{ year }}" data-i18n="pub.bibtex">BibTeX</button>
+  </div>
+</article>

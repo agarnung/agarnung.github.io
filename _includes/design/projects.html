@@ -1,0 +1,43 @@
+{% assign all_tags = site.projects | map: 'tools' | join: '|' | split: '|' | uniq | sort %}
+<div class="swrap">
+  <header class="page-head">
+    <p class="eyebrow" data-i18n="projects.eyebrow">Proyectos</p>
+    <h1 class="page-title" data-i18n-html="projects.title_html">Cosas que<br>construyo.</h1>
+    <p class="page-sub" data-i18n-html="projects.sub_html">Herramientas abiertas, visualizaciones y experimentos. Todo vive en <a href="https://github.com/{{ site.author.github }}?tab=repositories" target="_blank" rel="noopener">GitHub</a>.</p>
+  </header>
+  <div class="toolrow">
+    <div class="chiprow" id="projChips">
+      <button type="button" class="chip" data-ptag="todos" aria-pressed="true" data-i18n="projects.all">todos</button>
+      {% for tag in all_tags %}{% assign tag_count = site.projects | where: 'tools', tag | size %}{% assign tag_slug = tag | replace: '++', '-plus-plus' | replace: '+', '-plus' | replace: '#', '-sharp' | slugify %}{% if tag_count > 1 %}<button type="button" class="chip" data-ptag="{{ tag_slug }}" aria-pressed="false">{{ tag }}</button>{% endif %}{% endfor %}
+    </div>
+    <span style="font-size:.74rem;color:var(--muted)" data-i18n="projects.count" data-i18n-var-count="{{ site.projects.size }}">{{ site.projects.size }} proyectos</span>
+  </div>
+  <div class="project-grid">
+    {% for project in site.projects %}
+      <a class="project-card" href="{{ project.external_url | default: project.url | relative_url }}" target="_blank" rel="noopener" data-tags="{% for tool in project.tools %}{{ tool | replace: '++', '-plus-plus' | replace: '+', '-plus' | replace: '#', '-sharp' | slugify }} {% endfor %}">
+        <div class="cover c{{ forloop.index | modulo: 6 | plus: 1 }}{% if project.image %} has-img{% endif %}">
+          {% if project.image %}<img class="cover-img" src="{% if project.image contains 'http' %}{{ project.image }}{% else %}{{ project.image | relative_url }}{% endif %}" alt="" loading="lazy">{% endif %}
+          <span class="cover-tag">{{ project.tools.first | default: 'proyecto' }}</span>
+          <span class="cover-glyph">{{ project.name | slice: 0 | upcase }}</span>
+        </div>
+        <div class="project-body">
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.description }}</p>
+          <div class="post-tags">{% for tool in project.tools %}<span class="tag">{{ tool }}</span>{% endfor %}</div>
+        </div>
+      </a>
+    {% endfor %}
+    {% if page.remote_projects and site.github %}
+      {% for remote in page.remote_projects %}
+        {% for repo in site.github.public_repositories %}
+          {% if repo.name == remote %}
+            <a class="project-card" href="{{ repo.html_url }}" target="_blank" rel="noopener" data-tags="{{ repo.topics | join: ' ' | slugify }}">
+              <div class="cover c{{ forloop.index | modulo: 6 | plus: 1 }}"><span class="cover-tag">GitHub</span><span class="cover-glyph">{{ repo.name | slice: 0 | upcase }}</span></div>
+              <div class="project-body"><h3>{{ repo.name }}</h3><p>{{ repo.description }}</p><div class="post-tags">{% for topic in repo.topics %}<span class="tag">{{ topic }}</span>{% endfor %}</div></div>
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>

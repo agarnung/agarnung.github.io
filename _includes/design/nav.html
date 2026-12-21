@@ -1,0 +1,72 @@
+<header class="snav">
+  <div class="swrap snav-inner">
+    <a class="sbrand" href="{{ '/' | relative_url }}"><span class="sbrand-mark">AG</span> <span class="sbrand-text">{{ site.title }}</span></a>
+    <div class="snav-links">
+      {%- assign html_pages = site.html_pages | sort: 'weight' -%}
+      {%- for html_page in html_pages -%}
+        {%- assign exclude = false -%}
+        {%- for exclude_path in site.nav_exclude -%}
+          {%- if exclude_path == html_page.path -%}{%- assign exclude = true -%}{%- break -%}
+          {%- elsif exclude_path contains '**' -%}
+            {%- assign match = exclude_path | remove: '**' -%}
+            {%- if html_page.path contains match -%}{%- assign exclude = true -%}{%- break -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- unless exclude -%}
+          {%- assign active_status = '' -%}
+          {%- if page.url == html_page.url or page.url contains html_page.url -%}{%- assign active_status = 'active' -%}{%- endif -%}
+          {%- for child in html_page.children -%}
+            {%- if page.url contains child.url -%}{%- assign active_status = 'active' -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if html_page.external_url -%}{%- assign nav_url = html_page.external_url -%}{%- else -%}{%- assign nav_url = html_page.url | relative_url -%}{%- endif -%}
+          {%- assign nav_title = html_page.title -%}
+          {%- if nav_title == 'Projects' -%}{%- assign nav_title = 'Proyectos' -%}{%- elsif nav_title == 'Publications' -%}{%- assign nav_title = 'Publicaciones' -%}{%- elsif nav_title == 'About' -%}{%- assign nav_title = 'Sobre mí' -%}{%- elsif nav_title == 'Music' -%}{%- assign nav_title = 'Música' -%}{%- endif -%}
+          <a href="{{ nav_url }}" class="{{ active_status }}" data-i18n="nav.{{ html_page.title }}" {% if active_status == 'active' %}aria-current="page"{% endif %}>{{ nav_title }}</a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+    <div class="snav-tools">
+      {% if page.url == '/' %}
+      <span class="pals" id="accentPicker">
+        <button type="button" class="accent-btn" id="accentBtn" aria-label="Color de acento" aria-haspopup="true" aria-expanded="false"><span class="accent-swatch" id="accentSwatch"></span></button>
+        <div class="accent-pop" id="accentPop" role="dialog" aria-label="Selector de color" hidden>
+          <input type="range" id="accentHue" class="accent-hue" min="0" max="360" step="1" value="26" aria-label="Matiz">
+          <div class="accent-presets" id="accentPresets">
+            <button type="button" data-hue="26" data-sat="92" aria-label="Naranja"></button>
+            <button type="button" data-hue="190" data-sat="90" aria-label="Azul"></button>
+            <button type="button" data-hue="140" data-sat="78" aria-label="Verde"></button>
+            <button type="button" data-hue="265" data-sat="85" aria-label="Violeta"></button>
+            <button type="button" data-hue="340" data-sat="85" aria-label="Rosa"></button>
+            <button type="button" data-hue="175" data-sat="82" aria-label="Turquesa"></button>
+          </div>
+        </div>
+      </span>
+      {% endif %}
+      <button class="sicon slang" id="lang-toggler" type="button" data-i18n-title="nav.lang_toggle_title" title="Cambiar idioma" aria-label="Cambiar idioma">
+        <span class="lang-label-es">ES</span>
+        <span class="lang-switch"><span class="lang-knob"></span></span>
+        <span class="lang-label-en">EN</span>
+      </button>
+      <button class="sicon" id="themeBtn" type="button" aria-label="Cambiar tema">◐</button>
+      <button class="sicon smenu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<div class="smobile" id="smobile">
+  {%- for html_page in html_pages -%}
+    {%- assign exclude = false -%}
+    {%- for exclude_path in site.nav_exclude -%}
+      {%- if exclude_path == html_page.path -%}{%- assign exclude = true -%}{%- break -%}
+      {%- elsif exclude_path contains '**' -%}
+        {%- assign match = exclude_path | remove: '**' -%}
+        {%- if html_page.path contains match -%}{%- assign exclude = true -%}{%- break -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- unless exclude -%}
+      {%- if html_page.external_url -%}{%- assign nav_url = html_page.external_url -%}{%- else -%}{%- assign nav_url = html_page.url | relative_url -%}{%- endif -%}
+      {%- assign nav_title = html_page.title -%}
+      {%- if nav_title == 'Projects' -%}{%- assign nav_title = 'Proyectos' -%}{%- elsif nav_title == 'Publications' -%}{%- assign nav_title = 'Publicaciones' -%}{%- elsif nav_title == 'About' -%}{%- assign nav_title = 'Sobre mí' -%}{%- elsif nav_title == 'Music' -%}{%- assign nav_title = 'Música' -%}{%- endif -%}
+      <a href="{{ nav_url }}" data-i18n="nav.{{ html_page.title }}">{{ nav_title }}</a>
+    {%- endunless -%}
+  {%- endfor -%}
+</div>

@@ -27,10 +27,8 @@
       <iframe src="{{ demo_src }}" title="{{ demo.title }}" style="min-height:{{ demo_height }}px" loading="lazy" referrerpolicy="no-referrer"{% if demo.allow %} allow="{{ demo.allow }}"{% endif %}{% if demo.allowfullscreen %} allowfullscreen{% endif %}></iframe>
       <div class="demo-actions">
         <a href="{{ demo_src }}" target="_blank" rel="noopener">Abrir en pestaña</a>
-        <button type="button" class="demo-copy" data-copy="{{ demo_abs }}">Copiar enlace</button>
         {% if demo.source_url %}<a href="{{ demo.source_url }}" target="_blank" rel="noopener">Código fuente</a>{% endif %}
         {% if demo.post_url %}<a href="{{ demo.post_url | relative_url }}">Ver en el post</a>{% endif %}
-        {% if demo.fallback %}<a href="{{ demo_fallback }}">Abrir captura</a>{% endif %}
       </div>
       {% if demo.license %}<p class="demo-license">Licencia: {{ demo.license }}.</p>{% endif %}
     {% endif %}

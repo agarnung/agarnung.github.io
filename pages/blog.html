@@ -7,7 +7,11 @@ children:
   - title: Demos
     url: /blog/demos/
 ---
-
-{% include blog/search.html %}
-{% include blog/index.html %}
-{% include blog/subscribe.html %}
+{% assign design = site.design | default: 'legacy' %}
+{% if design != 'legacy' %}
+  {% include design/blog-index.html %}
+{% else %}
+  {% include blog/search.html %}
+  {% include blog/index.html %}
+  {% include blog/subscribe.html %}
+{% endif %}
