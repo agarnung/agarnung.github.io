@@ -1,6 +1,7 @@
 ### Site Settings ###
 source              : . 		  	# Indica la raíz de tu proyecto. Jekyll busca aquí todo el contenido y los archivos necesarios para generar el sitio
 title               : agarnung.github.io
+design              : aurora   # legacy | aurora
 description         : >-
                       This site is under continuous development
 incremental	    : false
@@ -36,6 +37,11 @@ github:
   - repo: agarnung/agarnung.github.io
   - branch: main
 
+### Agent widget ###
+agent_widget: true
+agent_url: "https://agente.agarnung.com/src/ui/widget.js"
+agent_avatar: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/RobotExpressive/RobotExpressive.glb"   # CC0; vacío = muñeco procedural
+
 
 
 ### Navbar Settings ###
@@ -45,6 +51,10 @@ nav_exclude: # The following paths are excluded from navbar
   - pages/404.html
   - pages/index.md
   - pages/demos.html
+  - pages/legal/aviso-legal.md
+  - pages/legal/privacidad.md
+  - pages/legal/terminos.md
+  - pages/legal/licencia.md
 
 
 
@@ -79,6 +89,11 @@ author:
 
 ### Posts ###
 permalink: /blog/:title
+
+### Blog ###
+blog:
+  columns: 3
+  badges: 3
 
 
 
