@@ -49,7 +49,7 @@
         "Eventually, I research a few exciting topics in image processing and computer vision.",
       "pub.works": "Works",
       "pub.works_desc": "My academic finals projects, published openly.",
-      "pub.other": "Other",
+      "pub.other": "other",
       "pub.other_desc": "A few write-ups and more informal, short-format essays.",
       "pub.link_paper": "Link to paper",
       "pub.link_preprint": "Link to preprint",
@@ -132,8 +132,8 @@
 
       // Design: blog
       "blog.eyebrow": "Blog · {year}",
-      "blog.title_html": "Notes on vision,<br>maths and tinkering.",
-      "blog.sub": "Things I document while building 3D vision systems, industrial AI and assorted experiments.",
+      "blog.title_html": "My personal blog",
+      "blog.sub": "Things I document of very diverse nature, as a hobby, while I work and research on other things.",
       "blog.all_posts": "all",
       "blog.now": "Now",
       "blog.now_loc": "Gijón, Asturias",
@@ -244,7 +244,7 @@
         "De vez en cuando investigo algunos temas interesantes en procesamiento de imágenes y visión por computador.",
       "pub.works": "Trabajos",
       "pub.works_desc": "Mis proyectos académicos finales, publicados abiertamente.",
-      "pub.other": "Otros",
+      "pub.other": "otros",
       "pub.other_desc": "Algunos escritos y ensayos más informales y de formato breve.",
       "pub.link_paper": "Enlace al artículo",
       "pub.link_preprint": "Enlace al preprint",
@@ -327,8 +327,8 @@
 
       // Design: blog
       "blog.eyebrow": "Blog · {year}",
-      "blog.title_html": "Notas sobre visión,<br>matemáticas y cacharreo.",
-      "blog.sub": "Cosas que documento mientras construyo sistemas de visión 3D, IA industrial y experimentos varios.",
+      "blog.title_html": "Mi blog personal",
+      "blog.sub": "Cosas que documento de muy diversa índole, como hobby, mientras trabajo e investigo en otras.",
       "blog.all_posts": "todos",
       "blog.now": "Ahora",
       "blog.now_loc": "Gijón, Asturias",

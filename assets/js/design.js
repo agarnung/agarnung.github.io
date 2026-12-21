@@ -517,41 +517,4 @@
     });
   }
 
-  function tagLabel(name) {
-    var dict = {
-      'c++': { en: 'C++', es: 'C++' },
-      'programming': { en: 'programming', es: 'programación' },
-      'image processing': { en: 'image processing', es: 'procesamiento de imágenes' },
-      'math': { en: 'math', es: 'matemáticas' },
-      'geometry': { en: 'geometry', es: 'geometría' },
-      'machine learning': { en: 'machine learning', es: 'aprendizaje automático' },
-      'divulgation': { en: 'divulgation', es: 'divulgación' },
-      'linux': { en: 'Linux', es: 'Linux' },
-      'electronics': { en: 'electronics', es: 'electrónica' },
-      'iot': { en: 'IoT', es: 'IoT' },
-      'computer science': { en: 'computer science', es: 'ciencias de la computación' },
-      'informatics': { en: 'informatics', es: 'informática' },
-      'computer vision': { en: 'computer vision', es: 'visión por computador' },
-      'physics': { en: 'physics', es: 'física' },
-      'optics': { en: 'optics', es: 'óptica' },
-      'misc': { en: 'misc', es: 'varios' },
-      'thermodynamics': { en: 'thermodynamics', es: 'termodinámica' },
-      'deep learning': { en: 'deep learning', es: 'aprendizaje profundo' },
-      'engineering': { en: 'engineering', es: 'ingeniería' },
-      'ai': { en: 'AI', es: 'IA' },
-      'philosophy': { en: 'philosophy', es: 'filosofía' },
-      'denoising': { en: 'denoising', es: 'eliminación de ruido' }
-    };
-    var key = String(name || '').toLowerCase();
-    var lang = (window.i18n && window.i18n.getLang) ? window.i18n.getLang() : 'es';
-    var entry = dict[key];
-    return entry ? (entry[lang] || entry.en || name) : name;
-  }
-  function applyTagTranslations() {
-    $$('[data-tag-name]').forEach(function (el) {
-      el.textContent = tagLabel(el.dataset.tagName);
-    });
-  }
-  document.addEventListener('i18n:changed', applyTagTranslations);
-  applyTagTranslations();
 })();
