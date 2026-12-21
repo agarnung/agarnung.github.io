@@ -70,7 +70,8 @@ Construyo sistemas de <span class="k">metrología 3D en tiempo real</span>, insp
   function hintDismissed() { try { return sessionStorage.getItem(HINT_KEY) === '1'; } catch (e) { return false; } }
   function dismissHint() { try { sessionStorage.setItem(HINT_KEY, '1'); } catch (e) {} banner.classList.remove('show'); }
 
-  if (!hintDismissed()) {
+  const isLanding = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
+  if (isLanding && !hintDismissed()) {
     setTimeout(function () { if (!opened) banner.classList.add('show'); }, 1800);
     setTimeout(function () { banner.classList.remove('show'); }, 15000);
   }
