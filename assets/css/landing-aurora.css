@@ -61,9 +61,9 @@ nav .inner{display:flex;align-items:center;justify-content:space-between;gap:1re
 .hamb{display:none}
 
 main{position:relative;z-index:2}
-.hero{position:relative;min-height:auto;display:grid;grid-template-columns:minmax(0,1fr) 250px;align-items:center;gap:3.5rem;padding:4.5rem 0 2rem}
-.hero-main{display:flex;flex-direction:column;min-width:0}
-.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);padding:.42rem .9rem;border-radius:999px;font-size:.76rem;color:var(--muted);letter-spacing:.02em}
+.hero{position:relative;min-height:auto;display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"pill card" "main card";align-items:center;gap:0 3.5rem;padding:4.5rem 0 2rem}
+.hero-main{grid-area:main;display:flex;flex-direction:column;min-width:0}
+.pill{grid-area:pill;justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);padding:.42rem .9rem;border-radius:999px;font-size:.76rem;color:var(--muted);letter-spacing:.02em}
 .pulse{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade8080;animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 7px #4ade8000}100%{box-shadow:0 0 0 0 #4ade8000}}
 .kicker{margin:1.2rem 0 .2rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);max-width:92ch;line-height:1.9}
@@ -77,13 +77,13 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--a1),var(--a2) 50
 .btn:hover{transform:translateY(-2px)}
 .btn.primary{background:linear-gradient(120deg,var(--a1),var(--a2));color:#080a14;border:0;box-shadow:0 12px 34px -12px color-mix(in srgb,var(--a1) 60%,transparent)}
 .btn.ghost:hover{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 8%,transparent)}
-.idcard{position:relative;width:250px;justify-self:end;padding:1.6rem;border:1px solid var(--line);border-radius:26px;background:var(--card);backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;animation:bob 7s ease-in-out infinite}
+.idcard{grid-area:card;position:relative;width:250px;justify-self:end;padding:1.6rem;border:1px solid var(--line);border-radius:26px;background:var(--card);backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;animation:bob 7s ease-in-out infinite}
 .idcard img{width:124px;height:124px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.15);border:1px solid var(--line);box-shadow:0 0 0 6px color-mix(in srgb,var(--a1) 10%,transparent);margin-bottom:.7rem}
 .idcard h2{font-family:"Space Grotesk";font-size:1rem;margin:0;font-weight:600;letter-spacing:-.01em}
 .idcard p{margin:0;font-size:.76rem;color:var(--muted)}
 .idcard .loc{color:var(--a1);font-size:.74rem;margin-top:.2rem}
 @keyframes bob{50%{transform:translateY(-10px)}}
-@media(max-width:1080px){.hero{grid-template-columns:1fr}.idcard{width:100%;max-width:300px;justify-self:center;margin:1.8rem auto 0;animation:none}}
+@media(max-width:1080px){.hero{grid-template-columns:1fr;grid-template-areas:"pill" "card" "main";gap:0}.idcard{width:100%;max-width:300px;justify-self:center;margin:1.4rem auto;animation:none}}
 .stats{display:flex;gap:2.6rem;margin-top:1.8rem;flex-wrap:wrap}
 .stat b{display:block;font-family:"Space Grotesk";font-size:1.5rem;font-weight:600}
 .stat span{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
