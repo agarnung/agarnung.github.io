@@ -3,10 +3,7 @@
   if (new URLSearchParams(location.search).has('static')) document.documentElement.classList.add('egg-static');
   window.__terminalEgg = true;
 
-  const font = document.createElement('link');
-  font.rel = 'stylesheet';
-  font.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap';
-  document.head.appendChild(font);
+  // JetBrains Mono se sirve autoalojada desde assets/css/fonts.css (sin Google Fonts).
 
   const overlay = document.createElement('div');
   overlay.id = 'eggOverlay';
