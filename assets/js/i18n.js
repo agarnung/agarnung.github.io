@@ -113,7 +113,7 @@
 
       // Design: about
       "about.eyebrow": "About",
-      "about.page_title": "Alejandro<br>Garnung Menéndez",
+      "about.page_title": "Alejandro<br><span class="surname">Garnung Menéndez</span>",
       "about.present": "present",
       "about.send_message": "Send me a message",
       "about.role_title": "Computer vision & AI engineer",
@@ -309,7 +309,7 @@
 
       // Design: about
       "about.eyebrow": "Sobre mí",
-      "about.page_title": "Alejandro<br>Garnung Menéndez",
+      "about.page_title": "Alejandro<br><span class="surname">Garnung Menéndez</span>",
       "about.present": "actualidad",
       "about.send_message": "Envíame un mensaje",
       "about.role_title": "Ingeniero de visión artificial e IA",
