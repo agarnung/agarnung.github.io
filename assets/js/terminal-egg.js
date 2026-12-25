@@ -92,11 +92,11 @@ Construyo sistemas de <span class="k">metrología 3D en tiempo real</span>, insp
   let historyIndex = 0;
 
   const targets = {
-    projects: 'https://agarnung.github.io/projects/',
-    papers: 'https://agarnung.github.io/publications/',
-    blog: 'https://agarnung.github.io/blog/',
-    about: 'https://agarnung.github.io/about/',
-    music: 'https://agarnung.github.io/music/',
+    projects: 'https://agarnung.com/projects/',
+    papers: 'https://agarnung.com/publications/',
+    blog: 'https://agarnung.com/blog/',
+    about: 'https://agarnung.com/about/',
+    music: 'https://agarnung.com/music/',
     github: 'https://github.com/agarnung',
     linkedin: 'https://es.linkedin.com/in/agarnung/',
     medium: 'https://medium.com/@agarnung',
