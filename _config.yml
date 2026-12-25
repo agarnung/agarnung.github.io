@@ -1,6 +1,6 @@
 ### Site Settings ###
 source              : . 		  	# Indica la raíz de tu proyecto. Jekyll busca aquí todo el contenido y los archivos necesarios para generar el sitio
-title               : agarnung.github.io
+title               : agarnung.com
 design              : aurora   # legacy | aurora
 description         : >-
                       This site is under continuous development
